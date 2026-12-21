@@ -1,0 +1,224 @@
+baseURL = "http://localhost:8000/"
+# Multihost gör det möjligt att bygga flera språk/domäner samtidigt
+# Lämna på true även om endast sv är aktiv nu
+multihost = true
+title = "PODRIN"
+languageCode = "sv-SE"
+defaultContentLanguage = "se"
+enableRobotsTXT = true
+removePathAccents = true
+
+# Avoid loading legacy/generated files that are deployed outside Hugo or no longer rendered.
+ignoreFiles = [
+  "^data/rss/.*$",
+  "^content/[0-9]+/.*$",
+  "^static/api/.*$"
+]
+
+[pagination]
+pagerSize = 10
+
+[params]
+site_name = "Podrin"
+publisher = "Podrin Media"
+twitter = "@PODRIN"
+defaultImage = "/images/cover.jpg"
+countries = ["se", "us", "dk", "no", "fi"]
+country = "se"
+featured_genres = ["Society & Culture", "Comedy", "True Crime", "News", "Business"]
+
+brandPrimary = "#0ea5e9"
+brandSecondary = "#6366f1"
+
+[outputFormats.SearchIndex]
+mediaType = "application/json"
+baseName = "search-index"
+isPlainText = true
+
+[outputs]
+home = ["HTML", "RSS", "JSON", "SearchIndex"]
+section = ["HTML", "RSS"]
+taxonomy = ["HTML", "RSS"]
+term = ["HTML", "RSS"]
+
+[taxonomies]
+tag = "tags"
+topic = "topics"
+author = "authors"
+
+[languages]
+  # Aktivt språk: Svenska (SE)
+  [languages.se]
+    languageName = "Svenska"
+    weight = 1
+    languageCode = "sv-SE"
+    baseURL = "https://se.example.org/"
+    [languages.se.params]
+      country = "se"
+      brandPrimary = "#0ea5e9"
+      brandSecondary = "#6366f1"
+      gtm_id = ""
+      featured_genres = ["Samhälle och kultur", "Komedi", "Verkliga brott", "Nyheter", "Näringsliv"]
+      all_genres = [
+        "Komedi",
+        "Samhälle och kultur",
+        "Näringsliv",
+        "Konst",
+        "Barn och familj",
+        "Verkliga brott",
+        "Religion och spiritualitet",
+        "Utbildning",
+        "TV och film",
+        "Musik",
+        "Myndighet & organisation",
+        "Teknologi",
+        "Historia",
+        "Fritid",
+        "Skönlitteratur",
+        "Vetenskap",
+        "Sport",
+        "Nyheter",
+        "Hälsa och motion"
+      ]
+
+  # Engelska (US)
+  [languages.us]
+    languageName = "English"
+    weight = 2
+    languageCode = "en-US"
+    baseURL = "https://www.example.org/"
+    [languages.us.params]
+      country = "us"
+      brandPrimary = "#0ea5e9"
+      brandSecondary = "#6366f1"
+      gtm_id = ""
+      featured_genres = ["Society & Culture", "Comedy", "True Crime", "News", "Business"]
+      all_genres = [
+        "Society & Culture",
+        "Comedy",
+        "Business",
+        "Arts",
+        "Kids & Family",
+        "True Crime",
+        "Religion & Spirituality",
+        "Education",
+        "TV & Film",
+        "Music",
+        "Government",
+        "Technology",
+        "History",
+        "Leisure",
+        "Fiction",
+        "Science",
+        "Sports",
+        "News",
+        "Health & Fitness"
+      ]
+
+  [languages.dk]
+    languageName = "Dansk"
+    weight = 3
+    languageCode = "da-DK"
+    baseURL = "https://dk.example.org/"
+    [languages.dk.params]
+      country = "dk"
+      brandPrimary = "#0ea5e9"
+      brandSecondary = "#6366f1"
+      gtm_id = ""
+      featured_genres = ["Samfund og kultur", "Komedie", "True crime", "Nyheder", "Erhverv"]
+      all_genres = [
+        "Komedie",
+        "Samfund og kultur",
+        "Erhverv",
+        "Kunst",
+        "Børn og familie",
+        "True crime",
+        "Religion og spiritualitet",
+        "Uddannelse",
+        "TV og film",
+        "Musik",
+        "Myndigheder og organisationer",
+        "Teknologi",
+        "Historie",
+        "Fritid",
+        "Skønlitteratur",
+        "Videnskab",
+        "Sport",
+        "Nyheder",
+        "Sundhed og fitness"
+      ]
+
+  [languages.no]
+    languageName = "Norsk"
+    weight = 4
+    languageCode = "nb-NO"
+    baseURL = "https://no.example.org/"
+    [languages.no.params]
+      country = "no"
+      brandPrimary = "#0ea5e9"
+      brandSecondary = "#6366f1"
+      gtm_id = ""
+      featured_genres = ["Samfunn og kultur", "Komedie", "True crime", "Nyheter", "Næringsliv"]
+      all_genres = [
+        "Komedie",
+        "Samfunn og kultur",
+        "Næringsliv",
+        "Kunst",
+        "Barn og familie",
+        "True crime",
+        "Religion og spiritualitet",
+        "Utdanning",
+        "TV og film",
+        "Musikk",
+        "Myndigheter og organisasjoner",
+        "Teknologi",
+        "Historie",
+        "Fritid",
+        "Skjønnlitteratur",
+        "Vitenskap",
+        "Sport",
+        "Nyheter",
+        "Helse og trening"
+      ]
+
+  [languages.fi]
+    languageName = "Suomi"
+    weight = 5
+    languageCode = "fi-FI"
+    baseURL = "https://fi.example.org/"
+    [languages.fi.params]
+      country = "fi"
+      brandPrimary = "#0ea5e9"
+      brandSecondary = "#6366f1"
+      gtm_id = ""
+      featured_genres = ["Yhteiskunta ja kulttuuri", "Komedia", "True crime", "Uutiset", "Liiketoiminta"]
+      all_genres = [
+        "Komedia",
+        "Yhteiskunta ja kulttuuri",
+        "Liiketoiminta",
+        "Taide",
+        "Lapset ja perhe",
+        "True crime",
+        "Uskonto ja henkisyys",
+        "Koulutus",
+        "TV ja elokuva",
+        "Musiikki",
+        "Julkishallinto ja järjestöt",
+        "Teknologia",
+        "Historia",
+        "Vapaa-aika",
+        "Kaunokirjallisuus",
+        "Tiede",
+        "Urheilu",
+        "Uutiset",
+        "Terveys ja hyvinvointi"
+      ]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[sitemap]
+changefreq = "daily"
+priority = 0.5

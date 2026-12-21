@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="pt-4">
+  <h1>{{ .Title }}</h1>
+  <p class="meta">{{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</p>
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.tags }}
+  <p>
+    {{ range . }}<span class="tag">#{{ . }}</span>{{ end }}
+  </p>
+  {{ end }}
+</article>
+{{ end }}

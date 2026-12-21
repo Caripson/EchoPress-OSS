@@ -1,0 +1,81 @@
+{{ $title := .Title | default .Site.Params.site_name }}
+{{ $desc := .Params.description | default .Summary | default (print .Site.Title " – " .Site.Params.publisher) }}
+{{ $url := .Permalink }}
+{{ $image := .Params.image | default .Site.Params.defaultImage }}
+{{ $langCode := .Site.Language.LanguageCode | default .Site.Language.Lang }}
+{{ $ogLocale := replace (or $langCode "sv-SE") "-" "_" }}
+{{ $currentHreflang := replace (or $langCode .Site.Language.Lang) "_" "-" }}
+{{ if or (and (eq .Kind "section") (eq .Section "charts")) (eq .RelPermalink "/charts/") }}
+  {{ $title = i18n "charts_meta_title" }}
+  {{ $desc = i18n "charts_meta_desc" }}
+{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}" />
+{{ with .Params.robots }}<meta name="robots" content="{{ . }}" />{{ end }}
+<link rel="canonical" href="{{ $url }}" />
+<meta property="og:locale" content="{{ $ogLocale }}" />
+<link rel="alternate" hreflang="{{ $currentHreflang }}" href="{{ .Permalink }}" />
+{{ range .AllTranslations }}
+  {{ $altCode := replace ((.Language.LanguageCode) | default .Lang) "_" "-" }}
+  <link rel="alternate" hreflang="{{ $altCode }}" href="{{ .Permalink }}" />
+  {{ $altOg := replace ((.Language.LanguageCode) | default .Lang) "-" "_" }}
+  <meta property="og:locale:alternate" content="{{ $altOg }}" />
+{{ end }}
+
+<!-- OpenGraph -->
+<meta property="og:title" content="{{ $title }}"/>
+<meta property="og:description" content="{{ $desc }}"/>
+<meta property="og:type" content="{{ cond (eq .Params.type "podcast") "article" "website" }}"/>
+<meta property="og:url" content="{{ $url }}"/>
+{{ with $image }}<meta property="og:image" content="{{ . }}"/>{{ end }}
+<meta property="og:site_name" content="{{ .Site.Title }}"/>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{{ $title }}"/>
+<meta name="twitter:description" content="{{ $desc }}"/>
+{{ with $image }}<meta name="twitter:image" content="{{ . }}"/>{{ end }}
+
+<!-- JSON-LD -->
+{{ $isPodcast := eq .Params.type "podcast" }}
+{{ $isEpisode := and (eq .Section "pod") (ne .Kind "section") (.Params.audio_url) }}
+{{ if $isEpisode }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastEpisode",
+  "name": {{ $title | jsonify }},
+  "description": {{ $desc | jsonify }},
+  "url": "{{ $url }}",
+  {{ with .Params.audio_url }}"associatedMedia": {"@type": "AudioObject", "contentUrl": "{{ . }}"},{{ end }}
+  {{ with .Params.duration }}"timeRequired": "{{ . }}",{{ end }}
+  {{ with .Date }}"datePublished": "{{ .Format "2006-01-02" }}",{{ end }}
+  {{ with .Params.podcast }}"partOfSeries": {"@type": "PodcastSeries", "name": {{ . | jsonify }}},{{ end }}
+  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
+}
+</script>
+{{ else if $isPodcast }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  "name": {{ $title | jsonify }},
+  "description": {{ $desc | jsonify }},
+  "url": "{{ $url }}",
+  {{ with $image }}"image": "{{ . }}",{{ end }}
+  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
+}
+</script>
+{{ else }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ $title | jsonify }},
+  "description": {{ $desc | jsonify }},
+  "url": "{{ $url }}",
+  {{ with $image }}"image": "{{ . }}",{{ end }}
+  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
+}
+</script>
+{{ end }}

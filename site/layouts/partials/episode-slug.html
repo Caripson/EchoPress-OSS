@@ -1,0 +1,16 @@
+{{/*
+  Compute the final episode slug exactly like the generator:
+  - Prefer provided .slug; otherwise fall back to urlized GUID
+  - If slug length > 100 characters, truncate to 100, trim trailing dashes, and append -<md5(guid)[:8]>
+  Usage: {{ partial "episode-slug.html" . }} where '.' is an episode map with keys 'slug' and 'guid'
+*/}}
+{{- $base := (default (urlize (printf "%v" .guid)) .slug) -}}
+{{- $out := $base -}}
+{{- if gt (len $base) 100 -}}
+  {{- $guid := printf "%v" .guid -}}
+  {{- $hash := md5 $guid -}}
+  {{- $short := substr $base 0 100 -}}
+  {{- $short = replaceRE "-+$" "" $short -}}
+  {{- $out = printf "%s-%s" $short (substr $hash 0 8) -}}
+{{- end -}}
+{{- $out -}}

@@ -1,0 +1,242 @@
+[top_podcasts]
+other = "Suosituimmat podcastit"
+
+[no_data]
+other = "Listatietoja ei ole saatavilla."
+
+[view_in_apple]
+other = "Avaa Apple Podcastsissa"
+
+[rss_feed]
+other = "RSS-syöte"
+
+[last_updated]
+other = "Päivitetty"
+
+[episodes]
+other = "Jaksot"
+
+[view_podcast]
+other = "Näytä podcast"
+
+[categories]
+other = "Kategoriat"
+
+[mosaic_title]
+other = "Me rakastamme podcasteja"
+
+[mosaic_prefix]
+other = "Me"
+
+[mosaic_suffix]
+other = "Podcastit"
+
+[home_kicker]
+other = "Löydä Suomen suosituimmat podcastit – listat, kategoriat ja uudet jaksot."
+
+[explore_top]
+other = "Tutustu Top 100 -listaan"
+
+[view_all_categories]
+other = "Näytä kaikki kategoriat →"
+
+[view_all_charts]
+other = "Näytä kaikki listat →"
+
+[top_in_country]
+other = "Suosituimmat – {{ .Country }}"
+
+[recently_updated]
+other = "Äskettäin päivitetty"
+
+[latest_posts]
+other = "Viimeisimmät julkaisut"
+
+[pinned]
+other = "Kiinnitetty"
+
+[recent]
+other = "Uusimmat"
+
+[archives]
+other = "Arkisto"
+
+[charts_top_10]
+other = "Top 10"
+
+[charts_top_100]
+other = "Top 100"
+
+[show_more]
+other = "Näytä lisää"
+
+[range_1_50]
+other = "1–50"
+
+[range_51_100]
+other = "51–100"
+
+[charts_mosaic_title]
+other = "Top-listat"
+
+[charts_kicker]
+other = "100 kuunnelluinta podcastia ja top 10 jokaisessa kategoriassa."
+
+[charts_top_10_genre]
+other = "Top 10 — {{ .Genre }}"
+
+[charts_meta_title]
+other = "Podcast-listat Suomessa — Top 100 & Top 10 kategoriittain"
+
+[charts_meta_desc]
+other = "Löydä Suomen suosituimmat podcastit: Top 100 kokonaislistaus sekä Top 10 uutisissa, komediassa, true crimessä, liiketoiminnassa ja yhteiskunnassa ja kulttuurissa. Päivittyy päivittäin."
+
+[top_podcasts_count]
+other = "Top {{ .Count }} podcastia"
+
+[empty_genre]
+other = "Tässä kategoriassa ei ole vielä podcasteja."
+
+[back_to_all_categories]
+other = "Takaisin kaikkiin kategorioihin"
+
+[explore_by_category]
+other = "Tutustu podcasteihin kategorian mukaan"
+
+[podcasts_label]
+other = "Podcastit"
+
+[home_top_headline]
+other = "Suomen suosituimmat podcastit juuri nyt"
+
+[home_top_sub]
+other = "Suomen kuunnelluimmat podcastit – päivittyy päivittäin."
+
+[home_recent_headline]
+other = "Uusia podcastejaksoja kuunneltavaksi tänään"
+
+[home_recent_sub]
+other = "Tuoreita jaksoja kaikista podcasteista – aina ajan tasalla."
+
+[latest_episodes]
+other = "Viimeisimmät jaksot"
+
+[playback_speed]
+other = "Toistonopeus"
+
+[open_episode]
+other = "Avaa jakso"
+
+[latest_label]
+other = "Viimeisin"
+
+[average_length]
+other = "Keskimääräinen pituus"
+
+[update_frequency]
+other = "Päivitystahti"
+
+[frequency_daily]
+other = "Päivittäin"
+
+[frequency_several_weekly]
+other = "Useita kertoja viikossa"
+
+[frequency_weekly]
+other = "Viikoittain"
+
+[frequency_biweekly]
+other = "Joka toinen viikko"
+
+[frequency_monthly]
+other = "Kuukausittain"
+
+[frequency_irregular]
+other = "Epäsäännöllinen"
+
+[frequency_unknown]
+other = "Tuntematon"
+
+[total_listening_time]
+other = "Kokonaiskesto"
+
+[first_episode]
+other = "Ensimmäinen jakso"
+
+[recently_updated_pods]
+other = "Äskettäin päivitetyt podcastit"
+
+[ownership_disclaimer]
+other = "Tämän sivun podcast ja kansikuva kuuluvat taholle {{ .Author }}. Sisällön on tuottanut {{ .Author }} eikä se liity {{ .Site }}-palveluun tai ole tehty sen kanssa yhteistyössä."
+
+[pod_credit]
+other = "Podcast {{ .Name }} on {{ .Author }}:n tekemä."
+
+[search]
+other = "Haku"
+
+[close_menu]
+other = "Sulje valikko"
+
+[search_podcasts]
+other = "Hae podcasteja"
+
+[search_placeholder]
+other = "Hae podcasteja..."
+
+[footer_tagline]
+other = "Löydä podcastit: listat, kategoriat ja jaksot"
+
+[footer_text]
+other = "Löydä, seuraa ja kuuntele suosikkipodcastisi. Kokoamme top-listat ja kategoriat, jotta löydät nopeasti oikean jakson joka tilanteeseen."
+
+[footer_quicklinks]
+other = "Pikalinkit"
+
+[footer_explore]
+other = "Tutustu"
+
+[footer_info]
+other = "Tietoa"
+
+[footer_about]
+other = "Tietoa meistä"
+
+[footer_contact]
+other = "Yhteystiedot"
+
+[footer_ad]
+other = "Mainonta ja yhteistyö"
+
+[footer_sources]
+other = "Lähteet ja data"
+
+[cookie_settings]
+other = "Evästeasetukset"
+
+[countries]
+other = "Maat"
+
+[change_country]
+other = "Vaihda maa"
+
+[see_all_countries]
+other = "Näytä kaikki maat"
+
+[countries_title]
+other = "Valitse maa"
+
+[countries_intro]
+other = "Valitse podcast-markkina, jota haluat tutkia. Kun uusia Euroopan maita lisätään, ne näkyvät täällä ilman että otsake kasvaa."
+
+[country_podcast_count]
+other = "{{ .Count }} podcastia listoilla"
+
+[country_data_pending]
+other = "Data tulossa pian"
+
+[current_country]
+other = "Nykyinen"
+
+[open_country]
+other = "Avaa"

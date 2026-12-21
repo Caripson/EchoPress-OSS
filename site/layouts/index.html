@@ -1,0 +1,222 @@
+{{ define "main" }}
+  {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
+  <h1 class="sr-only">{{ i18n "mosaic_title" }}</h1>
+  {{ $country := .Site.Language.Params.country | default "se" }}
+  {{ $data := index .Site.Data.charts $country }}
+  {{ $mosaicPodcasts := slice }}
+  {{ with $data }}
+    {{ with .podcasts }}
+      {{ $mosaicPodcasts = . }}
+    {{ end }}
+  {{ end }}
+  {{ if not (gt (len $mosaicPodcasts) 0) }}
+    {{ with index .Site.Data.charts "se" }}
+      {{ with .podcasts }}
+        {{ $mosaicPodcasts = . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <section class="home-hero">
+    <div class="bg">
+      <div class="wrap">
+        {{/* Mosaic logo made from top covers */}}
+        {{ $cols := 24 }}
+        {{ $rows := 6 }}
+        {{ $tile := div 1000 $cols }}
+        {{ $fs := 140 }}
+        {{ if eq .Site.Language.Lang "us" }}{{ $fs = 120 }}{{ end }}
+        {{ if eq .Site.Language.Lang "fi" }}{{ $fs = 108 }}{{ end }}
+        {{ if or (eq .Site.Language.Lang "dk") (eq .Site.Language.Lang "no") }}{{ $fs = 124 }}{{ end }}
+        {{ $prefixLen := 130 }}
+        {{ $suffixLen := 520 }}
+        {{ if eq .Site.Language.Lang "us" }}{{ $prefixLen = 132 }}{{ $suffixLen = 650 }}{{ end }}
+        {{ if eq .Site.Language.Lang "fi" }}{{ $prefixLen = 118 }}{{ $suffixLen = 600 }}{{ end }}
+        {{ if or (eq .Site.Language.Lang "dk") (eq .Site.Language.Lang "no") }}{{ $prefixLen = 116 }}{{ $suffixLen = 650 }}{{ end }}
+        {{ $heartLen := 100 }}
+        {{ $logoGap := 18 }}
+        {{ $logoTotal := add (add (add $prefixLen $heartLen) $suffixLen) (mul $logoGap 2) }}
+        {{ $logoStart := div (sub 1000 $logoTotal) 2 }}
+        {{ $heartX := add (add $logoStart $prefixLen) $logoGap }}
+        {{ $suffixX := add (add $heartX $heartLen) $logoGap }}
+        {{ $heartY := 75 }}
+        {{ $heartPath := "M50 90C20 62 6 47 6 28C6 12 18 2 33 2C41 2 47 6 50 13C53 6 59 2 67 2C82 2 94 12 94 28C94 47 80 62 50 90Z" }}
+        <svg class="mosaic-logo" viewBox="0 0 1000 240" role="img" aria-label="{{ i18n "mosaic_title" }}" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <clipPath id="logoClip" clipPathUnits="userSpaceOnUse">
+              <text x="{{ $logoStart }}" y="50%" dy=".35em" class="mosaic-text" font-size="{{ $fs }}" textLength="{{ $prefixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_prefix" }}</text>
+              <path d="{{ $heartPath }}" transform="translate({{ $heartX }} {{ $heartY }})" />
+              <text x="{{ $suffixX }}" y="50%" dy=".35em" class="mosaic-text" font-size="{{ $fs }}" textLength="{{ $suffixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_suffix" }}</text>
+            </clipPath>
+          </defs>
+          <!-- Fallback gradient fill inside text mask to keep logo filled even without images -->
+          <g clip-path="url(#logoClip)">
+            <defs>
+              <linearGradient id="mosaicFallback" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1000" height="240" fill="url(#mosaicFallback)" opacity="0.35" />
+          </g>
+          {{ if gt (len $mosaicPodcasts) 0 }}
+            <g clip-path="url(#logoClip)" class="mosaic-shadow">
+              {{ $podcastCount := len $mosaicPodcasts }}
+              {{ range $i := seq 0 (sub (mul $cols $rows) 1) }}
+                {{ $p := index $mosaicPodcasts (mod $i $podcastCount) }}
+                {{ $img := (or $p.artworkUrl $p.artworkUrl100) }}
+                {{ $imgSmall := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "100x100" $img) $img) }}
+                {{ $x := mul (mod $i $cols) $tile }}
+                {{ $y := mul (div $i $cols) $tile }}
+                {{ if $img }}
+                  <image href="{{ $imgSmall }}" xlink:href="{{ $imgSmall }}" x="{{ $x }}" y="{{ $y }}" width="{{ $tile }}" height="{{ $tile }}" preserveAspectRatio="xMidYMid slice" />
+                {{ end }}
+              {{ end }}
+              <!-- Contrast overlay within mask -->
+              <rect x="0" y="0" width="1000" height="240" fill="#000" opacity="0.15" />
+            </g>
+          {{ end }}
+          <text x="{{ $logoStart }}" y="50%" dy=".35em" class="mosaic-text mosaic-outline" font-size="{{ $fs }}" textLength="{{ $prefixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_prefix" }}</text>
+          <path class="mosaic-outline" d="{{ $heartPath }}" transform="translate({{ $heartX }} {{ $heartY }})" />
+          <text x="{{ $suffixX }}" y="50%" dy=".35em" class="mosaic-text mosaic-outline" font-size="{{ $fs }}" textLength="{{ $suffixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_suffix" }}</text>
+        </svg>
+        <p class="kicker">{{ i18n "home_kicker" }}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="{{ "/charts/" | relURL }}">{{ i18n "explore_top" }}</a>
+          <a class="btn btn-secondary" href="{{ "/genres/" | relURL }}">{{ i18n "categories" }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{ if not $data }}
+    <p>{{ i18n "no_data" }}</p>
+    <p><a href="{{ "/charts/" | relURL }}">{{ i18n "top_podcasts" }}</a></p>
+  {{ else }}
+    {{/* Topplistor sektion */}}
+    <section class="section">
+      <h2 class="section-title">{{ i18n "home_top_headline" }}</h2>
+      <p class="section-sub">{{ i18n "home_top_sub" }}</p>
+      <div class="tile-grid">
+        {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
+        {{ range $i, $pod := first 12 $data.podcasts }}
+          {{ $nameSlug := (default "pod" $pod.slug) }}
+          {{ $id := printf "%v" $pod.id }}
+          {{ if not $isCI }}
+            {{ $.Scratch.Set "hasPodData" false }}
+            {{ range $k, $v := $.Site.Data.episodes }}
+              {{ if eq (printf "%v" $v.podcast.id) $id }}
+                {{ $.Scratch.Set "hasPodData" true }}
+              {{ end }}
+            {{ end }}
+          {{ else }}
+            {{ $.Scratch.Set "hasPodData" true }}
+          {{ end }}
+          {{ $href := (print ("/pod/" | relURL) $id "/" $nameSlug "/") }}
+          {{ if not ($.Scratch.Get "hasPodData") }}
+            {{ with $pod.url }}{{ $href = . }}{{ end }}
+          {{ end }}
+          <a class="pod-tile" href="{{ $href }}" aria-label="{{ $pod.name }}" {{ if not ($.Scratch.Get "hasPodData") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+            <div class="art">
+              {{ $img := (or $pod.artworkUrl $pod.artworkUrl100) }}
+              {{ $img200 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "200x200" $img) $img) }}
+              {{ $img400 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "400x400" $img) $img) }}
+              <img src="{{ $img }}" srcset="{{ $img200 }} 200w, {{ $img400 }} 400w, {{ $img }} 600w" sizes="(max-width: 600px) 45vw, (max-width: 1200px) 22vw, 200px" alt="{{ $pod.name }}" loading="lazy" decoding="async" width="200" height="200" {{ if lt $i 4 }}fetchpriority="high"{{ end }} />
+            </div>
+            <div class="text">
+              <div class="name">{{ $pod.name }}</div>
+              <div class="artist">{{ $pod.artistName }}</div>
+            </div>
+          </a>
+        {{ end }}
+      </div>
+      <p class="section-sub"><a href="{{ "/charts/" | relURL }}">{{ i18n "view_all_charts" }}</a></p>
+    </section>
+
+    {{/* Senast uppdaterade sektion (baserad på senaste avsnitt) */}}
+    {{ if not $isCI }}
+      {{ $items := slice }}
+      {{ range $key, $val := .Site.Data.episodes }}
+        {{ $eps := $val.episodes }}
+        {{ if gt (len $eps) 0 }}
+          {{ $sorted := sort $eps "pub_date" "desc" }}
+          {{ $latest := index $sorted 0 }}
+          {{ $items = $items | append (dict "pod" $val.podcast "latest" $latest) }}
+        {{ end }}
+      {{ end }}
+      {{ $recent := first 12 (sort (where $items "latest.pub_date" "ne" nil) "latest.pub_date" "desc") }}
+      {{ if gt (len $recent) 0 }}
+    <section class="section">
+      <h2 class="section-title">{{ i18n "home_recent_headline" }}</h2>
+      <p class="section-sub">{{ i18n "home_recent_sub" }}</p>
+      <div class="tile-grid">
+            {{ range $recent }}
+              {{ $it := . }}
+              {{ $p := $it.pod }}
+              {{ $latest := $it.latest }}
+              {{ $podSlug := (default "pod" $p.slug) }}
+              {{ $id := printf "%v" $p.id }}
+              {{ $.Scratch.Set "hasPodDataR" true }}
+              {{ $href := (print ("/pod/" | relURL) $id "/" $podSlug "/") }}
+              <a class="pod-tile" href="{{ $href }}">
+                <div class="art">
+                  {{ with (or $p.artworkUrl $p.artworkUrl100) }}<img src="{{ . }}" alt="{{ $p.name }}" loading="lazy" decoding="async" width="200" height="200" />{{ end }}
+                </div>
+                <div class="text">
+                  <div class="name">{{ $p.name }}</div>
+              <div class="artist">{{ $latest.title }}</div>
+            </div>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+      {{ end }}
+    {{ end }}
+
+    {{/* Kategorisektioner (prioriterade) */}}
+    {{ $cats := .Site.Params.featured_genres }}
+    {{ range $cats }}
+      {{ $cat := . }}
+      {{ $pods := where $data.podcasts "genres" "intersect" (slice $cat) }}
+      {{ if gt (len $pods) 0 }}
+        <section class="section">
+          {{/* Headline + subhead: prefer SEO home_* overrides, then fallback to generic */}}
+          {{ $chead := $cat }}
+          {{ $csub := "" }}
+          {{ with (index $.Site.Data "seo") }}
+            {{ with (index . "se") }}
+              {{ $gfile := (index . "genres") }}
+              {{ with (index $gfile "genres") }}
+                {{ with (index . $cat) }}
+                  {{ $chead = (or .home_headline .headline $cat) }}
+                  {{ $csub = (or .home_sub .sub "") }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          <h2 class="section-title">{{ $chead }}</h2>
+          {{ if $csub }}<h3 class="section-sub">{{ $csub }}</h3>{{ end }}
+          <div class="tile-grid">
+            {{ range first 8 $pods }}
+              {{ $pod := . }}
+              {{ $nameSlug := (default "pod" $pod.slug) }}
+              <a class="pod-tile" href="{{ "/pod/" | relURL }}{{ $pod.id }}/{{ $nameSlug }}/">
+                <div class="art">
+                  {{ $img := (or $pod.artworkUrl $pod.artworkUrl100) }}
+                  {{ $img200 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "200x200" $img) $img) }}
+                  {{ $img400 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "400x400" $img) $img) }}
+                  <img src="{{ $img }}" srcset="{{ $img200 }} 200w, {{ $img400 }} 400w, {{ $img }} 600w" sizes="(max-width: 600px) 45vw, (max-width: 1200px) 22vw, 200px" alt="{{ $pod.name }}" loading="lazy" decoding="async" width="200" height="200" />
+                </div>
+                <div class="text">
+                  <div class="name">{{ $pod.name }}</div>
+                  <div class="artist">{{ $pod.artistName }}</div>
+                </div>
+              </a>
+            {{ end }}
+          </div>
+          <p class="section-sub"><a href="{{ "/genres/" | relURL }}">{{ i18n "view_all_categories" }}</a></p>
+        </section>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

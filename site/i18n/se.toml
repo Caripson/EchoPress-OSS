@@ -1,0 +1,270 @@
+[top_podcasts]
+other = "Topplistor"
+
+[no_data]
+other = "Ingen topplista tillgänglig."
+
+[view_in_apple]
+other = "Visa i Apple Podcasts"
+
+[rss_feed]
+other = "RSS-flöde"
+
+[last_updated]
+other = "Senast uppdaterad"
+
+[episodes]
+other = "Avsnitt"
+
+[view_podcast]
+other = "Visa podd"
+
+[categories]
+other = "Kategorier"
+
+[mosaic_title]
+other = "Vi älskar poddar"
+
+[mosaic_prefix]
+other = "Vi"
+
+[mosaic_suffix]
+other = "Poddar"
+
+[home_kicker]
+other = "Hitta din nästa favoritpodd. Vi samlar Sveriges bästa podcasts – uppdaterat dagligen."
+
+[explore_top]
+other = "Utforska topp 100"
+
+[start_listening]
+other = "Börja lyssna"
+
+[view_all_categories]
+other = "Visa alla kategorier →"
+
+[view_all_charts]
+other = "Visa alla topplistor →"
+
+[top_in_country]
+other = "Topp i {{ .Country }}"
+
+[recently_updated]
+other = "Senast uppdaterade"
+
+[latest_posts]
+other = "Senaste inläggen"
+
+[pinned]
+other = "Fästa"
+
+[recent]
+other = "Nyligen"
+
+[archives]
+other = "Arkiv"
+
+[charts_top_10]
+other = "Topp 10"
+
+[charts_top_100]
+other = "Topp 100"
+
+[show_more]
+other = "Visa fler"
+
+[range_1_50]
+other = "1–50"
+
+[range_51_100]
+other = "51–100"
+
+[charts_mosaic_title]
+other = "Topplistor"
+
+[charts_kicker]
+other = "100 mest spelade poddar och topp 10 per kategori."
+
+[charts_top_10_genre]
+other = "Topp 10 — {{ .Genre }}"
+
+# Per-genre overrides for Charts page (Swedish)
+[charts_top_10_Samhalle_och_kultur]
+other = "Topp 10 poddar inom samhälle och kultur i Sverige"
+[charts_sub_Samhalle_och_kultur]
+other = "Samtal om samhälle, kultur och livsstil — mest lyssnat nu."
+
+[charts_top_10_Komedi]
+other = "Topp 10 komedipoddar i Sverige"
+[charts_sub_Komedi]
+other = "Humor, snack och standup — roligast just nu."
+
+[charts_top_10_Verkliga_brott]
+other = "Topp 10 true crime‑poddar (verkliga brott) i Sverige"
+[charts_sub_Verkliga_brott]
+other = "Mordfall, granskningar och kriminalgåtor som engagerar."
+
+[charts_top_10_Nyheter]
+other = "Topp 10 nyhetspoddar i Sverige"
+[charts_sub_Nyheter]
+other = "Dagliga nyheter, politik och fördjupning."
+
+[charts_top_10_Naringsliv]
+other = "Topp 10 näringslivs- och businesspoddar i Sverige"
+[charts_sub_Naringsliv]
+other = "Företagande, finans, tech och ledarskap."
+
+# Charts page meta
+[charts_meta_title]
+other = "Podcasttopplistor i Sverige — Topp 100 & Topp 10 per kategori"
+[charts_meta_desc]
+other = "Upptäck Sveriges populäraste poddar: Topp 100 totalt samt Topp 10 i Nyheter, Komedi, Verkliga brott, Näringsliv och Samhälle & kultur. Uppdateras dagligen."
+
+[ownership_disclaimer]
+other = "Podden och tillhörande omslagsbild på den här sidan tillhör {{ .Author }}. Innehållet i podden är skapat av {{ .Author }} och inte av, eller tillsammans med, {{ .Site }}."
+
+[latest_episodes]
+other = "Senaste avsnitten"
+
+[playback_speed]
+other = "Uppspelningshastighet"
+
+[open_episode]
+other = "Öppna avsnitt"
+
+[latest_label]
+other = "Senaste"
+
+[average_length]
+other = "Snittlängd"
+
+[update_frequency]
+other = "Uppdateringstakt"
+
+[frequency_daily]
+other = "Dagligen"
+
+[frequency_several_weekly]
+other = "Flera gånger i veckan"
+
+[frequency_weekly]
+other = "Varje vecka"
+
+[frequency_biweekly]
+other = "Varannan vecka"
+
+[frequency_monthly]
+other = "Varje månad"
+
+[frequency_irregular]
+other = "Oregelbundet"
+
+[frequency_unknown]
+other = "Okänd"
+
+[total_listening_time]
+other = "Total speltid"
+
+[first_episode]
+other = "Första avsnittet"
+
+[recently_updated_pods]
+other = "Senast uppdaterade poddar"
+
+# SEO: Homepage headlines/subheads
+[home_top_headline]
+other = "Sveriges mest populära poddar just nu"
+
+[home_top_sub]
+other = "De mest lyssnade poddarna i Sverige – uppdaterad dagligen."
+
+[home_recent_headline]
+other = "Nya poddavsnitt att lyssna på idag"
+
+[home_recent_sub]
+other = "Färska avsnitt direkt från alla poddar – alltid aktuellt."
+
+[top_podcasts_count]
+other = "Topp {{ .Count }} poddar"
+
+[empty_genre]
+other = "Inga poddar hittades i denna kategori ännu."
+
+[back_to_all_categories]
+other = "Tillbaka till alla kategorier"
+
+[explore_by_category]
+other = "Utforska poddar efter kategori"
+
+[podcasts_label]
+other = "Poddar"
+
+[pod_credit]
+other = "Podden {{ .Name }} görs av {{ .Author }}."
+[search]
+other = "Sök"
+
+[close_menu]
+other = "Stäng menyn"
+
+[search_podcasts]
+other = "Sök poddar"
+
+[search_placeholder]
+other = "Sök poddar..."
+[footer_tagline]
+other = "Upptäck poddar: topplistor, kategorier och avsnitt"
+
+[footer_text]
+other = "Upptäck, följ och spela dina favoritpoddar. Vi samlar topplistor och kategorier så du snabbt hittar rätt avsnitt för varje tillfälle."
+
+[footer_quicklinks]
+other = "Snabblänkar"
+
+[footer_explore]
+other = "Utforska"
+
+[footer_info]
+other = "Information"
+
+[footer_about]
+other = "Om oss"
+
+[footer_contact]
+other = "Kontakt"
+
+[footer_ad]
+other = "Annons & samarbete"
+
+[footer_sources]
+other = "Källor & data"
+
+[cookie_settings]
+other = "Cookie‑inställningar"
+
+[countries]
+other = "Länder"
+
+[change_country]
+other = "Byt land"
+
+[see_all_countries]
+other = "Visa alla länder"
+
+[countries_title]
+other = "Välj land"
+
+[countries_intro]
+other = "Välj vilken podcastmarknad du vill utforska. När fler europeiska länder läggs till visas de här utan att headern behöver växa."
+
+[country_podcast_count]
+other = "{{ .Count }} poddar i topplistan"
+
+[country_data_pending]
+other = "Data kommer snart"
+
+[current_country]
+other = "Aktuell"
+
+[open_country]
+other = "Öppna"

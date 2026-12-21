@@ -1,0 +1,887 @@
+{
+  "version": 1,
+  "source": "https://itunes.apple.com/WebObjects/MZStoreServices.woa/ws/genres?id=26",
+  "root_id": "26",
+  "items": [
+    {
+      "id": "1301",
+      "apple_name": "Arts",
+      "apple_slug": "arts",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1482",
+      "apple_name": "Books",
+      "apple_slug": "books",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1402",
+      "apple_name": "Design",
+      "apple_slug": "design",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1459",
+      "apple_name": "Fashion & Beauty",
+      "apple_slug": "fashion-beauty",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1306",
+      "apple_name": "Food",
+      "apple_slug": "food",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1405",
+      "apple_name": "Performing Arts",
+      "apple_slug": "performing-arts",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1406",
+      "apple_name": "Visual Arts",
+      "apple_slug": "visual-arts",
+      "level": 2,
+      "parent_id": "1301",
+      "parent_apple_name": "Arts"
+    },
+    {
+      "id": "1321",
+      "apple_name": "Business",
+      "apple_slug": "business",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1410",
+      "apple_name": "Careers",
+      "apple_slug": "careers",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1493",
+      "apple_name": "Entrepreneurship",
+      "apple_slug": "entrepreneurship",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1412",
+      "apple_name": "Investing",
+      "apple_slug": "investing",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1491",
+      "apple_name": "Management",
+      "apple_slug": "management",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1492",
+      "apple_name": "Marketing",
+      "apple_slug": "marketing",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1494",
+      "apple_name": "Non-Profit",
+      "apple_slug": "non-profit",
+      "level": 2,
+      "parent_id": "1321",
+      "parent_apple_name": "Business"
+    },
+    {
+      "id": "1303",
+      "apple_name": "Comedy",
+      "apple_slug": "comedy",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1496",
+      "apple_name": "Comedy Interviews",
+      "apple_slug": "comedy-interviews",
+      "level": 2,
+      "parent_id": "1303",
+      "parent_apple_name": "Comedy"
+    },
+    {
+      "id": "1495",
+      "apple_name": "Improv",
+      "apple_slug": "improv",
+      "level": 2,
+      "parent_id": "1303",
+      "parent_apple_name": "Comedy"
+    },
+    {
+      "id": "1497",
+      "apple_name": "Stand-Up",
+      "apple_slug": "stand-up",
+      "level": 2,
+      "parent_id": "1303",
+      "parent_apple_name": "Comedy"
+    },
+    {
+      "id": "1304",
+      "apple_name": "Education",
+      "apple_slug": "education",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1501",
+      "apple_name": "Courses",
+      "apple_slug": "courses",
+      "level": 2,
+      "parent_id": "1304",
+      "parent_apple_name": "Education"
+    },
+    {
+      "id": "1499",
+      "apple_name": "How To",
+      "apple_slug": "how-to",
+      "level": 2,
+      "parent_id": "1304",
+      "parent_apple_name": "Education"
+    },
+    {
+      "id": "1498",
+      "apple_name": "Language Learning",
+      "apple_slug": "language-learning",
+      "level": 2,
+      "parent_id": "1304",
+      "parent_apple_name": "Education"
+    },
+    {
+      "id": "1500",
+      "apple_name": "Self-Improvement",
+      "apple_slug": "self-improvement",
+      "level": 2,
+      "parent_id": "1304",
+      "parent_apple_name": "Education"
+    },
+    {
+      "id": "1483",
+      "apple_name": "Fiction",
+      "apple_slug": "fiction",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1486",
+      "apple_name": "Comedy Fiction",
+      "apple_slug": "comedy-fiction",
+      "level": 2,
+      "parent_id": "1483",
+      "parent_apple_name": "Fiction"
+    },
+    {
+      "id": "1484",
+      "apple_name": "Drama",
+      "apple_slug": "drama",
+      "level": 2,
+      "parent_id": "1483",
+      "parent_apple_name": "Fiction"
+    },
+    {
+      "id": "1485",
+      "apple_name": "Science Fiction",
+      "apple_slug": "science-fiction",
+      "level": 2,
+      "parent_id": "1483",
+      "parent_apple_name": "Fiction"
+    },
+    {
+      "id": "1511",
+      "apple_name": "Government",
+      "apple_slug": "government",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1512",
+      "apple_name": "Health & Fitness",
+      "apple_slug": "health-fitness",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1513",
+      "apple_name": "Alternative Health",
+      "apple_slug": "alternative-health",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1514",
+      "apple_name": "Fitness",
+      "apple_slug": "fitness",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1518",
+      "apple_name": "Medicine",
+      "apple_slug": "medicine",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1517",
+      "apple_name": "Mental Health",
+      "apple_slug": "mental-health",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1515",
+      "apple_name": "Nutrition",
+      "apple_slug": "nutrition",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1516",
+      "apple_name": "Sexuality",
+      "apple_slug": "sexuality",
+      "level": 2,
+      "parent_id": "1512",
+      "parent_apple_name": "Health & Fitness"
+    },
+    {
+      "id": "1487",
+      "apple_name": "History",
+      "apple_slug": "history",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1305",
+      "apple_name": "Kids & Family",
+      "apple_slug": "kids-family",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1519",
+      "apple_name": "Education for Kids",
+      "apple_slug": "education-for-kids",
+      "level": 2,
+      "parent_id": "1305",
+      "parent_apple_name": "Kids & Family"
+    },
+    {
+      "id": "1521",
+      "apple_name": "Parenting",
+      "apple_slug": "parenting",
+      "level": 2,
+      "parent_id": "1305",
+      "parent_apple_name": "Kids & Family"
+    },
+    {
+      "id": "1522",
+      "apple_name": "Pets & Animals",
+      "apple_slug": "pets-animals",
+      "level": 2,
+      "parent_id": "1305",
+      "parent_apple_name": "Kids & Family"
+    },
+    {
+      "id": "1520",
+      "apple_name": "Stories for Kids",
+      "apple_slug": "stories-for-kids",
+      "level": 2,
+      "parent_id": "1305",
+      "parent_apple_name": "Kids & Family"
+    },
+    {
+      "id": "1502",
+      "apple_name": "Leisure",
+      "apple_slug": "leisure",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1510",
+      "apple_name": "Animation & Manga",
+      "apple_slug": "animation-manga",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1503",
+      "apple_name": "Automotive",
+      "apple_slug": "automotive",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1504",
+      "apple_name": "Aviation",
+      "apple_slug": "aviation",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1506",
+      "apple_name": "Crafts",
+      "apple_slug": "crafts",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1507",
+      "apple_name": "Games",
+      "apple_slug": "games",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1505",
+      "apple_name": "Hobbies",
+      "apple_slug": "hobbies",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1508",
+      "apple_name": "Home & Garden",
+      "apple_slug": "home-garden",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1509",
+      "apple_name": "Video Games",
+      "apple_slug": "video-games",
+      "level": 2,
+      "parent_id": "1502",
+      "parent_apple_name": "Leisure"
+    },
+    {
+      "id": "1310",
+      "apple_name": "Music",
+      "apple_slug": "music",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1523",
+      "apple_name": "Music Commentary",
+      "apple_slug": "music-commentary",
+      "level": 2,
+      "parent_id": "1310",
+      "parent_apple_name": "Music"
+    },
+    {
+      "id": "1524",
+      "apple_name": "Music History",
+      "apple_slug": "music-history",
+      "level": 2,
+      "parent_id": "1310",
+      "parent_apple_name": "Music"
+    },
+    {
+      "id": "1525",
+      "apple_name": "Music Interviews",
+      "apple_slug": "music-interviews",
+      "level": 2,
+      "parent_id": "1310",
+      "parent_apple_name": "Music"
+    },
+    {
+      "id": "1489",
+      "apple_name": "News",
+      "apple_slug": "news",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1490",
+      "apple_name": "Business News",
+      "apple_slug": "business-news",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1526",
+      "apple_name": "Daily News",
+      "apple_slug": "daily-news",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1531",
+      "apple_name": "Entertainment News",
+      "apple_slug": "entertainment-news",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1530",
+      "apple_name": "News Commentary",
+      "apple_slug": "news-commentary",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1527",
+      "apple_name": "Politics",
+      "apple_slug": "politics",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1529",
+      "apple_name": "Sports News",
+      "apple_slug": "sports-news",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1528",
+      "apple_name": "Tech News",
+      "apple_slug": "tech-news",
+      "level": 2,
+      "parent_id": "1489",
+      "parent_apple_name": "News"
+    },
+    {
+      "id": "1314",
+      "apple_name": "Religion & Spirituality",
+      "apple_slug": "religion-spirituality",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1438",
+      "apple_name": "Buddhism",
+      "apple_slug": "buddhism",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1439",
+      "apple_name": "Christianity",
+      "apple_slug": "christianity",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1463",
+      "apple_name": "Hinduism",
+      "apple_slug": "hinduism",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1440",
+      "apple_name": "Islam",
+      "apple_slug": "islam",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1441",
+      "apple_name": "Judaism",
+      "apple_slug": "judaism",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1532",
+      "apple_name": "Religion",
+      "apple_slug": "religion",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1444",
+      "apple_name": "Spirituality",
+      "apple_slug": "spirituality",
+      "level": 2,
+      "parent_id": "1314",
+      "parent_apple_name": "Religion & Spirituality"
+    },
+    {
+      "id": "1533",
+      "apple_name": "Science",
+      "apple_slug": "science",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1538",
+      "apple_name": "Astronomy",
+      "apple_slug": "astronomy",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1539",
+      "apple_name": "Chemistry",
+      "apple_slug": "chemistry",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1540",
+      "apple_name": "Earth Sciences",
+      "apple_slug": "earth-sciences",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1541",
+      "apple_name": "Life Sciences",
+      "apple_slug": "life-sciences",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1536",
+      "apple_name": "Mathematics",
+      "apple_slug": "mathematics",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1534",
+      "apple_name": "Natural Sciences",
+      "apple_slug": "natural-sciences",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1537",
+      "apple_name": "Nature",
+      "apple_slug": "nature",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1542",
+      "apple_name": "Physics",
+      "apple_slug": "physics",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1535",
+      "apple_name": "Social Sciences",
+      "apple_slug": "social-sciences",
+      "level": 2,
+      "parent_id": "1533",
+      "parent_apple_name": "Science"
+    },
+    {
+      "id": "1324",
+      "apple_name": "Society & Culture",
+      "apple_slug": "society-culture",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1543",
+      "apple_name": "Documentary",
+      "apple_slug": "documentary",
+      "level": 2,
+      "parent_id": "1324",
+      "parent_apple_name": "Society & Culture"
+    },
+    {
+      "id": "1302",
+      "apple_name": "Personal Journals",
+      "apple_slug": "personal-journals",
+      "level": 2,
+      "parent_id": "1324",
+      "parent_apple_name": "Society & Culture"
+    },
+    {
+      "id": "1443",
+      "apple_name": "Philosophy",
+      "apple_slug": "philosophy",
+      "level": 2,
+      "parent_id": "1324",
+      "parent_apple_name": "Society & Culture"
+    },
+    {
+      "id": "1320",
+      "apple_name": "Places & Travel",
+      "apple_slug": "places-travel",
+      "level": 2,
+      "parent_id": "1324",
+      "parent_apple_name": "Society & Culture"
+    },
+    {
+      "id": "1544",
+      "apple_name": "Relationships",
+      "apple_slug": "relationships",
+      "level": 2,
+      "parent_id": "1324",
+      "parent_apple_name": "Society & Culture"
+    },
+    {
+      "id": "1545",
+      "apple_name": "Sports",
+      "apple_slug": "sports",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1549",
+      "apple_name": "Baseball",
+      "apple_slug": "baseball",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1548",
+      "apple_name": "Basketball",
+      "apple_slug": "basketball",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1554",
+      "apple_name": "Cricket",
+      "apple_slug": "cricket",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1560",
+      "apple_name": "Fantasy Sports",
+      "apple_slug": "fantasy-sports",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1547",
+      "apple_name": "Football",
+      "apple_slug": "football",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1553",
+      "apple_name": "Golf",
+      "apple_slug": "golf",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1550",
+      "apple_name": "Hockey",
+      "apple_slug": "hockey",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1552",
+      "apple_name": "Rugby",
+      "apple_slug": "rugby",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1551",
+      "apple_name": "Running",
+      "apple_slug": "running",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1546",
+      "apple_name": "Soccer",
+      "apple_slug": "soccer",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1558",
+      "apple_name": "Swimming",
+      "apple_slug": "swimming",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1556",
+      "apple_name": "Tennis",
+      "apple_slug": "tennis",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1557",
+      "apple_name": "Volleyball",
+      "apple_slug": "volleyball",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1559",
+      "apple_name": "Wilderness",
+      "apple_slug": "wilderness",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1555",
+      "apple_name": "Wrestling",
+      "apple_slug": "wrestling",
+      "level": 2,
+      "parent_id": "1545",
+      "parent_apple_name": "Sports"
+    },
+    {
+      "id": "1309",
+      "apple_name": "TV & Film",
+      "apple_slug": "tv-film",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1562",
+      "apple_name": "After Shows",
+      "apple_slug": "after-shows",
+      "level": 2,
+      "parent_id": "1309",
+      "parent_apple_name": "TV & Film"
+    },
+    {
+      "id": "1564",
+      "apple_name": "Film History",
+      "apple_slug": "film-history",
+      "level": 2,
+      "parent_id": "1309",
+      "parent_apple_name": "TV & Film"
+    },
+    {
+      "id": "1565",
+      "apple_name": "Film Interviews",
+      "apple_slug": "film-interviews",
+      "level": 2,
+      "parent_id": "1309",
+      "parent_apple_name": "TV & Film"
+    },
+    {
+      "id": "1563",
+      "apple_name": "Film Reviews",
+      "apple_slug": "film-reviews",
+      "level": 2,
+      "parent_id": "1309",
+      "parent_apple_name": "TV & Film"
+    },
+    {
+      "id": "1561",
+      "apple_name": "TV Reviews",
+      "apple_slug": "tv-reviews",
+      "level": 2,
+      "parent_id": "1309",
+      "parent_apple_name": "TV & Film"
+    },
+    {
+      "id": "1318",
+      "apple_name": "Technology",
+      "apple_slug": "technology",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    },
+    {
+      "id": "1488",
+      "apple_name": "True Crime",
+      "apple_slug": "true-crime",
+      "level": 1,
+      "parent_id": null,
+      "parent_apple_name": null
+    }
+  ]
+}

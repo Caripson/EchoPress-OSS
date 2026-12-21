@@ -1,0 +1,6 @@
+ignoreFiles = [
+  "^data/rss/.*$",
+  "^data/episodes/.*$",
+  "^content/[0-9]+/.*$",
+  "^static/api/.*$"
+]

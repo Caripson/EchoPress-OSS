@@ -1,0 +1,42 @@
+{{- $sv := eq .Params.lang "sv" -}}
+{{- $demo := eq .Section "demo" -}}
+{{- $home := cond $sv ("sv/" | relURL) site.Home.RelPermalink -}}
+<!doctype html>
+<html lang="{{ if $sv }}sv{{ else }}en{{ end }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">{{ if $sv }}Hoppa till innehållet{{ else }}Skip to content{{ end }}</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      {{ partial "brand.html" . }}
+      <nav aria-label="{{ if $sv }}Huvudmeny{{ else }}Main{{ end }}">
+        {{ if $demo }}
+          <a class="menu-link" href="{{ $home }}">{{ partial "icon.html" "back" }} Om EchoPress</a>
+          <a class="menu-link" href="{{ "demo/" | relURL }}" {{ if .IsSection }}aria-current="page"{{ end }}>Poddtoppen</a>
+        {{ else }}
+          <a class="menu-link" href="#how">{{ .Params.process }}</a>
+          <a class="menu-link" href="#start">{{ .Params.start }}</a>
+          <a class="menu-link" href="{{ "demo/" | relURL }}">Demo</a>
+        {{ end }}
+        {{ if not $demo }}
+          <a class="language" hreflang="{{ if $sv }}en{{ else }}sv{{ end }}" href="{{ if $sv }}{{ site.Home.RelPermalink }}{{ else }}{{ "sv/" | relURL }}{{ end }}" lang="{{ if $sv }}en{{ else }}sv{{ end }}" aria-label="{{ if $sv }}EN – English{{ else }}SV – Svenska{{ end }}">{{ partial "icon.html" "globe" }}{{ if $sv }}EN{{ else }}SV{{ end }}</a>
+        {{ end }}
+        <a class="repo" href="{{ site.Params.repository }}" aria-label="EchoPress {{ if $sv }}på{{ else }}on{{ end }} GitHub">{{ partial "icon.html" "github" }} GitHub {{ partial "icon.html" "external" }}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap footer">
+    {{ partial "brand.html" . }}
+    <nav aria-label="{{ if $sv }}Sidfot{{ else }}Footer{{ end }}">
+      <a href="{{ site.Home.RelPermalink }}" hreflang="en">English</a>
+      <a href="{{ "sv/" | relURL }}" hreflang="sv">Svenska</a>
+      <a href="{{ "demo/" | relURL }}">Demo</a>
+      <a href="{{ site.Params.repository }}/blob/main/CONTRIBUTING.md">{{ if $sv }}Bidra{{ else }}Contribute{{ end }}</a>
+      <a href="{{ site.Params.repository }}/blob/main/LICENSE">{{ if $sv }}Licens{{ else }}License{{ end }}</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ with .Site.Params.page_title }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ .Site.Params.page_description }}" />
+    <meta name="author" content="{{ .Site.Params.site_name }}" />
+    <link rel="canonical" href="{{ .Site.Params.canonical | default .Site.BaseURL }}" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ .Site.Params.canonical | default .Site.BaseURL }}" />
+    <meta property="og:title" content="{{ .Site.Params.page_title | default .Site.Title }}" />
+    <meta property="og:description" content="{{ .Site.Params.page_description }}" />
+    <meta property="og:image" content="{{ .Site.Params.og_image | relURL }}" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="{{ .Site.Params.twitter_card | default "summary_large_image" }}" />
+    <meta name="twitter:url" content="{{ .Site.Params.canonical | default .Site.BaseURL }}" />
+    <meta name="twitter:title" content="{{ .Site.Params.page_title | default .Site.Title }}" />
+    <meta name="twitter:description" content="{{ .Site.Params.page_description }}" />
+    <meta name="twitter:image" content="{{ .Site.Params.og_image | relURL }}" />
+
+    <meta name="theme-color" content="#06b6d4" />
+    <link rel="icon" href="{{ "/favicon.svg" | relURL }}" type="image/svg+xml"/>
+    <link rel="icon" href="{{ "/favicon.ico" | relURL }}" sizes="any"/>
+    <link rel="apple-touch-icon" href="{{ "/favicon.svg" | relURL }}"/>
+    <link rel="stylesheet" href="{{ "/css/site.css" | relURL }}" />
+    <link rel="stylesheet" href="{{ "/css/landing.css" | relURL }}" />
+  </head>
+  <body class="landing">
+    <header>
+      <div class="container toolbar">
+        <a class="brand" href="{{ .Site.BaseURL }}" aria-label="{{ .Site.Title }}">
+          <img class="brand-logo" src="{{ "/logo.svg" | relURL }}" alt="{{ .Site.Title }}" decoding="async" />
+        </a>
+        <nav>
+          <!-- Links will be wired via params for local preview -->
+          {{ with .Site.Params.usURL }}<a href="{{ . }}">United States</a>{{ end }}
+          {{ if and .Site.Params.usURL .Site.Params.seURL }} · {{ end }}
+          {{ with .Site.Params.seURL }}<a href="{{ . }}">Sverige</a>{{ end }}
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer--legal">
+        <div class="container legal-row">
+          <div class="legal-left">© {{ now.Year }} {{ or .Site.Params.publisher .Site.Title }}</div>
+          <div class="legal-right">
+            <a href="#">About</a>
+            <span aria-hidden="true">·</span>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+  </html>

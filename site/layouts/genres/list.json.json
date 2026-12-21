@@ -1,0 +1,45 @@
+{{ $country := .Site.Language.Params.country | default (.Params.country | default "se") }}
+{{ $data := index .Site.Data.charts $country }}
+{{ $genreKey := .Params.genre_key }}
+{{ if $genreKey }}
+  {{ $subgenreKey := .Params.subgenre_key }}
+  {{ $pods := slice }}
+  {{ if $subgenreKey }}
+    {{ $subgenresData := index .Site.Data.charts "subgenres" }}
+    {{ $sgroot := dict }}
+    {{ with $subgenresData }}
+      {{ with (index . $country) }}
+        {{ $sgroot = . }}
+      {{ end }}
+    {{ end }}
+    {{ with $sgroot }}
+      {{ with (index . $.Params.genre_slug) }}
+        {{ with (index . $.Params.subgenre_slug) }}
+          {{ $pods = .podcasts }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ dict "title" .Title "country" $country "genre" $genreKey "subgenre" $subgenreKey "podcasts" $pods | jsonify }}
+  {{ else }}
+    {{ $pods = where $data.podcasts "genres" "intersect" (slice $genreKey) }}
+    {{ dict "title" .Title "country" $country "genre" $genreKey "podcasts" $pods | jsonify }}
+  {{ end }}
+{{ else }}
+  {{/* Prefer explicit content pages if present */}}
+  {{ $items := slice }}
+  {{ range .Pages }}
+    {{ $items = $items | append .Title }}
+  {{ end }}
+  {{ if gt (len $items) 0 }}
+    {{ dict "title" .Title "country" $country "genres" ($items | sort) | jsonify }}
+  {{ else }}
+    {{ $.Scratch.Set "genres" (slice) }}
+    {{ range $data.podcasts }}
+      {{ range .genres }}
+        {{ $.Scratch.Add "genres" (slice .) }}
+      {{ end }}
+    {{ end }}
+    {{ $unique := (uniq ($.Scratch.Get "genres")) | sort }}
+    {{ dict "title" .Title "country" $country "genres" $unique | jsonify }}
+  {{ end }}
+{{ end }}

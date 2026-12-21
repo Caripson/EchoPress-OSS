@@ -1,0 +1,16 @@
+{
+  "apple_storefront": "se",
+  "api_cache_control": "public,max-age=60",
+  "api_invalidation_paths": [
+    "/api/se/*"
+  ],
+  "api_s3_prefix": "api/se/",
+  "bucket": "",
+  "cloudfront_distribution_env": "PODRIN_CLOUDFRONT_DISTRIBUTION_ID_SE",
+  "domain": "se.example.org",
+  "language": "sv",
+  "locale": "sv-SE",
+  "site_key": "se",
+  "state_bucket_env": "PODRIN_STATE_BUCKET",
+  "state_prefix": "echopress"
+}

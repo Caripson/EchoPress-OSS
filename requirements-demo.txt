@@ -1,0 +1,2 @@
+# The Pages build needs only the public RSS override and exclusion lists.
+PyYAML==6.0.5

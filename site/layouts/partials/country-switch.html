@@ -1,0 +1,35 @@
+{{ $country := upper (.Site.Language.Params.country | default .Site.Language.Lang) }}
+{{ $name := .Site.Language.Params.country_name | default .Site.Language.LanguageName }}
+{{ $maxItems := 5 }}
+{{ $menuSites := slice }}
+{{ range site.Sites }}
+  {{ if eq .Language.Lang $.Site.Language.Lang }}
+    {{ $menuSites = $menuSites | append . }}
+  {{ end }}
+{{ end }}
+{{ range site.Sites }}
+  {{ if and (lt (len $menuSites) $maxItems) (ne .Language.Lang $.Site.Language.Lang) }}
+    {{ $menuSites = $menuSites | append . }}
+  {{ end }}
+{{ end }}
+<details class="country-switcher" data-country-menu>
+  <summary class="country-switch" aria-label="{{ i18n "change_country" }}">
+    {{ partial "country-flag.html" (dict "country" $country "class" "country-switch-flag") }}
+    <span class="country-switch-name">{{ $name }}</span>
+  </summary>
+  <div class="country-menu" aria-label="{{ i18n "change_country" }}">
+    <div class="country-menu-list">
+      {{ range $menuSites }}
+        {{ $itemCountry := lower (.Language.Params.country | default .Language.Lang) }}
+        {{ $itemCountryName := .Language.Params.country_name | default .Language.LanguageName }}
+        {{ $isCurrent := eq .Language.Lang $.Site.Language.Lang }}
+        <a class="country-menu-link{{ if $isCurrent }} is-current{{ end }}" href="{{ .Home.Permalink }}" data-country-weight="{{ .Language.Weight }}" data-current-weight="{{ $.Site.Language.Weight }}" {{ if $isCurrent }}aria-current="page"{{ end }}>
+          {{ partial "country-flag.html" (dict "country" $itemCountry "class" "country-menu-flag") }}
+          <span class="country-menu-name">{{ $itemCountryName }}</span>
+          {{ if $isCurrent }}<span class="country-menu-current">{{ i18n "current_country" }}</span>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+    <a class="country-menu-all" href="{{ "/countries/" | relURL }}">{{ i18n "see_all_countries" }}</a>
+  </div>
+</details>

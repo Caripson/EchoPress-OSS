@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="wrap show">
+  <a class="text-link" href="{{ "demo/" | relURL }}">{{ partial "icon.html" "back" }} Till topplistan</a>
+  <article>
+    <header class="show-heading">
+      {{ partial "cover.html" (dict "show" .) }}
+      <div>
+        <p class="eyebrow">#{{ .Weight }} · {{ .Params.genre }}</p>
+        <h1>{{ .Title }}</h1>
+        <p class="byline">{{ .Params.artist }}</p>
+        {{ with .Params.intro }}<p>{{ . }}</p>{{ end }}
+        <a class="text-link" href="{{ .Params.apple }}" rel="external">Öppna i Apple Podcasts {{ partial "icon.html" "external" }}</a>
+      </div>
+    </header>
+    <section aria-labelledby="episodes" class="episodes">
+      <h2 id="episodes">Senaste avsnitten</h2>
+      {{ range $index, $episode := .Params.episodes }}
+        <article class="episode" id="avsnitt-{{ add $index 1 }}" data-episode>
+          <div class="episode-meta">
+            {{ with $episode.date }}<time datetime="{{ . }}">{{ time.Format "2006-01-02" . }}</time>{{ end }}
+            {{ with $episode.duration }}<span>{{ . }}</span>{{ end }}
+          </div>
+          <h3>{{ $episode.title }}</h3>
+          {{ with $episode.summary }}<p>{{ . }}</p>{{ end }}
+          <audio preload="none" controls src="{{ $episode.audio }}" aria-label="Lyssna på {{ $episode.title }}"></audio>
+          <p class="audio-error" hidden>Det gick inte att spela avsnittet. <a href="{{ $.Params.apple }}">Öppna podden i Apple Podcasts</a>.</p>
+        </article>
+      {{ end }}
+      <p class="chart-note">Ljudet strömmas direkt från utgivaren när du trycker på spela. Omslag och avsnitt tillhör respektive upphovsperson.</p>
+    </section>
+  </article>
+</div>
+{{ end }}

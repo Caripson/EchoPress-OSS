@@ -1,0 +1,29 @@
+{{- $entity := dict "@context" "https://schema.org" "url" .Permalink "description" .Description "inLanguage" .Params.lang -}}
+{{- if ne .Section "demo" -}}
+  {{- $entity = merge $entity (dict
+    "@type" "SoftwareSourceCode" "@id" (print site.Home.Permalink "#echopress") "name" "EchoPress"
+    "codeRepository" site.Params.repository "programmingLanguage" "Python" "runtimePlatform" "Hugo"
+    "license" (print site.Params.repository "/blob/main/LICENSE") "image" ("images/echopress.webp" | absURL)) -}}
+{{- else if .IsSection -}}
+  {{- $items := slice -}}
+  {{- range $index, $show := .RegularPages.ByWeight -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "item"
+      (dict "@type" "PodcastSeries" "@id" (print $show.Permalink "#series") "url" $show.Permalink "name" $show.Title)) -}}
+  {{- end -}}
+  {{- $entity = merge $entity (dict "@type" "CollectionPage" "name" "Svenska poddtoppen"
+    "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)) -}}
+{{- else -}}
+  {{- $id := print .Permalink "#series" -}}
+  {{- $episodes := slice -}}
+  {{- range $index, $episode := .Params.episodes -}}
+    {{- $ep := dict "@type" "PodcastEpisode" "name" $episode.title "url" (printf "%s#avsnitt-%d" $.Permalink (add $index 1))
+      "partOfSeries" (dict "@id" $id) "associatedMedia" (dict "@type" "AudioObject" "contentUrl" $episode.audio) -}}
+    {{- with $episode.date }}{{ $ep = merge $ep (dict "datePublished" .) }}{{ end -}}
+    {{- with $episode.summary }}{{ $ep = merge $ep (dict "description" .) }}{{ end -}}
+    {{- $episodes = $episodes | append $ep -}}
+  {{- end -}}
+  {{- $entity = merge $entity (dict "@type" "PodcastSeries" "@id" $id "name" .Title
+    "genre" .Params.genre "sameAs" .Params.apple "episode" $episodes) -}}
+  {{- with .Params.art }}{{ $entity = merge $entity (dict "image" .) }}{{ end -}}
+{{- end -}}
+<script type="application/ld+json">{{ $entity | jsonify | safeJS }}</script>

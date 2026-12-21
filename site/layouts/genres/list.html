@@ -1,0 +1,219 @@
+{{ define "main" }}
+  {{ $country := .Site.Language.Params.country | default (.Params.country | default "se") }}
+  {{ $data := index .Site.Data.charts $country }}
+  {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
+  {{/* Guard against nil data by deriving a safe podcasts slice */}}
+  {{ $pods := slice }}
+  {{ with $data }}
+    {{ $pods = .podcasts }}
+  {{ end }}
+  {{ $genreKey := .Params.genre_key }}
+  {{ if $genreKey }}
+    {{ $subgenreKey := .Params.subgenre_key }}
+    {{/* Prefer pre-generated per-category JSON by matching frontmatter to data files. */}}
+    {{ $.Scratch.Delete "gmatch" }}
+    {{ if $subgenreKey }}
+      {{ $subgenresData := index .Site.Data.charts "subgenres" }}
+      {{ $sgroot := dict }}
+      {{ with $subgenresData }}
+        {{ with (index . $country) }}
+          {{ $sgroot = . }}
+        {{ end }}
+      {{ end }}
+      {{ $parentSlug := .Params.genre_slug }}
+      {{ $subSlug := .Params.subgenre_slug }}
+      {{ $parentData := dict }}
+      {{ with $sgroot }}
+        {{ with (index . $parentSlug) }}
+          {{ $parentData = . }}
+        {{ end }}
+      {{ end }}
+      {{ with (index $parentData $subSlug) }}
+        {{ $.Scratch.Set "gmatch" . }}
+      {{ end }}
+    {{ else }}
+      {{ $groot := (index (index .Site.Data.charts "genres") $country) }}
+      {{ if $groot }}
+        {{ range $k, $v := $groot }}
+          {{ if eq (or $v.genre "") $genreKey }}
+            {{ $.Scratch.Set "gmatch" $v }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $list := slice }}
+    {{ if not $subgenreKey }}
+      {{ $list = (where $pods "genres" "intersect" (slice $genreKey)) }}
+    {{ end }}
+    {{ with ($.Scratch.Get "gmatch") }}
+      {{ if gt (len .podcasts) 0 }}
+        {{ $list = .podcasts }}
+      {{ end }}
+    {{ end }}
+    {{ $count := len $list }}
+    {{/* SEO copy: headline + sub from data/seo/sv/genres.yml keyed by human genre name */}}
+    {{ $headline := .Title }}
+    {{ $sub := "" }}
+    {{ with (index .Site.Data "seo") }}
+      {{ $seoLang := (or (index . $country) (index . "se") (index . "us")) }}
+      {{ with $seoLang }}
+        {{ $gfile := (index . "genres") }}
+        {{ with (index $gfile "genres") }}
+          {{ with (index . $genreKey) }}
+            {{ $headline = (or .headline $headline) }}
+            {{ $sub = (or .sub $sub) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="page-head">
+      <div class="breadcrumb">
+        <a href="{{ "/genres/" | relURL }}">{{ i18n "categories" }}</a>
+        {{ if $subgenreKey }}
+          · <a href="{{ printf "/genres/%s/" .Params.genre_slug | relURL }}">{{ $genreKey }}</a> · {{ .Title }}
+        {{ else }}
+          · {{ .Title }}
+        {{ end }}
+      </div>
+      <h1 style="margin:0">{{ $headline }}</h1>
+      {{ if $sub }}<h2 class="section-sub">{{ $sub }}</h2>{{ end }}
+      <div class="meta">{{ i18n "top_podcasts_count" (dict "Count" $count) }}</div>
+    </div>
+    {{ if not $subgenreKey }}
+      {{ $subgenresData := index .Site.Data.charts "subgenres" }}
+      {{ $sgroot := dict }}
+      {{ with $subgenresData }}
+        {{ with (index . $country) }}
+          {{ $sgroot = . }}
+        {{ end }}
+      {{ end }}
+      {{ $children := dict }}
+      {{ with $sgroot }}
+        {{ with (index . $.Params.genre_slug) }}
+          {{ $children = . }}
+        {{ end }}
+      {{ end }}
+      {{ if gt (len $children) 0 }}
+        <div class="chips" style="margin:0 0 18px">
+          {{ range $slug, $payload := $children }}
+            {{ if ne $payload.seo_indexable false }}
+              {{ $childPods := $payload.podcasts | default (slice) }}
+              {{ $childCount := len $childPods }}
+              <a class="badge" href="{{ printf "/genres/%s/%s/" $.Params.genre_slug $slug | relURL }}">{{ $payload.subgenre }} <span>{{ $childCount }}</span></a>
+            {{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+    {{ if eq $count 0 }}
+      <div class="empty-state">
+        {{ i18n "empty_genre" }} <a href="{{ "/genres/" | relURL }}">{{ i18n "back_to_all_categories" }}</a>.
+      </div>
+    {{ else }}
+      <div class="tile-grid">
+        {{ range $list }}
+          {{ $pslug := (default "pod" .slug) }}
+          {{ $id := printf "%v" .id }}
+          {{ $podSlug := (print $id "/" $pslug) }}
+          {{ $cov := (or .artworkUrl .artworkUrl100) }}
+          {{ $cov200 := (cond (and $cov (gt (len (findRE "\\d{2,4}x\\d{2,4}" $cov)) 0)) (replaceRE "\\d{2,4}x\\d{2,4}" "200x200" $cov) $cov) }}
+          {{ $nm := .name }}
+          {{/* Determine href: prefer internal pod page if episodes data exists; else fallback to external Apple URL */}}
+          {{ $href := (print ("/pod/" | relURL) $podSlug "/") }}
+          {{ if not $isCI }}
+            {{ $.Scratch.Set "hasPodData" false }}
+            {{ range $k, $v := $.Site.Data.episodes }}
+              {{ if eq (printf "%v" $v.podcast.id) $id }}
+                {{ $.Scratch.Set "hasPodData" true }}
+              {{ end }}
+            {{ end }}
+          {{ else }}
+            {{ $.Scratch.Set "hasPodData" true }}
+          {{ end }}
+          {{ if not ($.Scratch.Get "hasPodData") }}
+            {{ with .url }}{{ $href = . }}{{ end }}
+          {{ end }}
+          <a class="pod-tile" href="{{ $href }}" aria-label="{{ .name }}" {{ if not ($.Scratch.Get "hasPodData") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+            <div class="art">
+              {{ with $cov200 }}<img src="{{ . }}" alt="{{ $nm }}" loading="lazy" decoding="async" width="200" height="200" />{{ end }}
+            </div>
+            <div class="text">
+              <div class="name">{{ .name }}</div>
+              <div class="artist">{{ .artistName }}</div>
+            </div>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ else }}
+    <div class="page-head">
+      <h1 style="margin:0">{{ i18n "categories" }}</h1>
+      <div class="meta">{{ i18n "explore_by_category" }}</div>
+    </div>
+    {{/* Desired display order per language */}}
+    {{ $order := .Site.Language.Params.all_genres }}
+    {{ if not (gt (len $order) 0) }}
+      {{ $order = .Site.Params.featured_genres | default (slice "Society & Culture" "Comedy" "True Crime" "News" "Business") }}
+    {{ end }}
+    {{ if not (gt (len $order) 0) }}
+      {{ $order = slice }}
+      {{ range $pods }}
+        {{ range .genres }}
+          {{ if not (in $order .) }}
+            {{ $order = $order | append . }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{/* Build sortable list (by count desc), fallback to $order if no data) */}}
+    {{ $genreData := (index (index $.Site.Data.charts "genres") $country) }}
+    {{ $items := slice }}
+    {{ range $order }}
+      {{ $name := . }}
+      {{ $match := where $.Pages "Title" "==" $name }}
+      {{ $href := (printf "/genres/%s/" (urlize $name) | relURL) }}
+      {{ $dataKey := (urlize $name) }}
+      {{ if gt (len $match) 0 }}
+        {{ $href = (index $match 0).RelPermalink }}
+        {{/* Derive data key from the page's actual URL path (already ASCII-slugified) */}}
+        {{ $dataKey = path.Base (strings.TrimSuffix "/" (index $match 0).RelPermalink) }}
+      {{ end }}
+      {{ $g := (index $genreData $dataKey) }}
+      {{ $inter := (where $pods "genres" "intersect" (slice $name)) }}
+      {{ $plist := $inter }}
+      {{ with $g }}
+        {{ $plist = .podcasts }}
+      {{ end }}
+      {{ $cnt := len $plist }}
+      {{ $cover := "" }}
+      {{ if gt (len $plist) 0 }}
+        {{ $p0 := index $plist 0 }}
+        {{ $cover = (or $p0.artworkUrl $p0.artworkUrl100) }}
+      {{ end }}
+      {{ $items = $items | append (dict "name" $name "count" $cnt "href" $href "cover" $cover "dataKey" $dataKey) }}
+    {{ end }}
+    {{ $sorted := sort $items "count" "desc" }}
+    <div class="tile-grid">
+      {{ range $sorted }}
+        {{ $nm := .name }}
+        {{ $gg := (index $genreData .dataKey) }}
+        {{ $plist := (where $pods "genres" "intersect" (slice $nm)) }}
+        {{ if $gg }}
+          {{ $plist = $gg.podcasts }}
+        {{ end }}
+        <a class="cover-item" href="{{ .href }}" aria-label="{{ .name }}">
+          {{/* Defer mini-covers render until in viewport */}}
+          {{ $urls := slice }}
+          {{ range first 8 $plist }}
+            {{ $c := (or .artworkUrl .artworkUrl100) }}
+            {{ $c100 := (cond (and $c (gt (len (findRE "\\d{2,4}x\\d{2,4}" $c)) 0)) (replaceRE "\\d{2,4}x\\d{2,4}" "100x100" $c) $c) }}
+            {{ $urls = $urls | append $c100 }}
+          {{ end }}
+          <div class="mini-covers defer-covers" data-srcs="{{ delimit $urls "|" }}" aria-hidden="true"></div>
+          <span class="cap">{{ .name }}</span>
+          <span class="cap2">{{ i18n "podcasts_label" }} <span class="badge">{{ .count }}</span></span>
+        </a>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,15 @@
+{{ $episodesKey := .Params.episodes_key }}
+{{ if not $episodesKey }}
+  {{ $items := slice }}
+  {{ range .Pages }}
+    {{ $items = $items | append (dict "title" .Title "permalink" .Permalink) }}
+  {{ end }}
+  {{ dict "title" .Title "pods" $items | jsonify }}
+{{ else }}
+  {{ $data := index .Site.Data.episodes $episodesKey }}
+  {{ if $data }}
+    {{ dict "title" .Title "podcast" $data.podcast "episodes" $data.episodes | jsonify }}
+  {{ else }}
+    {{ dict "title" .Title "podcast" nil "episodes" (slice) | jsonify }}
+  {{ end }}
+{{ end }}

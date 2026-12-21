@@ -1,0 +1,58 @@
+genres:
+  Society & Culture:
+    charts_headline: "Top 10 Society & Culture Podcasts in the US"
+    charts_sub: "Culture, lifestyle, and people — trending shows right now."
+  Comedy:
+    charts_headline: "Top 10 Comedy Podcasts in the US"
+    charts_sub: "Funniest talk, improv, and stand-up picks this week."
+  True Crime:
+    charts_headline: "Top 10 True Crime Podcasts in the US"
+    charts_sub: "Binge-worthy investigations, cold cases, and justice stories."
+  News:
+    charts_headline: "Top 10 News Podcasts in the US"
+    charts_sub: "Daily briefings, politics, and in-depth analysis."
+  Business:
+    charts_headline: "Top 10 Business Podcasts in the US"
+    charts_sub: "Entrepreneurship, finance, tech, and leadership insights."
+  Arts:
+    charts_headline: "Top Charts: Arts"
+    charts_sub: "Creativity, culture, and the arts — top picks."
+  Kids & Family:
+    charts_headline: "Top Charts: Kids & Family"
+    charts_sub: "Stories and shows for kids and families."
+  Religion & Spirituality:
+    charts_headline: "Top Charts: Religion & Spirituality"
+    charts_sub: "Faith, philosophy, and meaning — top shows."
+  Education:
+    charts_headline: "Top Charts: Education"
+    charts_sub: "Learn something new — top 10 education podcasts."
+  TV & Film:
+    charts_headline: "Top Charts: TV & Film"
+    charts_sub: "Recaps, reviews, and stories from screen culture."
+  Music:
+    charts_headline: "Top Charts: Music"
+    charts_sub: "The most popular music podcasts now."
+  Government:
+    charts_headline: "Top Charts: Government"
+    charts_sub: "Policy, public service, and civic life."
+  Technology:
+    charts_headline: "Top Charts: Technology"
+    charts_sub: "Tech news, products, and deep dives."
+  History:
+    charts_headline: "Top Charts: History"
+    charts_sub: "The past brought to life — top 10 shows."
+  Leisure:
+    charts_headline: "Top Charts: Leisure"
+    charts_sub: "Hobbies, travel, and lifestyle — top picks."
+  Fiction:
+    charts_headline: "Top Charts: Fiction"
+    charts_sub: "Audio dramas and stories — top 10."
+  Science:
+    charts_headline: "Top Charts: Science"
+    charts_sub: "Discoveries and explanations from the world of science."
+  Sports:
+    charts_headline: "Top Charts: Sports"
+    charts_sub: "Analysis, stories, and highlights — top sports shows."
+  Health & Fitness:
+    charts_headline: "Top Charts: Health & Fitness"
+    charts_sub: "Wellbeing, training, and healthy living — top 10."

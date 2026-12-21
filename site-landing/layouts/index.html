@@ -1,0 +1,44 @@
+{{ define "main" }}
+  <section class="home-hero">
+    <div class="bg">
+      <div class="wrap">
+        <h1 class="mosaic-text" style="text-align:center;">Podrin</h1>
+        <p class="kicker" style="text-align:center;">Discover podcasts by country & category</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Explore</h2>
+    <div class="tile-grid">
+      {{ with .Site.Params.usURL }}
+      <a class="pod-tile" href="{{ . }}">
+        <div class="art"><img src="{{ "/logo.svg" | relURL }}" alt="US" width="200" height="200" /></div>
+        <div class="text"><div class="name">United States</div><div class="artist">Charts, Categories, Episodes</div></div>
+      </a>
+      {{ end }}
+      {{ with .Site.Params.seURL }}
+      <a class="pod-tile" href="{{ . }}">
+        <div class="art"><img src="{{ "/logo.svg" | relURL }}" alt="Sverige" width="200" height="200" /></div>
+        <div class="text"><div class="name">Sverige</div><div class="artist">Topplistor, Kategorier, Avsnitt</div></div>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  <section class="section">
+    <h2>What you can do</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Browse Top Charts</h3>
+        <p>See the most popular podcasts in each market, updated frequently.</p>
+      </div>
+      <div class="card">
+        <h3>Explore Categories</h3>
+        <p>Jump into genres like News, Comedy, True Crime, and Business.</p>
+      </div>
+      <div class="card">
+        <h3>Track New Episodes</h3>
+        <p>Latest episodes and show pages with clean, fast playback.</p>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,16 @@
+{
+  "apple_storefront": "dk",
+  "api_cache_control": "public,max-age=60",
+  "api_invalidation_paths": [
+    "/api/dk/*"
+  ],
+  "api_s3_prefix": "api/dk/",
+  "bucket": "",
+  "cloudfront_distribution_env": "PODRIN_CLOUDFRONT_DISTRIBUTION_ID_DK",
+  "domain": "dk.example.org",
+  "language": "da",
+  "locale": "da-DK",
+  "site_key": "dk",
+  "state_bucket_env": "PODRIN_STATE_BUCKET",
+  "state_prefix": "echopress"
+}

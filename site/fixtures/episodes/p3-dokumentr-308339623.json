@@ -1,0 +1,27 @@
+{
+  "podcast": {
+    "id": "308339623",
+    "name": "P3 Dokumentär",
+    "artistName": "Sveriges Radio",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/00/00/00000000-0000-0000-0000-000000000000/mza_00000000000000000000.jpg/600x600bb.png",
+    "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/00/00/00000000-0000-0000-0000-000000000000/mza_00000000000000000000.jpg/100x100bb.png",
+    "slug": "p3-dokumentar",
+    "genres": ["Dokumentär", "Samhälle och kultur"]
+  },
+  "feed": "",
+  "appleUrl": "",
+  "country": "se",
+  "description": "P3 Dokumentär berättar berörande historier om verkliga händelser.",
+  "episodes": [
+    {
+      "guid": "p3d-001",
+      "title": "Mordet i Knutby",
+      "pub_date": "2024-05-01T00:00:00Z",
+      "audio_url": null,
+      "duration": "00:40:00",
+      "link": "",
+      "description": "Ett av Sveriges mest uppmärksammade rättsfall.",
+      "slug": "mordet-i-knutby"
+    }
+  ]
+}

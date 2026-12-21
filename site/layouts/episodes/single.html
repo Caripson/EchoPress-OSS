@@ -1,0 +1,83 @@
+{{ define "main" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastEpisode",
+  "name": "{{ .Title }}",
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+  "description": "{{ .Params.description | default .Summary }}",
+  "url": "{{ .Permalink }}",
+  {{- with .Params.audio_url }}
+  "associatedMedia": {
+    "@type": "AudioObject",
+    "contentUrl": "{{ . }}"
+    {{- with $.Params.duration }},
+    "duration": "PT{{ replace (replace . ":" "M") ":" "S" }}"
+    {{- end }}
+  },
+  {{- end }}
+  "partOfSeries": {
+    "@type": "PodcastSeries",
+    "name": "{{ .Params.podcast }}",
+    "url": "{{ (printf "/%s/%s/" (index (split .File.Path "/") 0) (index (split .File.Path "/") 1)) | relURL }}"
+  }
+}
+</script>
+<article>
+  <h1>{{ .Title }}</h1>
+  <p class="meta">{{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</p>
+
+  {{ partial "episode-player.html" . }}
+
+  {{ with .Params.image }}
+    <div class="cover-hero cover-reflect">
+      <img src="{{ . }}" alt="cover" width="600" height="600"/>
+    </div>
+  {{ end }}
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  <p class="disclaimer">{{ i18n "ownership_disclaimer" (dict "Author" .Params.author "Site" .Site.Title) }}</p>
+
+  {{/* Senaste avsnitt från samma podd (5 desktop, 3 mobil) */}}
+  {{ $path := .File.Path }}
+  {{ $parts := split $path "/" }}
+  {{ $podId := (index $parts 0) }}
+  {{ $nameSlug := (index $parts 1) }}
+  {{ $currentSlug := .File.BaseFileName }}
+  {{ $podData := dict }}
+  {{ range .Site.Data.episodes }}
+    {{ if eq (printf "%v" .podcast.id) $podId }}
+      {{ $podData = . }}
+    {{ end }}
+  {{ end }}
+  {{ with $podData }}
+    {{ $eps := sort .episodes "pub_date" "desc" }}
+    <section class="recent-episodes">
+      <h2 class="section-title">{{ i18n "latest_episodes" }}</h2>
+      <div class="tile-grid">
+        {{ $shown := 0 }}
+        {{ range $eps }}
+          {{ $epSlug := (partial "episode-slug.html" .) }}
+          {{ $skip := or (eq $epSlug $currentSlug) (eq (urlize .title) (urlize $.Title)) }}
+          {{ if not $skip }}
+            <a class="pod-tile" href="{{ "/" | relURL }}{{ $podId }}/{{ $nameSlug }}/episodes/{{ $epSlug }}/" aria-label="{{ .title }}">
+              <div class="art">
+                <img src="{{ or $.Params.image $podData.podcast.artworkUrl $podData.podcast.artworkUrl100 }}" alt="{{ $.Params.podcast }}" loading="lazy" decoding="async" width="200" height="200" />
+              </div>
+              <div class="text">
+                <div class="name">{{ $.Params.podcast }}</div>
+                <div class="artist">{{ .title | plainify | truncate 90 }}</div>
+              </div>
+            </a>
+            {{ $shown = add $shown 1 }}
+            {{ if ge $shown 4 }}{{ break }}{{ end }}
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</article>
+{{ end }}

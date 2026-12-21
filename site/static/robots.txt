@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Optional: point crawlers to the RSS/JSON
+# Sitemap: /index.xml

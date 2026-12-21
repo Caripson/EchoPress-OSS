@@ -1,0 +1,38 @@
+{{ define "main" }}
+  {{ if .IsHome }}
+    <h2>{{ i18n "latest_posts" }}</h2>
+    {{ $pinned := where .Site.RegularPages ".Params.pinned" true }}
+    {{ if gt (len $pinned) 0 }}
+      <h3>{{ i18n "pinned" }}</h3>
+      <ul>
+        {{ range sort $pinned "Date" "desc" }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="meta">— {{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</span>
+        </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+    <h3>{{ i18n "recent" }}</h3>
+    <ul>
+      {{ range .Paginator.Pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="meta">— {{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ template "_internal/pagination.html" . }}
+  {{ else }}
+    <h2>{{ .Title }}</h2>
+    <ul>
+      {{ range .Paginator.Pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="meta">— {{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+    {{ template "_internal/pagination.html" . }}
+  {{ end }}
+{{ end }}

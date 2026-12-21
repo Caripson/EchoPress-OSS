@@ -1,0 +1,3865 @@
+{
+  "version": 1,
+  "sites": {
+    "us": {
+      "1301": {
+        "name": "Arts",
+        "slug": "arts",
+        "path": "arts",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1482": {
+        "name": "Books",
+        "slug": "books",
+        "path": "arts/books",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1402": {
+        "name": "Design",
+        "slug": "design",
+        "path": "arts/design",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1459": {
+        "name": "Fashion & Beauty",
+        "slug": "fashion-beauty",
+        "path": "arts/fashion-beauty",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1306": {
+        "name": "Food",
+        "slug": "food",
+        "path": "arts/food",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1405": {
+        "name": "Performing Arts",
+        "slug": "performing-arts",
+        "path": "arts/performing-arts",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1406": {
+        "name": "Visual Arts",
+        "slug": "visual-arts",
+        "path": "arts/visual-arts",
+        "parent_name": "Arts",
+        "parent_slug": "arts"
+      },
+      "1321": {
+        "name": "Business",
+        "slug": "business",
+        "path": "business",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1410": {
+        "name": "Careers",
+        "slug": "careers",
+        "path": "business/careers",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1493": {
+        "name": "Entrepreneurship",
+        "slug": "entrepreneurship",
+        "path": "business/entrepreneurship",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1412": {
+        "name": "Investing",
+        "slug": "investing",
+        "path": "business/investing",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1491": {
+        "name": "Management",
+        "slug": "management",
+        "path": "business/management",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1492": {
+        "name": "Marketing",
+        "slug": "marketing",
+        "path": "business/marketing",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1494": {
+        "name": "Non-Profit",
+        "slug": "non-profit",
+        "path": "business/non-profit",
+        "parent_name": "Business",
+        "parent_slug": "business"
+      },
+      "1303": {
+        "name": "Comedy",
+        "slug": "comedy",
+        "path": "comedy",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1496": {
+        "name": "Comedy Interviews",
+        "slug": "comedy-interviews",
+        "path": "comedy/comedy-interviews",
+        "parent_name": "Comedy",
+        "parent_slug": "comedy"
+      },
+      "1495": {
+        "name": "Improv",
+        "slug": "improv",
+        "path": "comedy/improv",
+        "parent_name": "Comedy",
+        "parent_slug": "comedy"
+      },
+      "1497": {
+        "name": "Stand-Up",
+        "slug": "stand-up",
+        "path": "comedy/stand-up",
+        "parent_name": "Comedy",
+        "parent_slug": "comedy"
+      },
+      "1304": {
+        "name": "Education",
+        "slug": "education",
+        "path": "education",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1501": {
+        "name": "Courses",
+        "slug": "courses",
+        "path": "education/courses",
+        "parent_name": "Education",
+        "parent_slug": "education"
+      },
+      "1499": {
+        "name": "How To",
+        "slug": "how-to",
+        "path": "education/how-to",
+        "parent_name": "Education",
+        "parent_slug": "education"
+      },
+      "1498": {
+        "name": "Language Learning",
+        "slug": "language-learning",
+        "path": "education/language-learning",
+        "parent_name": "Education",
+        "parent_slug": "education"
+      },
+      "1500": {
+        "name": "Self-Improvement",
+        "slug": "self-improvement",
+        "path": "education/self-improvement",
+        "parent_name": "Education",
+        "parent_slug": "education"
+      },
+      "1483": {
+        "name": "Fiction",
+        "slug": "fiction",
+        "path": "fiction",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1486": {
+        "name": "Comedy Fiction",
+        "slug": "comedy-fiction",
+        "path": "fiction/comedy-fiction",
+        "parent_name": "Fiction",
+        "parent_slug": "fiction"
+      },
+      "1484": {
+        "name": "Drama",
+        "slug": "drama",
+        "path": "fiction/drama",
+        "parent_name": "Fiction",
+        "parent_slug": "fiction"
+      },
+      "1485": {
+        "name": "Science Fiction",
+        "slug": "science-fiction",
+        "path": "fiction/science-fiction",
+        "parent_name": "Fiction",
+        "parent_slug": "fiction"
+      },
+      "1511": {
+        "name": "Government",
+        "slug": "government",
+        "path": "government",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1512": {
+        "name": "Health & Fitness",
+        "slug": "health-fitness",
+        "path": "health-fitness",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1513": {
+        "name": "Alternative Health",
+        "slug": "alternative-health",
+        "path": "health-fitness/alternative-health",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1514": {
+        "name": "Fitness",
+        "slug": "fitness",
+        "path": "health-fitness/fitness",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1518": {
+        "name": "Medicine",
+        "slug": "medicine",
+        "path": "health-fitness/medicine",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1517": {
+        "name": "Mental Health",
+        "slug": "mental-health",
+        "path": "health-fitness/mental-health",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1515": {
+        "name": "Nutrition",
+        "slug": "nutrition",
+        "path": "health-fitness/nutrition",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1516": {
+        "name": "Sexuality",
+        "slug": "sexuality",
+        "path": "health-fitness/sexuality",
+        "parent_name": "Health & Fitness",
+        "parent_slug": "health-fitness"
+      },
+      "1487": {
+        "name": "History",
+        "slug": "history",
+        "path": "history",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1305": {
+        "name": "Kids & Family",
+        "slug": "kids-family",
+        "path": "kids-family",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1519": {
+        "name": "Education for Kids",
+        "slug": "education-for-kids",
+        "path": "kids-family/education-for-kids",
+        "parent_name": "Kids & Family",
+        "parent_slug": "kids-family"
+      },
+      "1521": {
+        "name": "Parenting",
+        "slug": "parenting",
+        "path": "kids-family/parenting",
+        "parent_name": "Kids & Family",
+        "parent_slug": "kids-family"
+      },
+      "1522": {
+        "name": "Pets & Animals",
+        "slug": "pets-animals",
+        "path": "kids-family/pets-animals",
+        "parent_name": "Kids & Family",
+        "parent_slug": "kids-family"
+      },
+      "1520": {
+        "name": "Stories for Kids",
+        "slug": "stories-for-kids",
+        "path": "kids-family/stories-for-kids",
+        "parent_name": "Kids & Family",
+        "parent_slug": "kids-family"
+      },
+      "1502": {
+        "name": "Leisure",
+        "slug": "leisure",
+        "path": "leisure",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1510": {
+        "name": "Animation & Manga",
+        "slug": "animation-manga",
+        "path": "leisure/animation-manga",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1503": {
+        "name": "Automotive",
+        "slug": "automotive",
+        "path": "leisure/automotive",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1504": {
+        "name": "Aviation",
+        "slug": "aviation",
+        "path": "leisure/aviation",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1506": {
+        "name": "Crafts",
+        "slug": "crafts",
+        "path": "leisure/crafts",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1507": {
+        "name": "Games",
+        "slug": "games",
+        "path": "leisure/games",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1505": {
+        "name": "Hobbies",
+        "slug": "hobbies",
+        "path": "leisure/hobbies",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1508": {
+        "name": "Home & Garden",
+        "slug": "home-garden",
+        "path": "leisure/home-garden",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1509": {
+        "name": "Video Games",
+        "slug": "video-games",
+        "path": "leisure/video-games",
+        "parent_name": "Leisure",
+        "parent_slug": "leisure"
+      },
+      "1310": {
+        "name": "Music",
+        "slug": "music",
+        "path": "music",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1523": {
+        "name": "Music Commentary",
+        "slug": "music-commentary",
+        "path": "music/music-commentary",
+        "parent_name": "Music",
+        "parent_slug": "music"
+      },
+      "1524": {
+        "name": "Music History",
+        "slug": "music-history",
+        "path": "music/music-history",
+        "parent_name": "Music",
+        "parent_slug": "music"
+      },
+      "1525": {
+        "name": "Music Interviews",
+        "slug": "music-interviews",
+        "path": "music/music-interviews",
+        "parent_name": "Music",
+        "parent_slug": "music"
+      },
+      "1489": {
+        "name": "News",
+        "slug": "news",
+        "path": "news",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1490": {
+        "name": "Business News",
+        "slug": "business-news",
+        "path": "news/business-news",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1526": {
+        "name": "Daily News",
+        "slug": "daily-news",
+        "path": "news/daily-news",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1531": {
+        "name": "Entertainment News",
+        "slug": "entertainment-news",
+        "path": "news/entertainment-news",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1530": {
+        "name": "News Commentary",
+        "slug": "news-commentary",
+        "path": "news/news-commentary",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1527": {
+        "name": "Politics",
+        "slug": "politics",
+        "path": "news/politics",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1529": {
+        "name": "Sports News",
+        "slug": "sports-news",
+        "path": "news/sports-news",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1528": {
+        "name": "Tech News",
+        "slug": "tech-news",
+        "path": "news/tech-news",
+        "parent_name": "News",
+        "parent_slug": "news"
+      },
+      "1314": {
+        "name": "Religion & Spirituality",
+        "slug": "religion-spirituality",
+        "path": "religion-spirituality",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1438": {
+        "name": "Buddhism",
+        "slug": "buddhism",
+        "path": "religion-spirituality/buddhism",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1439": {
+        "name": "Christianity",
+        "slug": "christianity",
+        "path": "religion-spirituality/christianity",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1463": {
+        "name": "Hinduism",
+        "slug": "hinduism",
+        "path": "religion-spirituality/hinduism",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1440": {
+        "name": "Islam",
+        "slug": "islam",
+        "path": "religion-spirituality/islam",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1441": {
+        "name": "Judaism",
+        "slug": "judaism",
+        "path": "religion-spirituality/judaism",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1532": {
+        "name": "Religion",
+        "slug": "religion",
+        "path": "religion-spirituality/religion",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1444": {
+        "name": "Spirituality",
+        "slug": "spirituality",
+        "path": "religion-spirituality/spirituality",
+        "parent_name": "Religion & Spirituality",
+        "parent_slug": "religion-spirituality"
+      },
+      "1533": {
+        "name": "Science",
+        "slug": "science",
+        "path": "science",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1538": {
+        "name": "Astronomy",
+        "slug": "astronomy",
+        "path": "science/astronomy",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1539": {
+        "name": "Chemistry",
+        "slug": "chemistry",
+        "path": "science/chemistry",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1540": {
+        "name": "Earth Sciences",
+        "slug": "earth-sciences",
+        "path": "science/earth-sciences",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1541": {
+        "name": "Life Sciences",
+        "slug": "life-sciences",
+        "path": "science/life-sciences",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1536": {
+        "name": "Mathematics",
+        "slug": "mathematics",
+        "path": "science/mathematics",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1534": {
+        "name": "Natural Sciences",
+        "slug": "natural-sciences",
+        "path": "science/natural-sciences",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1537": {
+        "name": "Nature",
+        "slug": "nature",
+        "path": "science/nature",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1542": {
+        "name": "Physics",
+        "slug": "physics",
+        "path": "science/physics",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1535": {
+        "name": "Social Sciences",
+        "slug": "social-sciences",
+        "path": "science/social-sciences",
+        "parent_name": "Science",
+        "parent_slug": "science"
+      },
+      "1324": {
+        "name": "Society & Culture",
+        "slug": "society-culture",
+        "path": "society-culture",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1543": {
+        "name": "Documentary",
+        "slug": "documentary",
+        "path": "society-culture/documentary",
+        "parent_name": "Society & Culture",
+        "parent_slug": "society-culture"
+      },
+      "1302": {
+        "name": "Personal Journals",
+        "slug": "personal-journals",
+        "path": "society-culture/personal-journals",
+        "parent_name": "Society & Culture",
+        "parent_slug": "society-culture"
+      },
+      "1443": {
+        "name": "Philosophy",
+        "slug": "philosophy",
+        "path": "society-culture/philosophy",
+        "parent_name": "Society & Culture",
+        "parent_slug": "society-culture"
+      },
+      "1320": {
+        "name": "Places & Travel",
+        "slug": "places-travel",
+        "path": "society-culture/places-travel",
+        "parent_name": "Society & Culture",
+        "parent_slug": "society-culture"
+      },
+      "1544": {
+        "name": "Relationships",
+        "slug": "relationships",
+        "path": "society-culture/relationships",
+        "parent_name": "Society & Culture",
+        "parent_slug": "society-culture"
+      },
+      "1545": {
+        "name": "Sports",
+        "slug": "sports",
+        "path": "sports",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1549": {
+        "name": "Baseball",
+        "slug": "baseball",
+        "path": "sports/baseball",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1548": {
+        "name": "Basketball",
+        "slug": "basketball",
+        "path": "sports/basketball",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1554": {
+        "name": "Cricket",
+        "slug": "cricket",
+        "path": "sports/cricket",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1560": {
+        "name": "Fantasy Sports",
+        "slug": "fantasy-sports",
+        "path": "sports/fantasy-sports",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1547": {
+        "name": "Football",
+        "slug": "football",
+        "path": "sports/football",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1553": {
+        "name": "Golf",
+        "slug": "golf",
+        "path": "sports/golf",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1550": {
+        "name": "Hockey",
+        "slug": "hockey",
+        "path": "sports/hockey",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1552": {
+        "name": "Rugby",
+        "slug": "rugby",
+        "path": "sports/rugby",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1551": {
+        "name": "Running",
+        "slug": "running",
+        "path": "sports/running",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1546": {
+        "name": "Soccer",
+        "slug": "soccer",
+        "path": "sports/soccer",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1558": {
+        "name": "Swimming",
+        "slug": "swimming",
+        "path": "sports/swimming",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1556": {
+        "name": "Tennis",
+        "slug": "tennis",
+        "path": "sports/tennis",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1557": {
+        "name": "Volleyball",
+        "slug": "volleyball",
+        "path": "sports/volleyball",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1559": {
+        "name": "Wilderness",
+        "slug": "wilderness",
+        "path": "sports/wilderness",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1555": {
+        "name": "Wrestling",
+        "slug": "wrestling",
+        "path": "sports/wrestling",
+        "parent_name": "Sports",
+        "parent_slug": "sports"
+      },
+      "1309": {
+        "name": "TV & Film",
+        "slug": "tv-film",
+        "path": "tv-film",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1562": {
+        "name": "After Shows",
+        "slug": "after-shows",
+        "path": "tv-film/after-shows",
+        "parent_name": "TV & Film",
+        "parent_slug": "tv-film"
+      },
+      "1564": {
+        "name": "Film History",
+        "slug": "film-history",
+        "path": "tv-film/film-history",
+        "parent_name": "TV & Film",
+        "parent_slug": "tv-film"
+      },
+      "1565": {
+        "name": "Film Interviews",
+        "slug": "film-interviews",
+        "path": "tv-film/film-interviews",
+        "parent_name": "TV & Film",
+        "parent_slug": "tv-film"
+      },
+      "1563": {
+        "name": "Film Reviews",
+        "slug": "film-reviews",
+        "path": "tv-film/film-reviews",
+        "parent_name": "TV & Film",
+        "parent_slug": "tv-film"
+      },
+      "1561": {
+        "name": "TV Reviews",
+        "slug": "tv-reviews",
+        "path": "tv-film/tv-reviews",
+        "parent_name": "TV & Film",
+        "parent_slug": "tv-film"
+      },
+      "1318": {
+        "name": "Technology",
+        "slug": "technology",
+        "path": "technology",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1488": {
+        "name": "True Crime",
+        "slug": "true-crime",
+        "path": "true-crime",
+        "parent_name": null,
+        "parent_slug": null
+      }
+    },
+    "se": {
+      "1301": {
+        "name": "Konst",
+        "slug": "konst",
+        "path": "konst",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1482": {
+        "name": "Böcker",
+        "slug": "bocker",
+        "path": "konst/bocker",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1402": {
+        "name": "Design",
+        "slug": "design",
+        "path": "konst/design",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1459": {
+        "name": "Mode och skönhet",
+        "slug": "mode-och-skonhet",
+        "path": "konst/mode-och-skonhet",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1306": {
+        "name": "Mat",
+        "slug": "mat",
+        "path": "konst/mat",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1405": {
+        "name": "Scenkonst",
+        "slug": "scenkonst",
+        "path": "konst/scenkonst",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1406": {
+        "name": "Bildkonst",
+        "slug": "bildkonst",
+        "path": "konst/bildkonst",
+        "parent_name": "Konst",
+        "parent_slug": "konst"
+      },
+      "1321": {
+        "name": "Näringsliv",
+        "slug": "naringsliv",
+        "path": "naringsliv",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1410": {
+        "name": "Karriär",
+        "slug": "karriar",
+        "path": "naringsliv/karriar",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1493": {
+        "name": "Entreprenörskap",
+        "slug": "entreprenorskap",
+        "path": "naringsliv/entreprenorskap",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1412": {
+        "name": "Investeringar",
+        "slug": "investeringar",
+        "path": "naringsliv/investeringar",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1491": {
+        "name": "Ledarskap",
+        "slug": "ledarskap",
+        "path": "naringsliv/ledarskap",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1492": {
+        "name": "Marknadsföring",
+        "slug": "marknadsforing",
+        "path": "naringsliv/marknadsforing",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1494": {
+        "name": "Ideell sektor",
+        "slug": "ideell-sektor",
+        "path": "naringsliv/ideell-sektor",
+        "parent_name": "Näringsliv",
+        "parent_slug": "naringsliv"
+      },
+      "1303": {
+        "name": "Komedi",
+        "slug": "komedi",
+        "path": "komedi",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1496": {
+        "name": "Komediintervjuer",
+        "slug": "komediintervjuer",
+        "path": "komedi/komediintervjuer",
+        "parent_name": "Komedi",
+        "parent_slug": "komedi"
+      },
+      "1495": {
+        "name": "Improvisation",
+        "slug": "improvisation",
+        "path": "komedi/improvisation",
+        "parent_name": "Komedi",
+        "parent_slug": "komedi"
+      },
+      "1497": {
+        "name": "Standup",
+        "slug": "standup",
+        "path": "komedi/standup",
+        "parent_name": "Komedi",
+        "parent_slug": "komedi"
+      },
+      "1304": {
+        "name": "Utbildning",
+        "slug": "utbildning",
+        "path": "utbildning",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1501": {
+        "name": "Kurser",
+        "slug": "kurser",
+        "path": "utbildning/kurser",
+        "parent_name": "Utbildning",
+        "parent_slug": "utbildning"
+      },
+      "1499": {
+        "name": "Guider",
+        "slug": "guider",
+        "path": "utbildning/guider",
+        "parent_name": "Utbildning",
+        "parent_slug": "utbildning"
+      },
+      "1498": {
+        "name": "Språkinlärning",
+        "slug": "sprakinlarning",
+        "path": "utbildning/sprakinlarning",
+        "parent_name": "Utbildning",
+        "parent_slug": "utbildning"
+      },
+      "1500": {
+        "name": "Självutveckling",
+        "slug": "sjalvutveckling",
+        "path": "utbildning/sjalvutveckling",
+        "parent_name": "Utbildning",
+        "parent_slug": "utbildning"
+      },
+      "1483": {
+        "name": "Skönlitteratur",
+        "slug": "skonlitteratur",
+        "path": "skonlitteratur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1486": {
+        "name": "Komedifiktion",
+        "slug": "komedifiktion",
+        "path": "skonlitteratur/komedifiktion",
+        "parent_name": "Skönlitteratur",
+        "parent_slug": "skonlitteratur"
+      },
+      "1484": {
+        "name": "Drama",
+        "slug": "drama",
+        "path": "skonlitteratur/drama",
+        "parent_name": "Skönlitteratur",
+        "parent_slug": "skonlitteratur"
+      },
+      "1485": {
+        "name": "Science fiction",
+        "slug": "science-fiction",
+        "path": "skonlitteratur/science-fiction",
+        "parent_name": "Skönlitteratur",
+        "parent_slug": "skonlitteratur"
+      },
+      "1511": {
+        "name": "Myndighet & organisation",
+        "slug": "myndighet-organisation",
+        "path": "myndighet-organisation",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1512": {
+        "name": "Hälsa och motion",
+        "slug": "halsa-och-motion",
+        "path": "halsa-och-motion",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1513": {
+        "name": "Alternativ hälsa",
+        "slug": "alternativ-halsa",
+        "path": "halsa-och-motion/alternativ-halsa",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1514": {
+        "name": "Träning",
+        "slug": "traning",
+        "path": "halsa-och-motion/traning",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1518": {
+        "name": "Medicin",
+        "slug": "medicin",
+        "path": "halsa-och-motion/medicin",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1517": {
+        "name": "Psykisk hälsa",
+        "slug": "psykisk-halsa",
+        "path": "halsa-och-motion/psykisk-halsa",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1515": {
+        "name": "Näring",
+        "slug": "naring",
+        "path": "halsa-och-motion/naring",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1516": {
+        "name": "Sexualitet",
+        "slug": "sexualitet",
+        "path": "halsa-och-motion/sexualitet",
+        "parent_name": "Hälsa och motion",
+        "parent_slug": "halsa-och-motion"
+      },
+      "1487": {
+        "name": "Historia",
+        "slug": "historia",
+        "path": "historia",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1305": {
+        "name": "Barn och familj",
+        "slug": "barn-och-familj",
+        "path": "barn-och-familj",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1519": {
+        "name": "Utbildning för barn",
+        "slug": "utbildning-for-barn",
+        "path": "barn-och-familj/utbildning-for-barn",
+        "parent_name": "Barn och familj",
+        "parent_slug": "barn-och-familj"
+      },
+      "1521": {
+        "name": "Föräldraskap",
+        "slug": "foraldraskap",
+        "path": "barn-och-familj/foraldraskap",
+        "parent_name": "Barn och familj",
+        "parent_slug": "barn-och-familj"
+      },
+      "1522": {
+        "name": "Husdjur och djur",
+        "slug": "husdjur-och-djur",
+        "path": "barn-och-familj/husdjur-och-djur",
+        "parent_name": "Barn och familj",
+        "parent_slug": "barn-och-familj"
+      },
+      "1520": {
+        "name": "Barnberättelser",
+        "slug": "barnberattelser",
+        "path": "barn-och-familj/barnberattelser",
+        "parent_name": "Barn och familj",
+        "parent_slug": "barn-och-familj"
+      },
+      "1502": {
+        "name": "Fritid",
+        "slug": "fritid",
+        "path": "fritid",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1510": {
+        "name": "Animation och manga",
+        "slug": "animation-och-manga",
+        "path": "fritid/animation-och-manga",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1503": {
+        "name": "Motor",
+        "slug": "motor",
+        "path": "fritid/motor",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1504": {
+        "name": "Flyg",
+        "slug": "flyg",
+        "path": "fritid/flyg",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1506": {
+        "name": "Hantverk",
+        "slug": "hantverk",
+        "path": "fritid/hantverk",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1507": {
+        "name": "Spel",
+        "slug": "spel",
+        "path": "fritid/spel",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1505": {
+        "name": "Hobbyer",
+        "slug": "hobbyer",
+        "path": "fritid/hobbyer",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1508": {
+        "name": "Hem och trädgård",
+        "slug": "hem-och-tradgard",
+        "path": "fritid/hem-och-tradgard",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1509": {
+        "name": "TV-spel",
+        "slug": "tv-spel",
+        "path": "fritid/tv-spel",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1310": {
+        "name": "Musik",
+        "slug": "musik",
+        "path": "musik",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1523": {
+        "name": "Musikkommentarer",
+        "slug": "musikkommentarer",
+        "path": "musik/musikkommentarer",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1524": {
+        "name": "Musikhistoria",
+        "slug": "musikhistoria",
+        "path": "musik/musikhistoria",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1525": {
+        "name": "Musikintervjuer",
+        "slug": "musikintervjuer",
+        "path": "musik/musikintervjuer",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1489": {
+        "name": "Nyheter",
+        "slug": "nyheter",
+        "path": "nyheter",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1490": {
+        "name": "Ekonominyheter",
+        "slug": "ekonominyheter",
+        "path": "nyheter/ekonominyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1526": {
+        "name": "Dagliga nyheter",
+        "slug": "dagliga-nyheter",
+        "path": "nyheter/dagliga-nyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1531": {
+        "name": "Nöjesnyheter",
+        "slug": "nojesnyheter",
+        "path": "nyheter/nojesnyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1530": {
+        "name": "Nyhetskommentarer",
+        "slug": "nyhetskommentarer",
+        "path": "nyheter/nyhetskommentarer",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1527": {
+        "name": "Politik",
+        "slug": "politik",
+        "path": "nyheter/politik",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1529": {
+        "name": "Sportnyheter",
+        "slug": "sportnyheter",
+        "path": "nyheter/sportnyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1528": {
+        "name": "Tekniknyheter",
+        "slug": "tekniknyheter",
+        "path": "nyheter/tekniknyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1314": {
+        "name": "Religion och spiritualitet",
+        "slug": "religion-och-spiritualitet",
+        "path": "religion-och-spiritualitet",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1438": {
+        "name": "Buddhism",
+        "slug": "buddhism",
+        "path": "religion-och-spiritualitet/buddhism",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1439": {
+        "name": "Kristendom",
+        "slug": "kristendom",
+        "path": "religion-och-spiritualitet/kristendom",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1463": {
+        "name": "Hinduism",
+        "slug": "hinduism",
+        "path": "religion-och-spiritualitet/hinduism",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1440": {
+        "name": "Islam",
+        "slug": "islam",
+        "path": "religion-och-spiritualitet/islam",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1441": {
+        "name": "Judendom",
+        "slug": "judendom",
+        "path": "religion-och-spiritualitet/judendom",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1532": {
+        "name": "Religion",
+        "slug": "religion",
+        "path": "religion-och-spiritualitet/religion",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1444": {
+        "name": "Andlighet",
+        "slug": "andlighet",
+        "path": "religion-och-spiritualitet/andlighet",
+        "parent_name": "Religion och spiritualitet",
+        "parent_slug": "religion-och-spiritualitet"
+      },
+      "1533": {
+        "name": "Vetenskap",
+        "slug": "vetenskap",
+        "path": "vetenskap",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1538": {
+        "name": "Astronomi",
+        "slug": "astronomi",
+        "path": "vetenskap/astronomi",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1539": {
+        "name": "Kemi",
+        "slug": "kemi",
+        "path": "vetenskap/kemi",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1540": {
+        "name": "Geovetenskap",
+        "slug": "geovetenskap",
+        "path": "vetenskap/geovetenskap",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1541": {
+        "name": "Livsvetenskap",
+        "slug": "livsvetenskap",
+        "path": "vetenskap/livsvetenskap",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1536": {
+        "name": "Matematik",
+        "slug": "matematik",
+        "path": "vetenskap/matematik",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1534": {
+        "name": "Naturvetenskap",
+        "slug": "naturvetenskap",
+        "path": "vetenskap/naturvetenskap",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1537": {
+        "name": "Natur",
+        "slug": "natur",
+        "path": "vetenskap/natur",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1542": {
+        "name": "Fysik",
+        "slug": "fysik",
+        "path": "vetenskap/fysik",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1535": {
+        "name": "Samhällsvetenskap",
+        "slug": "samhallsvetenskap",
+        "path": "vetenskap/samhallsvetenskap",
+        "parent_name": "Vetenskap",
+        "parent_slug": "vetenskap"
+      },
+      "1324": {
+        "name": "Samhälle och kultur",
+        "slug": "samhalle-och-kultur",
+        "path": "samhalle-och-kultur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1543": {
+        "name": "Dokumentär",
+        "slug": "dokumentar",
+        "path": "samhalle-och-kultur/dokumentar",
+        "parent_name": "Samhälle och kultur",
+        "parent_slug": "samhalle-och-kultur"
+      },
+      "1302": {
+        "name": "Personliga berättelser",
+        "slug": "personliga-berattelser",
+        "path": "samhalle-och-kultur/personliga-berattelser",
+        "parent_name": "Samhälle och kultur",
+        "parent_slug": "samhalle-och-kultur"
+      },
+      "1443": {
+        "name": "Filosofi",
+        "slug": "filosofi",
+        "path": "samhalle-och-kultur/filosofi",
+        "parent_name": "Samhälle och kultur",
+        "parent_slug": "samhalle-och-kultur"
+      },
+      "1320": {
+        "name": "Platser och resor",
+        "slug": "platser-och-resor",
+        "path": "samhalle-och-kultur/platser-och-resor",
+        "parent_name": "Samhälle och kultur",
+        "parent_slug": "samhalle-och-kultur"
+      },
+      "1544": {
+        "name": "Relationer",
+        "slug": "relationer",
+        "path": "samhalle-och-kultur/relationer",
+        "parent_name": "Samhälle och kultur",
+        "parent_slug": "samhalle-och-kultur"
+      },
+      "1545": {
+        "name": "Sport",
+        "slug": "sport",
+        "path": "sport",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1549": {
+        "name": "Baseboll",
+        "slug": "baseboll",
+        "path": "sport/baseboll",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1548": {
+        "name": "Basket",
+        "slug": "basket",
+        "path": "sport/basket",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1554": {
+        "name": "Cricket",
+        "slug": "cricket",
+        "path": "sport/cricket",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1560": {
+        "name": "Fantasy sport",
+        "slug": "fantasy-sport",
+        "path": "sport/fantasy-sport",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1547": {
+        "name": "Amerikansk fotboll",
+        "slug": "amerikansk-fotboll",
+        "path": "sport/amerikansk-fotboll",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1553": {
+        "name": "Golf",
+        "slug": "golf",
+        "path": "sport/golf",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1550": {
+        "name": "Hockey",
+        "slug": "hockey",
+        "path": "sport/hockey",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1552": {
+        "name": "Rugby",
+        "slug": "rugby",
+        "path": "sport/rugby",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1551": {
+        "name": "Löpning",
+        "slug": "lopning",
+        "path": "sport/lopning",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1546": {
+        "name": "Fotboll",
+        "slug": "fotboll",
+        "path": "sport/fotboll",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1558": {
+        "name": "Simning",
+        "slug": "simning",
+        "path": "sport/simning",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1556": {
+        "name": "Tennis",
+        "slug": "tennis",
+        "path": "sport/tennis",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1557": {
+        "name": "Volleyboll",
+        "slug": "volleyboll",
+        "path": "sport/volleyboll",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1559": {
+        "name": "Friluftsliv",
+        "slug": "friluftsliv",
+        "path": "sport/friluftsliv",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1555": {
+        "name": "Brottning",
+        "slug": "brottning",
+        "path": "sport/brottning",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1309": {
+        "name": "TV och film",
+        "slug": "tv-och-film",
+        "path": "tv-och-film",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1562": {
+        "name": "Eftersnack",
+        "slug": "eftersnack",
+        "path": "tv-och-film/eftersnack",
+        "parent_name": "TV och film",
+        "parent_slug": "tv-och-film"
+      },
+      "1564": {
+        "name": "Filmhistoria",
+        "slug": "filmhistoria",
+        "path": "tv-och-film/filmhistoria",
+        "parent_name": "TV och film",
+        "parent_slug": "tv-och-film"
+      },
+      "1565": {
+        "name": "Filmintervjuer",
+        "slug": "filmintervjuer",
+        "path": "tv-och-film/filmintervjuer",
+        "parent_name": "TV och film",
+        "parent_slug": "tv-och-film"
+      },
+      "1563": {
+        "name": "Filmrecensioner",
+        "slug": "filmrecensioner",
+        "path": "tv-och-film/filmrecensioner",
+        "parent_name": "TV och film",
+        "parent_slug": "tv-och-film"
+      },
+      "1561": {
+        "name": "TV-recensioner",
+        "slug": "tv-recensioner",
+        "path": "tv-och-film/tv-recensioner",
+        "parent_name": "TV och film",
+        "parent_slug": "tv-och-film"
+      },
+      "1318": {
+        "name": "Teknologi",
+        "slug": "teknologi",
+        "path": "teknologi",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1488": {
+        "name": "Verkliga brott",
+        "slug": "verkliga-brott",
+        "path": "verkliga-brott",
+        "parent_name": null,
+        "parent_slug": null
+      }
+    },
+    "dk": {
+      "1301": {
+        "name": "Kunst",
+        "slug": "kunst",
+        "path": "kunst",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1482": {
+        "name": "Bøger",
+        "slug": "b-ger",
+        "path": "kunst/b-ger",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1402": {
+        "name": "Design",
+        "slug": "design",
+        "path": "kunst/design",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1459": {
+        "name": "Mode og skønhed",
+        "slug": "mode-og-sk-nhed",
+        "path": "kunst/mode-og-sk-nhed",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1306": {
+        "name": "Mad",
+        "slug": "mad",
+        "path": "kunst/mad",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1405": {
+        "name": "Scenekunst",
+        "slug": "scenekunst",
+        "path": "kunst/scenekunst",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1406": {
+        "name": "Billedkunst",
+        "slug": "billedkunst",
+        "path": "kunst/billedkunst",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1321": {
+        "name": "Erhverv",
+        "slug": "erhverv",
+        "path": "erhverv",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1410": {
+        "name": "Karriere",
+        "slug": "karriere",
+        "path": "erhverv/karriere",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1493": {
+        "name": "Iværksætteri",
+        "slug": "iv-rks-tteri",
+        "path": "erhverv/iv-rks-tteri",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1412": {
+        "name": "Investering",
+        "slug": "investering",
+        "path": "erhverv/investering",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1491": {
+        "name": "Ledelse",
+        "slug": "ledelse",
+        "path": "erhverv/ledelse",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1492": {
+        "name": "Marketing",
+        "slug": "marketing",
+        "path": "erhverv/marketing",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1494": {
+        "name": "Nonprofit",
+        "slug": "nonprofit",
+        "path": "erhverv/nonprofit",
+        "parent_name": "Erhverv",
+        "parent_slug": "erhverv"
+      },
+      "1303": {
+        "name": "Komedie",
+        "slug": "komedie",
+        "path": "komedie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1496": {
+        "name": "Komedieinterviews",
+        "slug": "komedieinterviews",
+        "path": "komedie/komedieinterviews",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1495": {
+        "name": "Improvisation",
+        "slug": "improvisation",
+        "path": "komedie/improvisation",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1497": {
+        "name": "Standup",
+        "slug": "standup",
+        "path": "komedie/standup",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1304": {
+        "name": "Uddannelse",
+        "slug": "uddannelse",
+        "path": "uddannelse",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1501": {
+        "name": "Kurser",
+        "slug": "kurser",
+        "path": "uddannelse/kurser",
+        "parent_name": "Uddannelse",
+        "parent_slug": "uddannelse"
+      },
+      "1499": {
+        "name": "Guides",
+        "slug": "guides",
+        "path": "uddannelse/guides",
+        "parent_name": "Uddannelse",
+        "parent_slug": "uddannelse"
+      },
+      "1498": {
+        "name": "Sprogindlæring",
+        "slug": "sprogindl-ring",
+        "path": "uddannelse/sprogindl-ring",
+        "parent_name": "Uddannelse",
+        "parent_slug": "uddannelse"
+      },
+      "1500": {
+        "name": "Selvudvikling",
+        "slug": "selvudvikling",
+        "path": "uddannelse/selvudvikling",
+        "parent_name": "Uddannelse",
+        "parent_slug": "uddannelse"
+      },
+      "1483": {
+        "name": "Skønlitteratur",
+        "slug": "sk-nlitteratur",
+        "path": "sk-nlitteratur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1486": {
+        "name": "Komediefiktion",
+        "slug": "komediefiktion",
+        "path": "sk-nlitteratur/komediefiktion",
+        "parent_name": "Skønlitteratur",
+        "parent_slug": "sk-nlitteratur"
+      },
+      "1484": {
+        "name": "Drama",
+        "slug": "drama",
+        "path": "sk-nlitteratur/drama",
+        "parent_name": "Skønlitteratur",
+        "parent_slug": "sk-nlitteratur"
+      },
+      "1485": {
+        "name": "Science fiction",
+        "slug": "science-fiction",
+        "path": "sk-nlitteratur/science-fiction",
+        "parent_name": "Skønlitteratur",
+        "parent_slug": "sk-nlitteratur"
+      },
+      "1511": {
+        "name": "Myndigheder og organisationer",
+        "slug": "myndigheder-og-organisationer",
+        "path": "myndigheder-og-organisationer",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1512": {
+        "name": "Sundhed og fitness",
+        "slug": "sundhed-og-fitness",
+        "path": "sundhed-og-fitness",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1513": {
+        "name": "Alternativ sundhed",
+        "slug": "alternativ-sundhed",
+        "path": "sundhed-og-fitness/alternativ-sundhed",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1514": {
+        "name": "Træning",
+        "slug": "tr-ning",
+        "path": "sundhed-og-fitness/tr-ning",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1518": {
+        "name": "Medicin",
+        "slug": "medicin",
+        "path": "sundhed-og-fitness/medicin",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1517": {
+        "name": "Mental sundhed",
+        "slug": "mental-sundhed",
+        "path": "sundhed-og-fitness/mental-sundhed",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1515": {
+        "name": "Ernæring",
+        "slug": "ern-ring",
+        "path": "sundhed-og-fitness/ern-ring",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1516": {
+        "name": "Seksualitet",
+        "slug": "seksualitet",
+        "path": "sundhed-og-fitness/seksualitet",
+        "parent_name": "Sundhed og fitness",
+        "parent_slug": "sundhed-og-fitness"
+      },
+      "1487": {
+        "name": "Historie",
+        "slug": "historie",
+        "path": "historie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1305": {
+        "name": "Børn og familie",
+        "slug": "b-rn-og-familie",
+        "path": "b-rn-og-familie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1519": {
+        "name": "Uddannelse for børn",
+        "slug": "uddannelse-for-b-rn",
+        "path": "b-rn-og-familie/uddannelse-for-b-rn",
+        "parent_name": "Børn og familie",
+        "parent_slug": "b-rn-og-familie"
+      },
+      "1521": {
+        "name": "Forældreskab",
+        "slug": "for-ldreskab",
+        "path": "b-rn-og-familie/for-ldreskab",
+        "parent_name": "Børn og familie",
+        "parent_slug": "b-rn-og-familie"
+      },
+      "1522": {
+        "name": "Kæledyr og dyr",
+        "slug": "k-ledyr-og-dyr",
+        "path": "b-rn-og-familie/k-ledyr-og-dyr",
+        "parent_name": "Børn og familie",
+        "parent_slug": "b-rn-og-familie"
+      },
+      "1520": {
+        "name": "Børnefortællinger",
+        "slug": "b-rnefort-llinger",
+        "path": "b-rn-og-familie/b-rnefort-llinger",
+        "parent_name": "Børn og familie",
+        "parent_slug": "b-rn-og-familie"
+      },
+      "1502": {
+        "name": "Fritid",
+        "slug": "fritid",
+        "path": "fritid",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1510": {
+        "name": "Animation og manga",
+        "slug": "animation-og-manga",
+        "path": "fritid/animation-og-manga",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1503": {
+        "name": "Motor",
+        "slug": "motor",
+        "path": "fritid/motor",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1504": {
+        "name": "Luftfart",
+        "slug": "luftfart",
+        "path": "fritid/luftfart",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1506": {
+        "name": "Håndarbejde",
+        "slug": "handarbejde",
+        "path": "fritid/handarbejde",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1507": {
+        "name": "Spil",
+        "slug": "spil",
+        "path": "fritid/spil",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1505": {
+        "name": "Hobbyer",
+        "slug": "hobbyer",
+        "path": "fritid/hobbyer",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1508": {
+        "name": "Hjem og have",
+        "slug": "hjem-og-have",
+        "path": "fritid/hjem-og-have",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1509": {
+        "name": "Computerspil",
+        "slug": "computerspil",
+        "path": "fritid/computerspil",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1310": {
+        "name": "Musik",
+        "slug": "musik",
+        "path": "musik",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1523": {
+        "name": "Musikkommentarer",
+        "slug": "musikkommentarer",
+        "path": "musik/musikkommentarer",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1524": {
+        "name": "Musikhistorie",
+        "slug": "musikhistorie",
+        "path": "musik/musikhistorie",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1525": {
+        "name": "Musikinterviews",
+        "slug": "musikinterviews",
+        "path": "musik/musikinterviews",
+        "parent_name": "Musik",
+        "parent_slug": "musik"
+      },
+      "1489": {
+        "name": "Nyheder",
+        "slug": "nyheder",
+        "path": "nyheder",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1490": {
+        "name": "Erhvervsnyheder",
+        "slug": "erhvervsnyheder",
+        "path": "nyheder/erhvervsnyheder",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1526": {
+        "name": "Daglige nyheder",
+        "slug": "daglige-nyheder",
+        "path": "nyheder/daglige-nyheder",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1531": {
+        "name": "Underholdningsnyheder",
+        "slug": "underholdningsnyheder",
+        "path": "nyheder/underholdningsnyheder",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1530": {
+        "name": "Nyhedskommentarer",
+        "slug": "nyhedskommentarer",
+        "path": "nyheder/nyhedskommentarer",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1527": {
+        "name": "Politik",
+        "slug": "politik",
+        "path": "nyheder/politik",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1529": {
+        "name": "Sportsnyheder",
+        "slug": "sportsnyheder",
+        "path": "nyheder/sportsnyheder",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1528": {
+        "name": "Teknologinyheder",
+        "slug": "teknologinyheder",
+        "path": "nyheder/teknologinyheder",
+        "parent_name": "Nyheder",
+        "parent_slug": "nyheder"
+      },
+      "1314": {
+        "name": "Religion og spiritualitet",
+        "slug": "religion-og-spiritualitet",
+        "path": "religion-og-spiritualitet",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1438": {
+        "name": "Buddhisme",
+        "slug": "buddhisme",
+        "path": "religion-og-spiritualitet/buddhisme",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1439": {
+        "name": "Kristendom",
+        "slug": "kristendom",
+        "path": "religion-og-spiritualitet/kristendom",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1463": {
+        "name": "Hinduisme",
+        "slug": "hinduisme",
+        "path": "religion-og-spiritualitet/hinduisme",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1440": {
+        "name": "Islam",
+        "slug": "islam",
+        "path": "religion-og-spiritualitet/islam",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1441": {
+        "name": "Jødedom",
+        "slug": "j-dedom",
+        "path": "religion-og-spiritualitet/j-dedom",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1532": {
+        "name": "Religion",
+        "slug": "religion",
+        "path": "religion-og-spiritualitet/religion",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1444": {
+        "name": "Spiritualitet",
+        "slug": "spiritualitet",
+        "path": "religion-og-spiritualitet/spiritualitet",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1533": {
+        "name": "Videnskab",
+        "slug": "videnskab",
+        "path": "videnskab",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1538": {
+        "name": "Astronomi",
+        "slug": "astronomi",
+        "path": "videnskab/astronomi",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1539": {
+        "name": "Kemi",
+        "slug": "kemi",
+        "path": "videnskab/kemi",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1540": {
+        "name": "Geovidenskab",
+        "slug": "geovidenskab",
+        "path": "videnskab/geovidenskab",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1541": {
+        "name": "Biovidenskab",
+        "slug": "biovidenskab",
+        "path": "videnskab/biovidenskab",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1536": {
+        "name": "Matematik",
+        "slug": "matematik",
+        "path": "videnskab/matematik",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1534": {
+        "name": "Naturvidenskab",
+        "slug": "naturvidenskab",
+        "path": "videnskab/naturvidenskab",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1537": {
+        "name": "Natur",
+        "slug": "natur",
+        "path": "videnskab/natur",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1542": {
+        "name": "Fysik",
+        "slug": "fysik",
+        "path": "videnskab/fysik",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1535": {
+        "name": "Samfundsvidenskab",
+        "slug": "samfundsvidenskab",
+        "path": "videnskab/samfundsvidenskab",
+        "parent_name": "Videnskab",
+        "parent_slug": "videnskab"
+      },
+      "1324": {
+        "name": "Samfund og kultur",
+        "slug": "samfund-og-kultur",
+        "path": "samfund-og-kultur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1543": {
+        "name": "Dokumentar",
+        "slug": "dokumentar",
+        "path": "samfund-og-kultur/dokumentar",
+        "parent_name": "Samfund og kultur",
+        "parent_slug": "samfund-og-kultur"
+      },
+      "1302": {
+        "name": "Personlige fortællinger",
+        "slug": "personlige-fort-llinger",
+        "path": "samfund-og-kultur/personlige-fort-llinger",
+        "parent_name": "Samfund og kultur",
+        "parent_slug": "samfund-og-kultur"
+      },
+      "1443": {
+        "name": "Filosofi",
+        "slug": "filosofi",
+        "path": "samfund-og-kultur/filosofi",
+        "parent_name": "Samfund og kultur",
+        "parent_slug": "samfund-og-kultur"
+      },
+      "1320": {
+        "name": "Steder og rejser",
+        "slug": "steder-og-rejser",
+        "path": "samfund-og-kultur/steder-og-rejser",
+        "parent_name": "Samfund og kultur",
+        "parent_slug": "samfund-og-kultur"
+      },
+      "1544": {
+        "name": "Relationer",
+        "slug": "relationer",
+        "path": "samfund-og-kultur/relationer",
+        "parent_name": "Samfund og kultur",
+        "parent_slug": "samfund-og-kultur"
+      },
+      "1545": {
+        "name": "Sport",
+        "slug": "sport",
+        "path": "sport",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1549": {
+        "name": "Baseball",
+        "slug": "baseball",
+        "path": "sport/baseball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1548": {
+        "name": "Basketball",
+        "slug": "basketball",
+        "path": "sport/basketball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1554": {
+        "name": "Cricket",
+        "slug": "cricket",
+        "path": "sport/cricket",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1560": {
+        "name": "Fantasy sport",
+        "slug": "fantasy-sport",
+        "path": "sport/fantasy-sport",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1547": {
+        "name": "Amerikansk fodbold",
+        "slug": "amerikansk-fodbold",
+        "path": "sport/amerikansk-fodbold",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1553": {
+        "name": "Golf",
+        "slug": "golf",
+        "path": "sport/golf",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1550": {
+        "name": "Hockey",
+        "slug": "hockey",
+        "path": "sport/hockey",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1552": {
+        "name": "Rugby",
+        "slug": "rugby",
+        "path": "sport/rugby",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1551": {
+        "name": "Løb",
+        "slug": "l-b",
+        "path": "sport/l-b",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1546": {
+        "name": "Fodbold",
+        "slug": "fodbold",
+        "path": "sport/fodbold",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1558": {
+        "name": "Svømning",
+        "slug": "sv-mning",
+        "path": "sport/sv-mning",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1556": {
+        "name": "Tennis",
+        "slug": "tennis",
+        "path": "sport/tennis",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1557": {
+        "name": "Volleyball",
+        "slug": "volleyball",
+        "path": "sport/volleyball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1559": {
+        "name": "Friluftsliv",
+        "slug": "friluftsliv",
+        "path": "sport/friluftsliv",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1555": {
+        "name": "Wrestling",
+        "slug": "wrestling",
+        "path": "sport/wrestling",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1309": {
+        "name": "TV og film",
+        "slug": "tv-og-film",
+        "path": "tv-og-film",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1562": {
+        "name": "Eftersnak",
+        "slug": "eftersnak",
+        "path": "tv-og-film/eftersnak",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1564": {
+        "name": "Filmhistorie",
+        "slug": "filmhistorie",
+        "path": "tv-og-film/filmhistorie",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1565": {
+        "name": "Filminterviews",
+        "slug": "filminterviews",
+        "path": "tv-og-film/filminterviews",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1563": {
+        "name": "Filmanmeldelser",
+        "slug": "filmanmeldelser",
+        "path": "tv-og-film/filmanmeldelser",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1561": {
+        "name": "TV-anmeldelser",
+        "slug": "tv-anmeldelser",
+        "path": "tv-og-film/tv-anmeldelser",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1318": {
+        "name": "Teknologi",
+        "slug": "teknologi",
+        "path": "teknologi",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1488": {
+        "name": "True crime",
+        "slug": "true-crime",
+        "path": "true-crime",
+        "parent_name": null,
+        "parent_slug": null
+      }
+    },
+    "no": {
+      "1301": {
+        "name": "Kunst",
+        "slug": "kunst",
+        "path": "kunst",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1482": {
+        "name": "Bøker",
+        "slug": "b-ker",
+        "path": "kunst/b-ker",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1402": {
+        "name": "Design",
+        "slug": "design",
+        "path": "kunst/design",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1459": {
+        "name": "Mote og skjønnhet",
+        "slug": "mote-og-skj-nnhet",
+        "path": "kunst/mote-og-skj-nnhet",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1306": {
+        "name": "Mat",
+        "slug": "mat",
+        "path": "kunst/mat",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1405": {
+        "name": "Scenekunst",
+        "slug": "scenekunst",
+        "path": "kunst/scenekunst",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1406": {
+        "name": "Billedkunst",
+        "slug": "billedkunst",
+        "path": "kunst/billedkunst",
+        "parent_name": "Kunst",
+        "parent_slug": "kunst"
+      },
+      "1321": {
+        "name": "Næringsliv",
+        "slug": "n-ringsliv",
+        "path": "n-ringsliv",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1410": {
+        "name": "Karriere",
+        "slug": "karriere",
+        "path": "n-ringsliv/karriere",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1493": {
+        "name": "Entreprenørskap",
+        "slug": "entrepren-rskap",
+        "path": "n-ringsliv/entrepren-rskap",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1412": {
+        "name": "Investering",
+        "slug": "investering",
+        "path": "n-ringsliv/investering",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1491": {
+        "name": "Ledelse",
+        "slug": "ledelse",
+        "path": "n-ringsliv/ledelse",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1492": {
+        "name": "Markedsføring",
+        "slug": "markedsf-ring",
+        "path": "n-ringsliv/markedsf-ring",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1494": {
+        "name": "Ideell sektor",
+        "slug": "ideell-sektor",
+        "path": "n-ringsliv/ideell-sektor",
+        "parent_name": "Næringsliv",
+        "parent_slug": "n-ringsliv"
+      },
+      "1303": {
+        "name": "Komedie",
+        "slug": "komedie",
+        "path": "komedie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1496": {
+        "name": "Komedieintervjuer",
+        "slug": "komedieintervjuer",
+        "path": "komedie/komedieintervjuer",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1495": {
+        "name": "Improvisasjon",
+        "slug": "improvisasjon",
+        "path": "komedie/improvisasjon",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1497": {
+        "name": "Standup",
+        "slug": "standup",
+        "path": "komedie/standup",
+        "parent_name": "Komedie",
+        "parent_slug": "komedie"
+      },
+      "1304": {
+        "name": "Utdanning",
+        "slug": "utdanning",
+        "path": "utdanning",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1501": {
+        "name": "Kurs",
+        "slug": "kurs",
+        "path": "utdanning/kurs",
+        "parent_name": "Utdanning",
+        "parent_slug": "utdanning"
+      },
+      "1499": {
+        "name": "Guider",
+        "slug": "guider",
+        "path": "utdanning/guider",
+        "parent_name": "Utdanning",
+        "parent_slug": "utdanning"
+      },
+      "1498": {
+        "name": "Språklæring",
+        "slug": "sprakl-ring",
+        "path": "utdanning/sprakl-ring",
+        "parent_name": "Utdanning",
+        "parent_slug": "utdanning"
+      },
+      "1500": {
+        "name": "Selvutvikling",
+        "slug": "selvutvikling",
+        "path": "utdanning/selvutvikling",
+        "parent_name": "Utdanning",
+        "parent_slug": "utdanning"
+      },
+      "1483": {
+        "name": "Skjønnlitteratur",
+        "slug": "skj-nnlitteratur",
+        "path": "skj-nnlitteratur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1486": {
+        "name": "Komediefiksjon",
+        "slug": "komediefiksjon",
+        "path": "skj-nnlitteratur/komediefiksjon",
+        "parent_name": "Skjønnlitteratur",
+        "parent_slug": "skj-nnlitteratur"
+      },
+      "1484": {
+        "name": "Drama",
+        "slug": "drama",
+        "path": "skj-nnlitteratur/drama",
+        "parent_name": "Skjønnlitteratur",
+        "parent_slug": "skj-nnlitteratur"
+      },
+      "1485": {
+        "name": "Science fiction",
+        "slug": "science-fiction",
+        "path": "skj-nnlitteratur/science-fiction",
+        "parent_name": "Skjønnlitteratur",
+        "parent_slug": "skj-nnlitteratur"
+      },
+      "1511": {
+        "name": "Myndigheter og organisasjoner",
+        "slug": "myndigheter-og-organisasjoner",
+        "path": "myndigheter-og-organisasjoner",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1512": {
+        "name": "Helse og trening",
+        "slug": "helse-og-trening",
+        "path": "helse-og-trening",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1513": {
+        "name": "Alternativ helse",
+        "slug": "alternativ-helse",
+        "path": "helse-og-trening/alternativ-helse",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1514": {
+        "name": "Trening",
+        "slug": "trening",
+        "path": "helse-og-trening/trening",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1518": {
+        "name": "Medisin",
+        "slug": "medisin",
+        "path": "helse-og-trening/medisin",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1517": {
+        "name": "Psykisk helse",
+        "slug": "psykisk-helse",
+        "path": "helse-og-trening/psykisk-helse",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1515": {
+        "name": "Ernæring",
+        "slug": "ern-ring",
+        "path": "helse-og-trening/ern-ring",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1516": {
+        "name": "Seksualitet",
+        "slug": "seksualitet",
+        "path": "helse-og-trening/seksualitet",
+        "parent_name": "Helse og trening",
+        "parent_slug": "helse-og-trening"
+      },
+      "1487": {
+        "name": "Historie",
+        "slug": "historie",
+        "path": "historie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1305": {
+        "name": "Barn og familie",
+        "slug": "barn-og-familie",
+        "path": "barn-og-familie",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1519": {
+        "name": "Utdanning for barn",
+        "slug": "utdanning-for-barn",
+        "path": "barn-og-familie/utdanning-for-barn",
+        "parent_name": "Barn og familie",
+        "parent_slug": "barn-og-familie"
+      },
+      "1521": {
+        "name": "Foreldreskap",
+        "slug": "foreldreskap",
+        "path": "barn-og-familie/foreldreskap",
+        "parent_name": "Barn og familie",
+        "parent_slug": "barn-og-familie"
+      },
+      "1522": {
+        "name": "Kjæledyr og dyr",
+        "slug": "kj-ledyr-og-dyr",
+        "path": "barn-og-familie/kj-ledyr-og-dyr",
+        "parent_name": "Barn og familie",
+        "parent_slug": "barn-og-familie"
+      },
+      "1520": {
+        "name": "Barnefortellinger",
+        "slug": "barnefortellinger",
+        "path": "barn-og-familie/barnefortellinger",
+        "parent_name": "Barn og familie",
+        "parent_slug": "barn-og-familie"
+      },
+      "1502": {
+        "name": "Fritid",
+        "slug": "fritid",
+        "path": "fritid",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1510": {
+        "name": "Animasjon og manga",
+        "slug": "animasjon-og-manga",
+        "path": "fritid/animasjon-og-manga",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1503": {
+        "name": "Motor",
+        "slug": "motor",
+        "path": "fritid/motor",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1504": {
+        "name": "Luftfart",
+        "slug": "luftfart",
+        "path": "fritid/luftfart",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1506": {
+        "name": "Håndverk",
+        "slug": "handverk",
+        "path": "fritid/handverk",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1507": {
+        "name": "Spill",
+        "slug": "spill",
+        "path": "fritid/spill",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1505": {
+        "name": "Hobbyer",
+        "slug": "hobbyer",
+        "path": "fritid/hobbyer",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1508": {
+        "name": "Hjem og hage",
+        "slug": "hjem-og-hage",
+        "path": "fritid/hjem-og-hage",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1509": {
+        "name": "Videospill",
+        "slug": "videospill",
+        "path": "fritid/videospill",
+        "parent_name": "Fritid",
+        "parent_slug": "fritid"
+      },
+      "1310": {
+        "name": "Musikk",
+        "slug": "musikk",
+        "path": "musikk",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1523": {
+        "name": "Musikkommentarer",
+        "slug": "musikkommentarer",
+        "path": "musikk/musikkommentarer",
+        "parent_name": "Musikk",
+        "parent_slug": "musikk"
+      },
+      "1524": {
+        "name": "Musikkhistorie",
+        "slug": "musikkhistorie",
+        "path": "musikk/musikkhistorie",
+        "parent_name": "Musikk",
+        "parent_slug": "musikk"
+      },
+      "1525": {
+        "name": "Musikkintervjuer",
+        "slug": "musikkintervjuer",
+        "path": "musikk/musikkintervjuer",
+        "parent_name": "Musikk",
+        "parent_slug": "musikk"
+      },
+      "1489": {
+        "name": "Nyheter",
+        "slug": "nyheter",
+        "path": "nyheter",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1490": {
+        "name": "Næringslivsnyheter",
+        "slug": "n-ringslivsnyheter",
+        "path": "nyheter/n-ringslivsnyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1526": {
+        "name": "Daglige nyheter",
+        "slug": "daglige-nyheter",
+        "path": "nyheter/daglige-nyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1531": {
+        "name": "Underholdningsnyheter",
+        "slug": "underholdningsnyheter",
+        "path": "nyheter/underholdningsnyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1530": {
+        "name": "Nyhetskommentarer",
+        "slug": "nyhetskommentarer",
+        "path": "nyheter/nyhetskommentarer",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1527": {
+        "name": "Politikk",
+        "slug": "politikk",
+        "path": "nyheter/politikk",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1529": {
+        "name": "Sportsnyheter",
+        "slug": "sportsnyheter",
+        "path": "nyheter/sportsnyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1528": {
+        "name": "Teknologinyheter",
+        "slug": "teknologinyheter",
+        "path": "nyheter/teknologinyheter",
+        "parent_name": "Nyheter",
+        "parent_slug": "nyheter"
+      },
+      "1314": {
+        "name": "Religion og spiritualitet",
+        "slug": "religion-og-spiritualitet",
+        "path": "religion-og-spiritualitet",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1438": {
+        "name": "Buddhisme",
+        "slug": "buddhisme",
+        "path": "religion-og-spiritualitet/buddhisme",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1439": {
+        "name": "Kristendom",
+        "slug": "kristendom",
+        "path": "religion-og-spiritualitet/kristendom",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1463": {
+        "name": "Hinduisme",
+        "slug": "hinduisme",
+        "path": "religion-og-spiritualitet/hinduisme",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1440": {
+        "name": "Islam",
+        "slug": "islam",
+        "path": "religion-og-spiritualitet/islam",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1441": {
+        "name": "Jødedom",
+        "slug": "j-dedom",
+        "path": "religion-og-spiritualitet/j-dedom",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1532": {
+        "name": "Religion",
+        "slug": "religion",
+        "path": "religion-og-spiritualitet/religion",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1444": {
+        "name": "Spiritualitet",
+        "slug": "spiritualitet",
+        "path": "religion-og-spiritualitet/spiritualitet",
+        "parent_name": "Religion og spiritualitet",
+        "parent_slug": "religion-og-spiritualitet"
+      },
+      "1533": {
+        "name": "Vitenskap",
+        "slug": "vitenskap",
+        "path": "vitenskap",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1538": {
+        "name": "Astronomi",
+        "slug": "astronomi",
+        "path": "vitenskap/astronomi",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1539": {
+        "name": "Kjemi",
+        "slug": "kjemi",
+        "path": "vitenskap/kjemi",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1540": {
+        "name": "Geovitenskap",
+        "slug": "geovitenskap",
+        "path": "vitenskap/geovitenskap",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1541": {
+        "name": "Biovitenskap",
+        "slug": "biovitenskap",
+        "path": "vitenskap/biovitenskap",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1536": {
+        "name": "Matematikk",
+        "slug": "matematikk",
+        "path": "vitenskap/matematikk",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1534": {
+        "name": "Naturvitenskap",
+        "slug": "naturvitenskap",
+        "path": "vitenskap/naturvitenskap",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1537": {
+        "name": "Natur",
+        "slug": "natur",
+        "path": "vitenskap/natur",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1542": {
+        "name": "Fysikk",
+        "slug": "fysikk",
+        "path": "vitenskap/fysikk",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1535": {
+        "name": "Samfunnsvitenskap",
+        "slug": "samfunnsvitenskap",
+        "path": "vitenskap/samfunnsvitenskap",
+        "parent_name": "Vitenskap",
+        "parent_slug": "vitenskap"
+      },
+      "1324": {
+        "name": "Samfunn og kultur",
+        "slug": "samfunn-og-kultur",
+        "path": "samfunn-og-kultur",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1543": {
+        "name": "Dokumentar",
+        "slug": "dokumentar",
+        "path": "samfunn-og-kultur/dokumentar",
+        "parent_name": "Samfunn og kultur",
+        "parent_slug": "samfunn-og-kultur"
+      },
+      "1302": {
+        "name": "Personlige fortellinger",
+        "slug": "personlige-fortellinger",
+        "path": "samfunn-og-kultur/personlige-fortellinger",
+        "parent_name": "Samfunn og kultur",
+        "parent_slug": "samfunn-og-kultur"
+      },
+      "1443": {
+        "name": "Filosofi",
+        "slug": "filosofi",
+        "path": "samfunn-og-kultur/filosofi",
+        "parent_name": "Samfunn og kultur",
+        "parent_slug": "samfunn-og-kultur"
+      },
+      "1320": {
+        "name": "Steder og reiser",
+        "slug": "steder-og-reiser",
+        "path": "samfunn-og-kultur/steder-og-reiser",
+        "parent_name": "Samfunn og kultur",
+        "parent_slug": "samfunn-og-kultur"
+      },
+      "1544": {
+        "name": "Relasjoner",
+        "slug": "relasjoner",
+        "path": "samfunn-og-kultur/relasjoner",
+        "parent_name": "Samfunn og kultur",
+        "parent_slug": "samfunn-og-kultur"
+      },
+      "1545": {
+        "name": "Sport",
+        "slug": "sport",
+        "path": "sport",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1549": {
+        "name": "Baseball",
+        "slug": "baseball",
+        "path": "sport/baseball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1548": {
+        "name": "Basketball",
+        "slug": "basketball",
+        "path": "sport/basketball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1554": {
+        "name": "Cricket",
+        "slug": "cricket",
+        "path": "sport/cricket",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1560": {
+        "name": "Fantasy sport",
+        "slug": "fantasy-sport",
+        "path": "sport/fantasy-sport",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1547": {
+        "name": "Amerikansk fotball",
+        "slug": "amerikansk-fotball",
+        "path": "sport/amerikansk-fotball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1553": {
+        "name": "Golf",
+        "slug": "golf",
+        "path": "sport/golf",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1550": {
+        "name": "Hockey",
+        "slug": "hockey",
+        "path": "sport/hockey",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1552": {
+        "name": "Rugby",
+        "slug": "rugby",
+        "path": "sport/rugby",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1551": {
+        "name": "Løping",
+        "slug": "l-ping",
+        "path": "sport/l-ping",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1546": {
+        "name": "Fotball",
+        "slug": "fotball",
+        "path": "sport/fotball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1558": {
+        "name": "Svømming",
+        "slug": "sv-mming",
+        "path": "sport/sv-mming",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1556": {
+        "name": "Tennis",
+        "slug": "tennis",
+        "path": "sport/tennis",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1557": {
+        "name": "Volleyball",
+        "slug": "volleyball",
+        "path": "sport/volleyball",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1559": {
+        "name": "Friluftsliv",
+        "slug": "friluftsliv",
+        "path": "sport/friluftsliv",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1555": {
+        "name": "Bryting",
+        "slug": "bryting",
+        "path": "sport/bryting",
+        "parent_name": "Sport",
+        "parent_slug": "sport"
+      },
+      "1309": {
+        "name": "TV og film",
+        "slug": "tv-og-film",
+        "path": "tv-og-film",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1562": {
+        "name": "Ettersnakk",
+        "slug": "ettersnakk",
+        "path": "tv-og-film/ettersnakk",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1564": {
+        "name": "Filmhistorie",
+        "slug": "filmhistorie",
+        "path": "tv-og-film/filmhistorie",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1565": {
+        "name": "Filmintervjuer",
+        "slug": "filmintervjuer",
+        "path": "tv-og-film/filmintervjuer",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1563": {
+        "name": "Filmanmeldelser",
+        "slug": "filmanmeldelser",
+        "path": "tv-og-film/filmanmeldelser",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1561": {
+        "name": "TV-anmeldelser",
+        "slug": "tv-anmeldelser",
+        "path": "tv-og-film/tv-anmeldelser",
+        "parent_name": "TV og film",
+        "parent_slug": "tv-og-film"
+      },
+      "1318": {
+        "name": "Teknologi",
+        "slug": "teknologi",
+        "path": "teknologi",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1488": {
+        "name": "True crime",
+        "slug": "true-crime",
+        "path": "true-crime",
+        "parent_name": null,
+        "parent_slug": null
+      }
+    },
+    "fi": {
+      "1301": {
+        "name": "Taide",
+        "slug": "taide",
+        "path": "taide",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1482": {
+        "name": "Kirjat",
+        "slug": "kirjat",
+        "path": "taide/kirjat",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1402": {
+        "name": "Design",
+        "slug": "design",
+        "path": "taide/design",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1459": {
+        "name": "Muoti ja kauneus",
+        "slug": "muoti-ja-kauneus",
+        "path": "taide/muoti-ja-kauneus",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1306": {
+        "name": "Ruoka",
+        "slug": "ruoka",
+        "path": "taide/ruoka",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1405": {
+        "name": "Esittävät taiteet",
+        "slug": "esittavat-taiteet",
+        "path": "taide/esittavat-taiteet",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1406": {
+        "name": "Kuvataide",
+        "slug": "kuvataide",
+        "path": "taide/kuvataide",
+        "parent_name": "Taide",
+        "parent_slug": "taide"
+      },
+      "1321": {
+        "name": "Liiketoiminta",
+        "slug": "liiketoiminta",
+        "path": "liiketoiminta",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1410": {
+        "name": "Ura",
+        "slug": "ura",
+        "path": "liiketoiminta/ura",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1493": {
+        "name": "Yrittäjyys",
+        "slug": "yrittajyys",
+        "path": "liiketoiminta/yrittajyys",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1412": {
+        "name": "Sijoittaminen",
+        "slug": "sijoittaminen",
+        "path": "liiketoiminta/sijoittaminen",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1491": {
+        "name": "Johtaminen",
+        "slug": "johtaminen",
+        "path": "liiketoiminta/johtaminen",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1492": {
+        "name": "Markkinointi",
+        "slug": "markkinointi",
+        "path": "liiketoiminta/markkinointi",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1494": {
+        "name": "Järjestöt",
+        "slug": "jarjestot",
+        "path": "liiketoiminta/jarjestot",
+        "parent_name": "Liiketoiminta",
+        "parent_slug": "liiketoiminta"
+      },
+      "1303": {
+        "name": "Komedia",
+        "slug": "komedia",
+        "path": "komedia",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1496": {
+        "name": "Komediahaastattelut",
+        "slug": "komediahaastattelut",
+        "path": "komedia/komediahaastattelut",
+        "parent_name": "Komedia",
+        "parent_slug": "komedia"
+      },
+      "1495": {
+        "name": "Improvisaatio",
+        "slug": "improvisaatio",
+        "path": "komedia/improvisaatio",
+        "parent_name": "Komedia",
+        "parent_slug": "komedia"
+      },
+      "1497": {
+        "name": "Stand up",
+        "slug": "stand-up",
+        "path": "komedia/stand-up",
+        "parent_name": "Komedia",
+        "parent_slug": "komedia"
+      },
+      "1304": {
+        "name": "Koulutus",
+        "slug": "koulutus",
+        "path": "koulutus",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1501": {
+        "name": "Kurssit",
+        "slug": "kurssit",
+        "path": "koulutus/kurssit",
+        "parent_name": "Koulutus",
+        "parent_slug": "koulutus"
+      },
+      "1499": {
+        "name": "Oppaat",
+        "slug": "oppaat",
+        "path": "koulutus/oppaat",
+        "parent_name": "Koulutus",
+        "parent_slug": "koulutus"
+      },
+      "1498": {
+        "name": "Kielten oppiminen",
+        "slug": "kielten-oppiminen",
+        "path": "koulutus/kielten-oppiminen",
+        "parent_name": "Koulutus",
+        "parent_slug": "koulutus"
+      },
+      "1500": {
+        "name": "Itsensä kehittäminen",
+        "slug": "itsensa-kehittaminen",
+        "path": "koulutus/itsensa-kehittaminen",
+        "parent_name": "Koulutus",
+        "parent_slug": "koulutus"
+      },
+      "1483": {
+        "name": "Kaunokirjallisuus",
+        "slug": "kaunokirjallisuus",
+        "path": "kaunokirjallisuus",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1486": {
+        "name": "Komediafiktio",
+        "slug": "komediafiktio",
+        "path": "kaunokirjallisuus/komediafiktio",
+        "parent_name": "Kaunokirjallisuus",
+        "parent_slug": "kaunokirjallisuus"
+      },
+      "1484": {
+        "name": "Draama",
+        "slug": "draama",
+        "path": "kaunokirjallisuus/draama",
+        "parent_name": "Kaunokirjallisuus",
+        "parent_slug": "kaunokirjallisuus"
+      },
+      "1485": {
+        "name": "Science fiction",
+        "slug": "science-fiction",
+        "path": "kaunokirjallisuus/science-fiction",
+        "parent_name": "Kaunokirjallisuus",
+        "parent_slug": "kaunokirjallisuus"
+      },
+      "1511": {
+        "name": "Julkishallinto ja järjestöt",
+        "slug": "julkishallinto-ja-jarjestot",
+        "path": "julkishallinto-ja-jarjestot",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1512": {
+        "name": "Terveys ja hyvinvointi",
+        "slug": "terveys-ja-hyvinvointi",
+        "path": "terveys-ja-hyvinvointi",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1513": {
+        "name": "Vaihtoehtoinen terveys",
+        "slug": "vaihtoehtoinen-terveys",
+        "path": "terveys-ja-hyvinvointi/vaihtoehtoinen-terveys",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1514": {
+        "name": "Kuntoilu",
+        "slug": "kuntoilu",
+        "path": "terveys-ja-hyvinvointi/kuntoilu",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1518": {
+        "name": "Lääketiede",
+        "slug": "laaketiede",
+        "path": "terveys-ja-hyvinvointi/laaketiede",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1517": {
+        "name": "Mielenterveys",
+        "slug": "mielenterveys",
+        "path": "terveys-ja-hyvinvointi/mielenterveys",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1515": {
+        "name": "Ravitsemus",
+        "slug": "ravitsemus",
+        "path": "terveys-ja-hyvinvointi/ravitsemus",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1516": {
+        "name": "Seksuaalisuus",
+        "slug": "seksuaalisuus",
+        "path": "terveys-ja-hyvinvointi/seksuaalisuus",
+        "parent_name": "Terveys ja hyvinvointi",
+        "parent_slug": "terveys-ja-hyvinvointi"
+      },
+      "1487": {
+        "name": "Historia",
+        "slug": "historia",
+        "path": "historia",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1305": {
+        "name": "Lapset ja perhe",
+        "slug": "lapset-ja-perhe",
+        "path": "lapset-ja-perhe",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1519": {
+        "name": "Lasten koulutus",
+        "slug": "lasten-koulutus",
+        "path": "lapset-ja-perhe/lasten-koulutus",
+        "parent_name": "Lapset ja perhe",
+        "parent_slug": "lapset-ja-perhe"
+      },
+      "1521": {
+        "name": "Vanhemmuus",
+        "slug": "vanhemmuus",
+        "path": "lapset-ja-perhe/vanhemmuus",
+        "parent_name": "Lapset ja perhe",
+        "parent_slug": "lapset-ja-perhe"
+      },
+      "1522": {
+        "name": "Lemmikit ja eläimet",
+        "slug": "lemmikit-ja-elaimet",
+        "path": "lapset-ja-perhe/lemmikit-ja-elaimet",
+        "parent_name": "Lapset ja perhe",
+        "parent_slug": "lapset-ja-perhe"
+      },
+      "1520": {
+        "name": "Lastentarinat",
+        "slug": "lastentarinat",
+        "path": "lapset-ja-perhe/lastentarinat",
+        "parent_name": "Lapset ja perhe",
+        "parent_slug": "lapset-ja-perhe"
+      },
+      "1502": {
+        "name": "Vapaa-aika",
+        "slug": "vapaa-aika",
+        "path": "vapaa-aika",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1510": {
+        "name": "Animaatio ja manga",
+        "slug": "animaatio-ja-manga",
+        "path": "vapaa-aika/animaatio-ja-manga",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1503": {
+        "name": "Autot",
+        "slug": "autot",
+        "path": "vapaa-aika/autot",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1504": {
+        "name": "Ilmailu",
+        "slug": "ilmailu",
+        "path": "vapaa-aika/ilmailu",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1506": {
+        "name": "Käsityöt",
+        "slug": "kasityot",
+        "path": "vapaa-aika/kasityot",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1507": {
+        "name": "Pelit",
+        "slug": "pelit",
+        "path": "vapaa-aika/pelit",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1505": {
+        "name": "Harrastukset",
+        "slug": "harrastukset",
+        "path": "vapaa-aika/harrastukset",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1508": {
+        "name": "Koti ja puutarha",
+        "slug": "koti-ja-puutarha",
+        "path": "vapaa-aika/koti-ja-puutarha",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1509": {
+        "name": "Videopelit",
+        "slug": "videopelit",
+        "path": "vapaa-aika/videopelit",
+        "parent_name": "Vapaa-aika",
+        "parent_slug": "vapaa-aika"
+      },
+      "1310": {
+        "name": "Musiikki",
+        "slug": "musiikki",
+        "path": "musiikki",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1523": {
+        "name": "Musiikkikommentit",
+        "slug": "musiikkikommentit",
+        "path": "musiikki/musiikkikommentit",
+        "parent_name": "Musiikki",
+        "parent_slug": "musiikki"
+      },
+      "1524": {
+        "name": "Musiikkihistoria",
+        "slug": "musiikkihistoria",
+        "path": "musiikki/musiikkihistoria",
+        "parent_name": "Musiikki",
+        "parent_slug": "musiikki"
+      },
+      "1525": {
+        "name": "Musiikkihaastattelut",
+        "slug": "musiikkihaastattelut",
+        "path": "musiikki/musiikkihaastattelut",
+        "parent_name": "Musiikki",
+        "parent_slug": "musiikki"
+      },
+      "1489": {
+        "name": "Uutiset",
+        "slug": "uutiset",
+        "path": "uutiset",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1490": {
+        "name": "Talousuutiset",
+        "slug": "talousuutiset",
+        "path": "uutiset/talousuutiset",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1526": {
+        "name": "Päivittäiset uutiset",
+        "slug": "paivittaiset-uutiset",
+        "path": "uutiset/paivittaiset-uutiset",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1531": {
+        "name": "Viihdeuutiset",
+        "slug": "viihdeuutiset",
+        "path": "uutiset/viihdeuutiset",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1530": {
+        "name": "Uutiskommentit",
+        "slug": "uutiskommentit",
+        "path": "uutiset/uutiskommentit",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1527": {
+        "name": "Politiikka",
+        "slug": "politiikka",
+        "path": "uutiset/politiikka",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1529": {
+        "name": "Urheilu-uutiset",
+        "slug": "urheilu-uutiset",
+        "path": "uutiset/urheilu-uutiset",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1528": {
+        "name": "Teknologiauutiset",
+        "slug": "teknologiauutiset",
+        "path": "uutiset/teknologiauutiset",
+        "parent_name": "Uutiset",
+        "parent_slug": "uutiset"
+      },
+      "1314": {
+        "name": "Uskonto ja henkisyys",
+        "slug": "uskonto-ja-henkisyys",
+        "path": "uskonto-ja-henkisyys",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1438": {
+        "name": "Buddhalaisuus",
+        "slug": "buddhalaisuus",
+        "path": "uskonto-ja-henkisyys/buddhalaisuus",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1439": {
+        "name": "Kristinusko",
+        "slug": "kristinusko",
+        "path": "uskonto-ja-henkisyys/kristinusko",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1463": {
+        "name": "Hindulaisuus",
+        "slug": "hindulaisuus",
+        "path": "uskonto-ja-henkisyys/hindulaisuus",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1440": {
+        "name": "Islam",
+        "slug": "islam",
+        "path": "uskonto-ja-henkisyys/islam",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1441": {
+        "name": "Juutalaisuus",
+        "slug": "juutalaisuus",
+        "path": "uskonto-ja-henkisyys/juutalaisuus",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1532": {
+        "name": "Uskonto",
+        "slug": "uskonto",
+        "path": "uskonto-ja-henkisyys/uskonto",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1444": {
+        "name": "Henkisyys",
+        "slug": "henkisyys",
+        "path": "uskonto-ja-henkisyys/henkisyys",
+        "parent_name": "Uskonto ja henkisyys",
+        "parent_slug": "uskonto-ja-henkisyys"
+      },
+      "1533": {
+        "name": "Tiede",
+        "slug": "tiede",
+        "path": "tiede",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1538": {
+        "name": "Astronomia",
+        "slug": "astronomia",
+        "path": "tiede/astronomia",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1539": {
+        "name": "Kemia",
+        "slug": "kemia",
+        "path": "tiede/kemia",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1540": {
+        "name": "Geotieteet",
+        "slug": "geotieteet",
+        "path": "tiede/geotieteet",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1541": {
+        "name": "Biotieteet",
+        "slug": "biotieteet",
+        "path": "tiede/biotieteet",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1536": {
+        "name": "Matematiikka",
+        "slug": "matematiikka",
+        "path": "tiede/matematiikka",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1534": {
+        "name": "Luonnontieteet",
+        "slug": "luonnontieteet",
+        "path": "tiede/luonnontieteet",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1537": {
+        "name": "Luonto",
+        "slug": "luonto",
+        "path": "tiede/luonto",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1542": {
+        "name": "Fysiikka",
+        "slug": "fysiikka",
+        "path": "tiede/fysiikka",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1535": {
+        "name": "Yhteiskuntatieteet",
+        "slug": "yhteiskuntatieteet",
+        "path": "tiede/yhteiskuntatieteet",
+        "parent_name": "Tiede",
+        "parent_slug": "tiede"
+      },
+      "1324": {
+        "name": "Yhteiskunta ja kulttuuri",
+        "slug": "yhteiskunta-ja-kulttuuri",
+        "path": "yhteiskunta-ja-kulttuuri",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1543": {
+        "name": "Dokumentti",
+        "slug": "dokumentti",
+        "path": "yhteiskunta-ja-kulttuuri/dokumentti",
+        "parent_name": "Yhteiskunta ja kulttuuri",
+        "parent_slug": "yhteiskunta-ja-kulttuuri"
+      },
+      "1302": {
+        "name": "Henkilökohtaiset tarinat",
+        "slug": "henkilokohtaiset-tarinat",
+        "path": "yhteiskunta-ja-kulttuuri/henkilokohtaiset-tarinat",
+        "parent_name": "Yhteiskunta ja kulttuuri",
+        "parent_slug": "yhteiskunta-ja-kulttuuri"
+      },
+      "1443": {
+        "name": "Filosofia",
+        "slug": "filosofia",
+        "path": "yhteiskunta-ja-kulttuuri/filosofia",
+        "parent_name": "Yhteiskunta ja kulttuuri",
+        "parent_slug": "yhteiskunta-ja-kulttuuri"
+      },
+      "1320": {
+        "name": "Paikat ja matkailu",
+        "slug": "paikat-ja-matkailu",
+        "path": "yhteiskunta-ja-kulttuuri/paikat-ja-matkailu",
+        "parent_name": "Yhteiskunta ja kulttuuri",
+        "parent_slug": "yhteiskunta-ja-kulttuuri"
+      },
+      "1544": {
+        "name": "Ihmissuhteet",
+        "slug": "ihmissuhteet",
+        "path": "yhteiskunta-ja-kulttuuri/ihmissuhteet",
+        "parent_name": "Yhteiskunta ja kulttuuri",
+        "parent_slug": "yhteiskunta-ja-kulttuuri"
+      },
+      "1545": {
+        "name": "Urheilu",
+        "slug": "urheilu",
+        "path": "urheilu",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1549": {
+        "name": "Baseball",
+        "slug": "baseball",
+        "path": "urheilu/baseball",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1548": {
+        "name": "Koripallo",
+        "slug": "koripallo",
+        "path": "urheilu/koripallo",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1554": {
+        "name": "Kriketti",
+        "slug": "kriketti",
+        "path": "urheilu/kriketti",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1560": {
+        "name": "Fantasialajit",
+        "slug": "fantasialajit",
+        "path": "urheilu/fantasialajit",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1547": {
+        "name": "Amerikkalainen jalkapallo",
+        "slug": "amerikkalainen-jalkapallo",
+        "path": "urheilu/amerikkalainen-jalkapallo",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1553": {
+        "name": "Golf",
+        "slug": "golf",
+        "path": "urheilu/golf",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1550": {
+        "name": "Jääkiekko",
+        "slug": "jaakiekko",
+        "path": "urheilu/jaakiekko",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1552": {
+        "name": "Rugby",
+        "slug": "rugby",
+        "path": "urheilu/rugby",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1551": {
+        "name": "Juoksu",
+        "slug": "juoksu",
+        "path": "urheilu/juoksu",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1546": {
+        "name": "Jalkapallo",
+        "slug": "jalkapallo",
+        "path": "urheilu/jalkapallo",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1558": {
+        "name": "Uinti",
+        "slug": "uinti",
+        "path": "urheilu/uinti",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1556": {
+        "name": "Tennis",
+        "slug": "tennis",
+        "path": "urheilu/tennis",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1557": {
+        "name": "Lentopallo",
+        "slug": "lentopallo",
+        "path": "urheilu/lentopallo",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1559": {
+        "name": "Retkeily",
+        "slug": "retkeily",
+        "path": "urheilu/retkeily",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1555": {
+        "name": "Paini",
+        "slug": "paini",
+        "path": "urheilu/paini",
+        "parent_name": "Urheilu",
+        "parent_slug": "urheilu"
+      },
+      "1309": {
+        "name": "TV ja elokuva",
+        "slug": "tv-ja-elokuva",
+        "path": "tv-ja-elokuva",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1562": {
+        "name": "Jälkipuinnit",
+        "slug": "jalkipuinnit",
+        "path": "tv-ja-elokuva/jalkipuinnit",
+        "parent_name": "TV ja elokuva",
+        "parent_slug": "tv-ja-elokuva"
+      },
+      "1564": {
+        "name": "Elokuvahistoria",
+        "slug": "elokuvahistoria",
+        "path": "tv-ja-elokuva/elokuvahistoria",
+        "parent_name": "TV ja elokuva",
+        "parent_slug": "tv-ja-elokuva"
+      },
+      "1565": {
+        "name": "Elokuvahaastattelut",
+        "slug": "elokuvahaastattelut",
+        "path": "tv-ja-elokuva/elokuvahaastattelut",
+        "parent_name": "TV ja elokuva",
+        "parent_slug": "tv-ja-elokuva"
+      },
+      "1563": {
+        "name": "Elokuva-arvostelut",
+        "slug": "elokuva-arvostelut",
+        "path": "tv-ja-elokuva/elokuva-arvostelut",
+        "parent_name": "TV ja elokuva",
+        "parent_slug": "tv-ja-elokuva"
+      },
+      "1561": {
+        "name": "TV-arvostelut",
+        "slug": "tv-arvostelut",
+        "path": "tv-ja-elokuva/tv-arvostelut",
+        "parent_name": "TV ja elokuva",
+        "parent_slug": "tv-ja-elokuva"
+      },
+      "1318": {
+        "name": "Teknologia",
+        "slug": "teknologia",
+        "path": "teknologia",
+        "parent_name": null,
+        "parent_slug": null
+      },
+      "1488": {
+        "name": "True crime",
+        "slug": "true-crime",
+        "path": "true-crime",
+        "parent_name": null,
+        "parent_slug": null
+      }
+    }
+  }
+}

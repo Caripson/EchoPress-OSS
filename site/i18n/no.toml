@@ -1,0 +1,242 @@
+[top_podcasts]
+other = "Topp-podkaster"
+
+[no_data]
+other = "Ingen topplistdata tilgjengelig."
+
+[view_in_apple]
+other = "Åpne i Apple Podcasts"
+
+[rss_feed]
+other = "RSS-feed"
+
+[last_updated]
+other = "Sist oppdatert"
+
+[episodes]
+other = "Episoder"
+
+[view_podcast]
+other = "Vis podkast"
+
+[categories]
+other = "Kategorier"
+
+[mosaic_title]
+other = "Vi elsker podkaster"
+
+[mosaic_prefix]
+other = "Vi"
+
+[mosaic_suffix]
+other = "Podkaster"
+
+[home_kicker]
+other = "Oppdag Norges mest populære podkaster – topplister, kategorier og nye episoder."
+
+[explore_top]
+other = "Utforsk Topp 100"
+
+[view_all_categories]
+other = "Se alle kategorier →"
+
+[view_all_charts]
+other = "Se alle topplister →"
+
+[top_in_country]
+other = "Topp i {{ .Country }}"
+
+[recently_updated]
+other = "Nylig oppdatert"
+
+[latest_posts]
+other = "Siste innlegg"
+
+[pinned]
+other = "Festet"
+
+[recent]
+other = "Siste"
+
+[archives]
+other = "Arkiv"
+
+[charts_top_10]
+other = "Topp 10"
+
+[charts_top_100]
+other = "Topp 100"
+
+[show_more]
+other = "Vis mer"
+
+[range_1_50]
+other = "1–50"
+
+[range_51_100]
+other = "51–100"
+
+[charts_mosaic_title]
+other = "Topplister"
+
+[charts_kicker]
+other = "100 mest spilte podkaster og topp 10 i hver kategori."
+
+[charts_top_10_genre]
+other = "Topp 10 — {{ .Genre }}"
+
+[charts_meta_title]
+other = "Podcast-topplister i Norge — Topp 100 & Topp 10 per kategori"
+
+[charts_meta_desc]
+other = "Oppdag Norges mest populære podkaster: Topp 100 totalt samt Topp 10 i Nyheter, Komedie, True crime, Næringsliv og Samfunn og kultur. Oppdateres daglig."
+
+[top_podcasts_count]
+other = "Topp {{ .Count }} podkaster"
+
+[empty_genre]
+other = "Ingen podkaster i denne kategorien ennå."
+
+[back_to_all_categories]
+other = "Tilbake til alle kategorier"
+
+[explore_by_category]
+other = "Utforsk podkaster etter kategori"
+
+[podcasts_label]
+other = "Podkaster"
+
+[home_top_headline]
+other = "Norges mest populære podkaster akkurat nå"
+
+[home_top_sub]
+other = "De mest lyttede podkastene i Norge – oppdatert daglig."
+
+[home_recent_headline]
+other = "Nye podkastepisoder du kan høre i dag"
+
+[home_recent_sub]
+other = "Ferske episoder fra hele podkastuniverset – alltid oppdatert."
+
+[latest_episodes]
+other = "Siste episoder"
+
+[playback_speed]
+other = "Avspillingshastighet"
+
+[open_episode]
+other = "Åpne episode"
+
+[latest_label]
+other = "Siste"
+
+[average_length]
+other = "Gjennomsnittlig lengde"
+
+[update_frequency]
+other = "Oppdateringstakt"
+
+[frequency_daily]
+other = "Daglig"
+
+[frequency_several_weekly]
+other = "Flere ganger i uken"
+
+[frequency_weekly]
+other = "Ukentlig"
+
+[frequency_biweekly]
+other = "Annenhver uke"
+
+[frequency_monthly]
+other = "Månedlig"
+
+[frequency_irregular]
+other = "Uregelmessig"
+
+[frequency_unknown]
+other = "Ukjent"
+
+[total_listening_time]
+other = "Total spilletid"
+
+[first_episode]
+other = "Første episode"
+
+[recently_updated_pods]
+other = "Nylig oppdaterte podkaster"
+
+[ownership_disclaimer]
+other = "Podkasten og omslaget på denne siden tilhører {{ .Author }}. Innholdet er laget av {{ .Author }} og er ikke tilknyttet eller produsert av {{ .Site }}."
+
+[pod_credit]
+other = "Podkasten {{ .Name }} lages av {{ .Author }}."
+
+[search]
+other = "Søk"
+
+[close_menu]
+other = "Lukk meny"
+
+[search_podcasts]
+other = "Søk podkaster"
+
+[search_placeholder]
+other = "Søk podkaster..."
+
+[footer_tagline]
+other = "Oppdag podkaster: topplister, kategorier og episoder"
+
+[footer_text]
+other = "Oppdag, følg og spill av favorittpodkastene dine. Vi samler topplister og kategorier slik at du raskt finner riktig episode til enhver anledning."
+
+[footer_quicklinks]
+other = "Snarveier"
+
+[footer_explore]
+other = "Utforsk"
+
+[footer_info]
+other = "Informasjon"
+
+[footer_about]
+other = "Om oss"
+
+[footer_contact]
+other = "Kontakt"
+
+[footer_ad]
+other = "Annonsering og samarbeid"
+
+[footer_sources]
+other = "Kilder og data"
+
+[cookie_settings]
+other = "Cookie-innstillinger"
+
+[countries]
+other = "Land"
+
+[change_country]
+other = "Bytt land"
+
+[see_all_countries]
+other = "Se alle land"
+
+[countries_title]
+other = "Velg land"
+
+[countries_intro]
+other = "Velg podcastmarkedet du vil utforske. Når flere europeiske land legges til, vises de her uten at headeren vokser."
+
+[country_podcast_count]
+other = "{{ .Count }} podkaster på topplisten"
+
+[country_data_pending]
+other = "Data kommer snart"
+
+[current_country]
+other = "Aktuell"
+
+[open_country]
+other = "Åpne"

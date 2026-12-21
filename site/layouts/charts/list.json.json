@@ -1,0 +1,9 @@
+{{ $country := .Params.country | default "se" }}
+{{ $data := index .Site.Data.charts $country }}
+{{ $payload := dict
+  "title" .Title
+  "country" $country
+  "updated_at" (cond (not $data) "" $data.updated_at)
+  "podcasts" (cond (not $data) (slice) $data.podcasts)
+}}
+{{ $payload | jsonify }}

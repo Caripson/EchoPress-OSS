@@ -1,0 +1,52 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer--main">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h2 class="footer-title">{{ .Site.Title }} — {{ i18n "footer_tagline" }}</h2>
+        <p class="footer-text">{{ i18n "footer_text" }}</p>
+        <a class="brand" href="{{ .Site.BaseURL }}" aria-label="{{ .Site.Title }}">
+          <picture>
+            <source srcset="{{ "/logo.svg" | relURL }}" media="(prefers-color-scheme: dark)">
+            <img class="footer-logo" src="{{ "/logo-black.svg" | relURL }}" alt="{{ .Site.Title }}" loading="lazy" decoding="async" />
+          </picture>
+        </a>
+      </div>
+      <nav class="footer-links" aria-label="{{ i18n "footer_quicklinks" }}">
+        <strong class="col-title">{{ i18n "footer_explore" }}</strong>
+        <a href="{{ "/charts/" | relURL }}">{{ i18n "top_podcasts" }}</a>
+        <a href="{{ "/genres/" | relURL }}">{{ i18n "categories" }}</a>
+      </nav>
+      {{ $lang := .Site.Language.Lang }}
+      {{ $aboutSlug := (cond (eq $lang "se") "om" "about") }}
+      {{ $contactSlug := (cond (eq $lang "se") "kontakt" "contact") }}
+      {{ $adSlug := (cond (eq $lang "se") "annons-samarbete" "advertising-partnerships") }}
+      {{ $sourcesSlug := (cond (eq $lang "se") "kallor-data" "sources-data") }}
+
+      <nav class="footer-links" aria-label="{{ i18n "footer_info" }}">
+        <strong class="col-title">{{ i18n "footer_info" }}</strong>
+        <a href="{{ (print "/pages/" $aboutSlug "/") | relURL }}">{{ i18n "footer_about" }}</a>
+        <a href="{{ (print "/pages/" $contactSlug "/") | relURL }}">{{ i18n "footer_contact" }}</a>
+        <a href="{{ "/pages/faq/" | relURL }}">FAQ</a>
+        <a href="{{ "/pages/press/" | relURL }}">Press</a>
+        <a href="{{ (print "/pages/" $adSlug "/") | relURL }}">{{ i18n "footer_ad" }}</a>
+        <a href="{{ (print "/pages/" $sourcesSlug "/") | relURL }}">{{ i18n "footer_sources" }}</a>
+      </nav>
+    </div>
+  </div>
+  <div class="site-footer--legal">
+    <div class="container legal-row">
+      <div class="legal-left">© {{ now.Year }} {{ or .Site.Params.publisher .Site.Title }}</div>
+      <div class="legal-right">
+        {{ if .Site.Language.Params.gtm_id }}
+        <a href="#cookies" onclick="if(window.klaro){klaro.show();} return false;">{{ i18n "cookie_settings" }}</a>
+        <span aria-hidden="true">·</span>
+        {{ end }}
+        <a href="{{ "/pages/cookies/" | relURL }}">Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ "/pages/privacy-policy/" | relURL }}">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ "/pages/terms-of-use/" | relURL }}">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>

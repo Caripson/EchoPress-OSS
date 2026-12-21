@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowPodrinCiApiPrefixDeploy",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/<PODRIN_GITHUB_OIDC_ROLE_NAME>"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::<SITE_BUCKET_SE>/api/se/*"
+    },
+    {
+      "Sid": "AllowPodrinCiFullSiteDeploy",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/<PODRIN_GITHUB_OIDC_ROLE_NAME>"
+      },
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::<SITE_BUCKET_SE>/*"
+    },
+    {
+      "Sid": "AllowPodrinCiListSiteBucket",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/<PODRIN_GITHUB_OIDC_ROLE_NAME>"
+      },
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::<SITE_BUCKET_SE>"
+    }
+  ]
+}

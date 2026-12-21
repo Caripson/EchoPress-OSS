@@ -1,0 +1,75 @@
+name: SE media health quarterly
+
+# AWS CI is paused by default. Configure your own buckets and OIDC role before manual dispatch.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Maximum podcasts to check"
+        required: false
+        default: "1000"
+      apply:
+        description: "Write media-health state and changes"
+        required: false
+        default: "true"
+
+concurrency:
+  group: podrin-se-state
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  se-media-health-quarterly:
+    runs-on: ubuntu-latest
+    env:
+      SITE: se
+      S3_BUCKET_SE: ${{ vars.S3_BUCKET_SE }}
+      PODRIN_AWS_ROLE_ARN: ${{ vars.PODRIN_AWS_ROLE_ARN }}
+      PODRIN_AWS_REGION: ${{ vars.PODRIN_AWS_REGION || 'eu-north-1' }}
+      AWS_DEFAULT_REGION: ${{ vars.PODRIN_AWS_REGION || 'eu-north-1' }}
+      PODRIN_STATE_BUCKET: ${{ vars.PODRIN_STATE_BUCKET }}
+      PODRIN_STATE_PREFIX: ${{ vars.PODRIN_STATE_PREFIX || 'echopress' }}
+      MEDIA_HEALTH_LIMIT: ${{ github.event.inputs.limit || '1000' }}
+      MEDIA_HEALTH_APPLY: ${{ github.event.inputs.apply || 'true' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Require AWS OIDC variables
+        if: ${{ env.PODRIN_AWS_ROLE_ARN == '' || env.PODRIN_STATE_BUCKET == '' || env.S3_BUCKET_SE == '' }}
+        run: |
+          echo "Set GitHub Variables PODRIN_AWS_ROLE_ARN, PODRIN_STATE_BUCKET and S3_BUCKET_SE for state sync"
+          exit 1
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ env.PODRIN_AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_DEFAULT_REGION }}
+
+      - name: Pull persistent file state
+        run: make state-pull SITE=se
+
+      - name: Preflight SE state and deploy config
+        run: make preflight SITE=se
+
+      - name: Run quarterly media health
+        run: |
+          if [ "$MEDIA_HEALTH_APPLY" = "false" ]; then
+            make media-health-dry-run SITE=se LIMIT="$MEDIA_HEALTH_LIMIT"
+          else
+            make media-health-quarterly SITE=se LIMIT="$MEDIA_HEALTH_LIMIT"
+          fi
+
+      - name: Push persistent file state
+        run: make state-push SITE=se

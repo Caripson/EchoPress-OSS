@@ -1,0 +1,172 @@
+{{/* Klaro local integration: loads local assets and configures services */}}
+<link rel="stylesheet" href="{{ "/klaro/klaro.min.css" | relURL }}">
+<script defer src="{{ "/klaro/klaro.min.js" | relURL }}"></script>
+<script>
+  // Klaro config with per-site language translations and services.
+  window.klaroConfig = {
+    version: 1,
+    elementID: 'klaro',
+    storageMethod: 'localStorage',
+    // Use site language to pick translation
+    lang: '{{ .Site.Language.Lang }}',
+    acceptAll: true, // show "accept all" and preselect services
+    hideDeclineAll: false,
+    // If true, preselect all services by default
+    default: true,
+    // Purposes used by services
+    purposes: ['measurement','marketing'],
+    // Translations are keyed by Hugo language key (se/us/dk/no/fi).
+    translations: {
+      se: {
+        consentNotice: {
+          description: 'Vi använder cookies för analys och relevanta annonser (Google). Du kan ändra val när som helst.',
+          learnMore: 'Inställningar',
+        },
+        consentModal: {
+          title: 'Cookie-inställningar',
+          description: 'Välj vilka tjänster du tillåter. Vi använder Google Tag Manager för att ladda Google Analytics och AdSense.',
+        },
+        acceptAll: 'Acceptera alla',
+        decline: 'Neka',
+        ok: 'OK',
+        purposes: {
+          measurement: 'Analys',
+          marketing: 'Marknadsföring (annonser)',
+        },
+        services: {
+          'google-tag-manager': { description: 'Laddar Google Tag Manager, som styr Analytics och AdSense.' },
+          'google-analytics': { description: 'Google Analytics för användningsmätning.' },
+          'google-adsense': { description: 'Google AdSense för annonser och personalisering.' },
+        },
+      },
+      us: {
+        consentNotice: {
+          description: 'We use cookies to analyze usage and show relevant ads (Google). You can change your choice at any time.',
+          learnMore: 'Settings',
+        },
+        consentModal: {
+          title: 'Cookie Settings',
+          description: 'Select which services you allow. We use Google Tag Manager to load Google Analytics and AdSense.',
+        },
+        acceptAll: 'Accept all',
+        decline: 'Decline',
+        ok: 'OK',
+        purposes: {
+          measurement: 'Analytics',
+          marketing: 'Marketing (Ads)',
+        },
+        services: {
+          'google-tag-manager': { description: 'Loads Google Tag Manager (which controls Analytics and AdSense).' },
+          'google-analytics': { description: 'Google Analytics usage measurement.' },
+          'google-adsense': { description: 'Google AdSense advertising and personalization.' },
+        },
+      },
+      dk: {
+        consentNotice: {
+          description: 'Vi bruger cookies til at analysere brugen og vise relevante annoncer (Google). Du kan ændre dit valg når som helst.',
+          learnMore: 'Indstillinger',
+        },
+        consentModal: {
+          title: 'Cookie-indstillinger',
+          description: 'Vælg hvilke tjenester du tillader. Vi bruger Google Tag Manager til at indlæse Google Analytics og AdSense.',
+        },
+        acceptAll: 'Acceptér alle',
+        decline: 'Afvis',
+        ok: 'OK',
+        purposes: {
+          measurement: 'Analyse',
+          marketing: 'Markedsføring (annoncer)',
+        },
+        services: {
+          'google-tag-manager': { description: 'Indlæser Google Tag Manager, som styrer Analytics og AdSense.' },
+          'google-analytics': { description: 'Google Analytics til måling af brug.' },
+          'google-adsense': { description: 'Google AdSense til annoncer og personalisering.' },
+        },
+      },
+      no: {
+        consentNotice: {
+          description: 'Vi bruker cookies til analyse og relevante annonser (Google). Du kan endre valget ditt når som helst.',
+          learnMore: 'Innstillinger',
+        },
+        consentModal: {
+          title: 'Cookie-innstillinger',
+          description: 'Velg hvilke tjenester du tillater. Vi bruker Google Tag Manager til å laste Google Analytics og AdSense.',
+        },
+        acceptAll: 'Godta alle',
+        decline: 'Avslå',
+        ok: 'OK',
+        purposes: {
+          measurement: 'Analyse',
+          marketing: 'Markedsføring (annonser)',
+        },
+        services: {
+          'google-tag-manager': { description: 'Laster Google Tag Manager, som styrer Analytics og AdSense.' },
+          'google-analytics': { description: 'Google Analytics for bruksmåling.' },
+          'google-adsense': { description: 'Google AdSense for annonser og personalisering.' },
+        },
+      },
+      fi: {
+        consentNotice: {
+          description: 'Käytämme evästeitä käytön analysointiin ja osuvien mainosten näyttämiseen (Google). Voit muuttaa valintaasi milloin tahansa.',
+          learnMore: 'Asetukset',
+        },
+        consentModal: {
+          title: 'Evästeasetukset',
+          description: 'Valitse, mitkä palvelut sallit. Käytämme Google Tag Manageria Google Analyticsin ja AdSensen lataamiseen.',
+        },
+        acceptAll: 'Hyväksy kaikki',
+        decline: 'Hylkää',
+        ok: 'OK',
+        purposes: {
+          measurement: 'Analytiikka',
+          marketing: 'Markkinointi (mainokset)',
+        },
+        services: {
+          'google-tag-manager': { description: 'Lataa Google Tag Managerin, joka ohjaa Analyticsia ja AdSensea.' },
+          'google-analytics': { description: 'Google Analytics käytön mittaamiseen.' },
+          'google-adsense': { description: 'Google AdSense mainoksiin ja personointiin.' },
+        },
+      },
+    },
+    // Service definitions
+    services: [
+      {
+        name: 'google-tag-manager',
+        title: 'Google Tag Manager',
+        purposes: ['measurement','marketing'],
+        default: true,
+        // Try to remove known cookies if declined
+        cookies: [/^_ga/, /^_gid/, /^_gat/, /^_gcl_au/],
+        onAccept: function(){
+          try { if (typeof updateConsent==='function') updateConsent(true); } catch(e){}
+          try {
+            if (!window.gtmLoaded && typeof loadGTM==='function'){
+              loadGTM(); window.gtmLoaded = true;
+            }
+          } catch(e){}
+        },
+        onDecline: function(){
+          try { if (typeof updateConsent==='function') updateConsent(false); } catch(e){}
+        }
+      },
+      {
+        name: 'google-analytics',
+        title: 'Google Analytics',
+        purposes: ['measurement'],
+        default: true,
+        cookies: [/^_ga/, /^_gid/, /^_gat/],
+        onAccept: function(){ try { if (typeof updateConsent==='function') updateConsent(true); } catch(e){} },
+        onDecline: function(){ try { if (typeof updateConsent==='function') updateConsent(false); } catch(e){} },
+      },
+      {
+        name: 'google-adsense',
+        title: 'Google AdSense',
+        purposes: ['marketing'],
+        default: true,
+        cookies: [/^_gcl_au/],
+        onAccept: function(){ try { if (typeof updateConsent==='function') updateConsent(true); } catch(e){} },
+        onDecline: function(){ try { if (typeof updateConsent==='function') updateConsent(false); } catch(e){} },
+      }
+    ],
+  };
+</script>

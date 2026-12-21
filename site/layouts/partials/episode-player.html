@@ -1,0 +1,87 @@
+{{ $title := .Title }}
+{{ $pod := .Params.podcast }}
+{{ $audio := .Params.audio_url }}
+<div class="player-bar" id="ep-player">
+  {{ $hasAudio := .Params.audio_url }}
+  <div class="player-left">
+    {{ with .Params.image }}
+      <img class="player-cover" src="{{ . }}" alt="" width="44" height="44"/>
+    {{ end }}
+    <div class="player-left-text">
+      <div class="title">
+        <div class="pod-line pod-name">{{ $pod }}</div>
+        <div class="ep-line"><span class="ep-marquee"><span class="ep-text">{{ $title }}</span></span></div>
+      </div>
+      <div class="meta">{{ .Date.Format "2006-01-02" }}</div>
+    </div>
+  </div>
+
+  <div class="player-controls" aria-label="Spelarkontroller">
+    <button class="seek-btn seek-back" type="button" aria-label="Backa 15 sekunder" {{ if not $hasAudio }}disabled{{ end }}>
+      <!-- Back 15s icon (curves left) -->
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.5a8.256 8.256 0 0 1-3.315-.67 8.608 8.608 0 0 1-2.697-1.819 8.609 8.609 0 0 1-1.819-2.695A8.254 8.254 0 0 1 3.5 13H5c0 1.95.68 3.604 2.038 4.962C8.396 19.321 10.05 20 12 20c1.95 0 3.604-.68 4.962-2.038C18.322 16.604 19 14.95 19 13c0-1.95-.68-3.604-2.038-4.963C15.604 6.68 13.95 6 12 6h-.265l1.588 1.588-1.054 1.085L8.846 5.24l3.443-3.432 1.053 1.084L11.735 4.5H12c1.18 0 2.285.223 3.316.67a8.607 8.607 0 0 1 2.696 1.818 8.607 8.607 0 0 1 1.819 2.696c.446 1.03.669 2.136.669 3.315 0 1.18-.223 2.285-.67 3.316a8.605 8.605 0 0 1-1.818 2.696 8.61 8.61 0 0 1-2.696 1.82A8.252 8.252 0 0 1 12 21.5Z"></path><path fill-rule="evenodd" d="M14.522 11.21h-1.484l-.016.586a1.03 1.03 0 0 1 .333-.043c.19 0 .364.029.523.086.158.057.295.14.41.25.114.11.203.242.266.398.063.156.095.33.095.524 0 .215-.036.407-.108.576a1.23 1.23 0 0 1-.75.693c-.175.061-.364.092-.568.092-.324 0-.596-.08-.814-.242-.218-.162-.368-.405-.449-.732l.83-.193a.548.548 0 0 0 .169.33.488.488 0 0 0 .343.127.526.526 0 0 0 .404-.161c.1-.108.15-.244.15-.41a.569.569 0 0 0-.076-.308.582.582 0 0 0-.2-.194.827.827 0 0 0-.278-.1 1.763 1.763 0 0 0-.306-.026c-.13 0-.262.012-.394.037-.132.025-.26.06-.383.103l.042-2.103h2.261v.71ZM10.2 11.403l-.75.673-.45-.527 1.22-1.049h.74v3.807h-.76v-2.904Z" clip-rule="evenodd"></path></svg>
+    </button>
+    <button class="player-btn" type="button" aria-label="Play/Pause" {{ if not $hasAudio }}disabled{{ end }}>
+      <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="seek-btn seek-forward" type="button" aria-label="Framåt 15 sekunder" {{ if not $hasAudio }}disabled{{ end }}>
+      <!-- Forward 15s icon (curves right) -->
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.5a8.255 8.255 0 0 1-3.315-.67 8.608 8.608 0 0 1-2.697-1.819 8.607 8.607 0 0 1-1.819-2.696A8.255 8.255 0 0 1 3.5 13c0-1.18.223-2.285.67-3.316a8.607 8.607 0 0 1 1.818-2.696A8.607 8.607 0 0 1 8.685 5.17 8.256 8.256 0 0 1 12 4.5h.265l-1.607-1.607 1.053-1.084 3.443 3.432-3.423 3.433-1.054-1.085L12.265 6H12c-1.95 0-3.604.679-4.962 2.037C5.679 9.396 5 11.05 5 13c0 1.95.68 3.604 2.038 4.962C8.396 19.321 10.05 20 12 20c1.95 0 3.604-.68 4.962-2.038C18.322 16.604 19 14.95 19 13h1.5c0 1.18-.223 2.284-.67 3.315a8.605 8.605 0 0 1-1.818 2.696 8.608 8.608 0 0 1-2.697 1.82A8.255 8.255 0 0 1 12 21.5Z"></path><path fill-rule="evenodd" d="M14.522 11.21h-1.484l-.016.586a1.03 1.03 0 0 1 .333-.043c.19 0 .364.029.523.086.158.057.295.14.41.25.114.11.203.242.266.398.063.156.095.33.095.524 0 .215-.036.407-.108.576a1.23 1.23 0 0 1-.75.693c-.175.061-.364.092-.568.092-.324 0-.596-.08-.814-.242-.218-.162-.368-.405-.449-.732l.83-.193a.548.548 0 0 0 .169.33.488.488 0 0 0 .343.127.526.526 0 0 0 .404-.161c.1-.108.15-.244.15-.41a.569.569 0 0 0-.076-.308.582.582 0 0 0-.2-.194.827.827 0 0 0-.278-.1 1.763 1.763 0 0 0-.306-.026c-.13 0-.262.012-.394.037-.132.025-.26.06-.383.103l.042-2.103h2.261v.71ZM10.2 11.403l-.75.673-.45-.527 1.22-1.049h.74v3.807h-.76v-2.904Z" clip-rule="evenodd"></path></svg>
+    </button>
+  </div>
+
+  <div class="player-right vol-wrap">
+    <div class="speed-control">
+      <button class="speed-btn" type="button" aria-label="Uppspelningshastighet" {{ if not $hasAudio }}disabled{{ end }}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M418-340q25 25 63 23.5t55-27.5l224-336-336 224q-26 18-28.5 54.5T418-340ZM204-160q-22 0-40.5-9.5T134-198q-26-47-40-97.5T80-400q0-83 31.5-156T197-683q54-54 127-85.5T480-800q82 0 154 31t126 84.5q54 53.5 86 125T879-406q1 55-12.5 107.5T825-198q-11 19-29.5 28.5T755-160H204Z"></path></svg>
+      </button>
+      <div class="speed-popover" role="dialog" aria-label="Uppspelningshastighet" hidden>
+        <div class="speed-popover-head">{{ i18n "playback_speed" }}</div>
+        <ul class="speed-list">
+          <li><button type="button" class="speed-opt" data-rate="0.5">0.5x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="0.75">0.75x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="0.9">0.9x</button></li>
+          <li><button type="button" class="speed-opt is-selected" data-rate="1">1.0x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="1.1">1.1x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="1.25">1.25x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="1.5">1.5x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="1.75">1.75x</button></li>
+          <li><button type="button" class="speed-opt" data-rate="2">2.0x</button></li>
+        </ul>
+      </div>
+    </div>
+    <button class="mute-btn" type="button" aria-label="Mute/Unmute" {{ if not $hasAudio }}disabled{{ end }}>
+      <svg class="icon-vol" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.25-3.9v7.8A4.5 4.5 0 0 0 16.5 12zm0-7c-1.05 0-2.05.23-2.95.64l1.45 1.45A6.97 6.97 0 0 1 19.5 12a6.97 6.97 0 0 1-4.5 6.36l-1.45 1.45A8.996 8.996 0 0 0 21.5 12c0-4.97-4.03-9-9-9z"/></svg>
+      <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12c0-1.77-.77-3.35-2-4.44v2.12l1.95 1.95c.03-.2.05-.41.05-.63zm-2 4.44c1.23-1.09 2-2.67 2-4.44 0-.22-.02-.43-.05-.63L14.5 8.81v7.63zM3.41 1.86L2 3.27l6.73 6.73L7 12H3v4h4l5 5v-6.73l5.73 5.73 1.41-1.41L3.41 1.86zM14.5 3l-5 5H7.82l6.68 6.68V3z"/></svg>
+    </button>
+    <input class="vol-range" type="range" min="0" max="1" step="0.01" value="1" {{ if not $hasAudio }}disabled{{ end }} />
+    <div class="time-inline"><span class="t-current-inline">0:00</span> / <span class="t-duration-inline">0:00</span></div>
+    <button class="full-player-expand" type="button" aria-label="Öppna fullskärmsspelare" id="open-full-player">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Error overlay -->
+  <div class="player-error">
+    <span class="player-error-msg">Det gick inte att spela upp avsnittet.</span>
+    <button class="player-error-retry" type="button">Försök igen</button>
+  </div>
+
+  <audio preload="none">
+    {{ with $audio }}<source src="{{ . }}" type="audio/mpeg" />{{ end }}
+  </audio>
+  {{ if not $audio }}
+    {{ with .Params.link }}
+      <a class="meta" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "open_episode" }}</a>
+    {{ end }}
+  {{ end }}
+  <div class="progress">
+    <div class="progress-fill"></div>
+    <div class="progress-knob"></div>
+    <div class="progress-times">
+      <span class="t-current">0:00</span>
+      <span class="t-duration">0:00</span>
+    </div>
+  </div>
+</div>

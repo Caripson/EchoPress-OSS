@@ -1,0 +1,15 @@
+baseURL = "http://127.0.0.1:1314/"
+title = "EchoPress"
+languageCode = "en"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+disableAliases = true
+enableEmoji = false
+
+[params]
+  repository = "https://github.com/Caripson/EchoPress-OSS"
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]

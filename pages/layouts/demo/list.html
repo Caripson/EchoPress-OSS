@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $shows := .RegularPages.ByWeight -}}
+{{- $count := 0 -}}
+{{- $genres := slice -}}
+{{- range $shows -}}
+  {{- $count = add $count (len .Params.episodes) -}}
+  {{- $genres = $genres | append .Params.genre -}}
+{{- end -}}
+<div class="wrap chart">
+  <p class="eyebrow"><span class="dot"></span>EchoPress demo</p>
+  <h1>Svenska poddtoppen</h1>
+  <p class="lead">{{ len $shows }} poddar och {{ $count }} avsnitt från veckans topplista. Välj en podd för att lyssna.</p>
+  <div class="filters" hidden>
+    <label class="query">{{ partial "icon.html" "search" }}<input type="search" aria-label="Sök efter podd eller utgivare" placeholder="Sök efter podd eller utgivare" autocomplete="off"></label>
+    <label class="genre"><select aria-label="Filtrera efter genre">
+      <option value="">Alla genrer</option>
+      {{ range sort (uniq $genres) }}<option>{{ . }}</option>{{ end }}
+    </select>{{ partial "icon.html" "down" }}</label>
+    <output aria-live="polite"></output>
+  </div>
+  <section aria-labelledby="shows">
+    <h2 class="sr-only" id="shows">Poddar</h2>
+    <ol class="cards">
+      {{ range $index, $show := $shows }}
+        {{ partial "card.html" (dict "show" $show "lazy" (ge $index 5)) }}
+      {{ end }}
+    </ol>
+    <div class="empty" hidden>
+      <p>Ingen podd matchar din sökning.</p>
+      <button class="text-link" type="button">Rensa filtren {{ partial "icon.html" "arrow" }}</button>
+    </div>
+  </section>
+  <p class="chart-note">Källa <a href="https://podcasts.apple.com/se/charts">Apple Podcasts</a> och utgivarnas RSS-flöden. Uppdaterad <time datetime="{{ site.Data.chart.updated }}">{{ time.Format "2006-01-02" site.Data.chart.updated }}</time>. Listan visar upp till 20 poddar med spelbara avsnitt.</p>
+</div>
+{{ end }}

@@ -1,0 +1,84 @@
+genres:
+  Komedi:
+    headline: "Roliga poddar och humor i toppklass"
+    sub: "Humorpoddar och roliga samtal"
+    home_headline: "Roliga poddar och humor i toppklass"
+    home_sub: "Skratt, standup och humoristiska samtal – poddar som gör dig glad."
+    charts_headline: "Topp 10 komedipoddar i Sverige"
+    charts_sub: "Humor, snack och standup — roligast just nu."
+  Nyheter:
+    headline: "Nyhetspoddar med senaste händelserna"
+    sub: "Aktuella nyheter i poddformat"
+    home_headline: "Nyhetspoddar med senaste händelserna"
+    home_sub: "Dagliga nyheter, analyser och aktuella poddar från Sverige och världen."
+    charts_headline: "Topp 10 nyhetspoddar i Sverige"
+    charts_sub: "Dagliga nyheter, politik och fördjupning."
+  "Samhälle och kultur":
+    headline: "Poddar om samhälle, människor och kultur"
+    sub: "Poddar om samhälle, politik och kultur"
+    home_headline: "Poddar om samhälle, människor och kultur"
+    home_sub: "Berättelser, diskussioner och idéer som formar vår samtid."
+    charts_headline: "Topp 10 poddar inom samhälle och kultur i Sverige"
+    charts_sub: "Samtal om samhälle, kultur och livsstil — mest lyssnat nu."
+  Sport:
+    headline: "Sportpoddar för alla fans"
+    sub: "Sportpoddar om fotboll, träning och e-sport"
+    home_headline: "Sportpoddar för alla fans"
+    home_sub: "Fotboll, hockey, träning och e-sport – de bästa sportpoddarna här."
+    charts_headline: "Topplista: Sportpoddar"
+    charts_sub: "Fotboll, hockey, träning och e-sport – de bästa sportpoddarna just nu."
+  Vetenskap:
+    headline: "Vetenskapspoddar och forskning i fokus"
+    sub: "Vetenskap och forskning i poddformat"
+    home_headline: "Vetenskapspoddar och forskning i fokus"
+    home_sub: "Poddar om forskning, teknik och upptäckter som formar framtiden."
+    charts_headline: "Topplista: Vetenskapspoddar"
+    charts_sub: "Forskning, teknik och upptäckter i fokus – topp 10 vetenskapspoddar."
+  "Verkliga brott":
+    headline: "True crime-poddar och kriminalfall"
+    sub: "True crime och kriminalpoddar"
+    home_headline: "True crime-poddar och kriminalfall"
+    home_sub: "De mest spännande poddarna om verkliga brott och mysterier."
+    charts_headline: "Topp 10 true crime‑poddar (verkliga brott) i Sverige"
+    charts_sub: "Mordfall, granskningar och kriminalgåtor som engagerar."
+  Konst:
+    headline: "Poddar om konst, design och kreativitet"
+    sub: "Poddar om konst, design och kreativitet"
+  "Barn och familj":
+    headline: "Familjevänliga poddar för barn och vuxna"
+    sub: "Familjevänliga poddar för barn och vuxna"
+  "Religion och spiritualitet":
+    headline: "Poddar om tro, filosofi och andlighet"
+    sub: "Poddar om tro, filosofi och andlighet"
+  Utbildning:
+    headline: "Lärorika poddar om skola, språk och kunskap"
+    sub: "Lärorika poddar om skola, språk och kunskap"
+  "TV och film":
+    headline: "Poddar om serier, film och underhållning"
+    sub: "Poddar om serier, film och underhållning"
+  Musik:
+    headline: "Musikpoddar med artister och låtar"
+    sub: "Musikpoddar med artister och låtar"
+  "Myndighet & organisation":
+    headline: "Poddar från myndigheter och organisationer"
+    sub: "Poddar från myndigheter och organisationer"
+  Teknologi:
+    headline: "Tech-poddar om AI, IT och innovation"
+    sub: "Tech-poddar om AI, IT och innovation"
+  Historia:
+    headline: "Poddar om historiska händelser och personer"
+    sub: "Poddar om historiska händelser och personer"
+  Fritid:
+    headline: "Poddar om hobbyer, spel och intressen"
+    sub: "Poddar om hobbyer, spel och intressen"
+  "Skönlitteratur":
+    headline: "Bok- och litteraturpoddar"
+    sub: "Bok- och litteraturpoddar"
+  "Näringsliv":
+    headline: "Ekonomi- och businesspoddar"
+    sub: "Ekonomi- och businesspoddar"
+    charts_headline: "Topp 10 näringslivs- och businesspoddar i Sverige"
+    charts_sub: "Företagande, finans, tech och ledarskap."
+  "Hälsa och motion":
+    headline: "Poddar om träning, hälsa och välmående"
+    sub: "Poddar om träning, hälsa och välmående"

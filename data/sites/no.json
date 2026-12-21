@@ -1,0 +1,16 @@
+{
+  "apple_storefront": "no",
+  "api_cache_control": "public,max-age=60",
+  "api_invalidation_paths": [
+    "/api/no/*"
+  ],
+  "api_s3_prefix": "api/no/",
+  "bucket": "",
+  "cloudfront_distribution_env": "PODRIN_CLOUDFRONT_DISTRIBUTION_ID_NO",
+  "domain": "no.example.org",
+  "language": "no",
+  "locale": "nb-NO",
+  "site_key": "no",
+  "state_bucket_env": "PODRIN_STATE_BUCKET",
+  "state_prefix": "echopress"
+}

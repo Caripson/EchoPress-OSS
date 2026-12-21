@@ -1,0 +1,82 @@
+/* Landing-specific tweaks (keeps header/footer from main site intact) */
+
+body.landing {
+  background: hsl(222, 47%, 11%);
+  color: hsl(210, 17%, 89%);
+}
+
+/* Hero */
+.landing .home-hero .bg {
+  background: radial-gradient(1000px 400px at 50% -160px, rgba(78, 70, 229, 0.35), rgba(14, 165, 233, 0.25) 50%, transparent 70%)
+              , linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+  padding: 80px 0;
+  position: relative;
+}
+.landing .home-hero .wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+.landing .home-hero .mosaic-text {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(99, 102, 241, 0.35);
+}
+.landing .home-hero .kicker {
+  margin-top: 12px;
+  font-size: 1.125rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Sections */
+.landing .section {
+  padding: 3.5rem 0;
+}
+.landing .section h2 {
+  font-size: 1.75rem;
+  margin: 0 0 1rem 0;
+}
+
+/* Tiles reuse .pod-tile from site.css, add subtle glass hover */
+.landing .tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.landing a.pod-tile {
+  background: linear-gradient(180deg, rgba(139,92,246,.08), rgba(34,211,238,.04) 60%, rgba(0,0,0,0));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.landing a.pod-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+.landing .pod-tile .text .name {
+  color: #fff;
+}
+.landing .pod-tile .text .artist {
+  color: rgba(255,255,255,0.75);
+}
+
+/* Cards */
+.landing .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.landing .card {
+  padding: 1.25rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.35);
+}
+.landing .card h3 { margin: 0 0 .5rem 0; font-size: 1.1rem; color: #fff; }
+.landing .card p { margin: 0; color: rgba(255,255,255,0.75); }
+
+/* Keep header/footer readable on dark bg */
+.landing header .toolbar a, .landing footer { color: hsl(210, 17%, 89%); }

@@ -1,0 +1,296 @@
+{{ define "main" }}
+  {{/* Reuse the list template content for a single charts landing page */}}
+  {{ partial "seo.html" . }}
+  {{- $dummy := dict -}}
+  {{/* Include the same body as charts/list.html by inlining that template's logic */}}
+  {{ $country := (or .Params.country .Site.Language.Params.country "se") }}
+  {{ $data := index .Site.Data.charts $country }}
+  {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
+
+  {{/* Hero like homepage, without buttons */}}
+  <section class="home-hero">
+    <div class="bg">
+      <div class="wrap">
+        {{ $cols := 24 }}
+        {{ $rows := 6 }}
+        {{ $tile := div 1000 $cols }}
+        {{ $fs := 140 }}
+        {{ if eq .Site.Language.Lang "fi" }}{{ $fs = 132 }}{{ end }}
+        <svg class="mosaic-logo" viewBox="0 0 1000 240" role="img" aria-label="{{ i18n "charts_mosaic_title" }}" xmlns:xlink="http://www.w3.org/1999/xlink">
+          <defs>
+            <clipPath id="logoClipCharts" clipPathUnits="userSpaceOnUse">
+              <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="mosaic-text" font-size="{{ $fs }}">{{ i18n "charts_mosaic_title" }}</text>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#logoClipCharts)">
+            <defs>
+              <linearGradient id="mosaicFallbackCharts" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1000" height="240" fill="url(#mosaicFallbackCharts)" opacity="0.35" />
+          </g>
+          {{ if and $data (gt (len $data.podcasts) 0) }}
+            <g clip-path="url(#logoClipCharts)" class="mosaic-shadow">
+              {{ $podcastCount := len $data.podcasts }}
+              {{ range $i := seq 0 (sub (mul $cols $rows) 1) }}
+                {{ $p := index $data.podcasts (mod $i $podcastCount) }}
+                {{ $img := (or $p.artworkUrl $p.artworkUrl100) }}
+                {{ $imgSmall := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "100x100" $img) $img) }}
+                {{ $x := mul (mod $i $cols) $tile }}
+                {{ $y := mul (div $i $cols) $tile }}
+                {{ if $img }}
+                  <image href="{{ $imgSmall }}" xlink:href="{{ $imgSmall }}" x="{{ $x }}" y="{{ $y }}" width="{{ $tile }}" height="{{ $tile }}" preserveAspectRatio="xMidYMid slice" />
+                {{ end }}
+              {{ end }}
+              <rect x="0" y="0" width="1000" height="240" fill="#000" opacity="0.15" />
+            </g>
+          {{ end }}
+          <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="mosaic-text mosaic-outline" font-size="{{ $fs }}">{{ i18n "charts_mosaic_title" }}</text>
+        </svg>
+        <p class="kicker">{{ i18n "charts_kicker" }}</p>
+      </div>
+    </div>
+  </section>
+
+  {{ if not $data }}
+    <p>{{ i18n "no_data" }}</p>
+  {{ else }}
+    <h1 class="sr-only">{{ i18n "charts_mosaic_title" }}</h1>
+    {{ if .Site.Params.debugSlugs }}
+      {{ range first 3 $data.podcasts }}
+        {{ warnf "chart slug: id=%s name=%q slug=%q" .id .name .slug }}
+      {{ end }}
+    {{ end }}
+
+    {{/* Top 100 list (same as charts/list.html) */}}
+    <section class="top100-section">
+      {{ $totalPodcasts := len $data.podcasts }}
+      {{ $secondPods := after 50 $data.podcasts }}
+      <h2>{{ if lt $totalPodcasts 100 }}Topp {{ $totalPodcasts }}{{ else }}{{ i18n "charts_top_100" }}{{ end }}</h2>
+      <div class="top100-grid">
+        <div class="top100-col">
+          <div class="range-label">{{ if gt $totalPodcasts 50 }}{{ i18n "range_1_50" }}{{ else }}1-{{ $totalPodcasts }}{{ end }}</div>
+          <ol class="top100 mini">
+            {{ range $i, $pod := first 50 $data.podcasts }}
+              {{ $rank := add $i 1 }}
+              {{ $nameSlug := (default "pod" $pod.slug) }}
+              {{ $art := (or $pod.artworkUrl $pod.artworkUrl100) }}
+              <li class="row {{ if le $rank 3 }}medal-{{ $rank }}{{ end }}" {{ if or (eq $rank 1) (eq $rank 25) }}id="r{{ $rank }}"{{ end }}>
+                {{ $id := printf "%v" $pod.id }}
+                {{ if not $isCI }}
+                  {{ $.Scratch.Set "hasPodDataTop" false }}
+                  {{ range $k, $v := $.Site.Data.episodes }}
+                    {{ if eq (printf "%v" $v.podcast.id) $id }}
+                      {{ $.Scratch.Set "hasPodDataTop" true }}
+                    {{ end }}
+                  {{ end }}
+                {{ else }}
+                  {{ $.Scratch.Set "hasPodDataTop" true }}
+                {{ end }}
+                {{ $href := (print ("/pod/" | relURL) $id "/" $nameSlug "/") }}
+                {{ if not ($.Scratch.Get "hasPodDataTop") }}
+                  {{ with $pod.url }}{{ $href = . }}{{ end }}
+                {{ end }}
+                <a class="row-link" href="{{ $href }}" aria-label="#{{ $rank }} {{ $pod.name }} — {{ $pod.artistName }}" {{ if not ($.Scratch.Get "hasPodDataTop") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+                  <span class="num">{{ $rank }}</span>
+                  <span class="cover">{{ with $art }}<img src="{{ . }}" alt="" width="36" height="36" loading="lazy" decoding="async" />{{ end }}</span>
+                  <span class="col name">
+                    <span class="title">{{ $pod.name }}</span>
+                    <span class="artist">{{ $pod.artistName }}</span>
+                  </span>
+                </a>
+              </li>
+            {{ end }}
+          </ol>
+        </div>
+        {{ if gt (len $secondPods) 0 }}
+        <div class="top100-col">
+          <div class="range-label">{{ i18n "range_51_100" }}</div>
+          <ol class="top100 mini" start="51">
+            {{ range $i, $pod := first 50 $secondPods }}
+              {{ $rank := add $i 51 }}
+              {{ $nameSlug := (default "pod" $pod.slug) }}
+              {{ $art := (or $pod.artworkUrl $pod.artworkUrl100) }}
+              <li class="row" {{ if or (eq $rank 50) (eq $rank 75) }}id="r{{ $rank }}"{{ end }}>
+                {{ $id := printf "%v" $pod.id }}
+                {{ if not $isCI }}
+                  {{ $.Scratch.Set "hasPodDataTop2" false }}
+                  {{ range $k, $v := $.Site.Data.episodes }}
+                    {{ if eq (printf "%v" $v.podcast.id) $id }}
+                      {{ $.Scratch.Set "hasPodDataTop2" true }}
+                    {{ end }}
+                  {{ end }}
+                {{ else }}
+                  {{ $.Scratch.Set "hasPodDataTop2" true }}
+                {{ end }}
+                {{ $href := (print ("/pod/" | relURL) $id "/" $nameSlug "/") }}
+                {{ if not ($.Scratch.Get "hasPodDataTop2") }}
+                  {{ with $pod.url }}{{ $href = . }}{{ end }}
+                {{ end }}
+                <a class="row-link" href="{{ $href }}" aria-label="#{{ $rank }} {{ $pod.name }} — {{ $pod.artistName }}" {{ if not ($.Scratch.Get "hasPodDataTop2") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+                  <span class="num">{{ $rank }}</span>
+                  <span class="cover">{{ with $art }}<img src="{{ . }}" alt="" width="36" height="36" loading="lazy" decoding="async" />{{ end }}</span>
+                  <span class="col name">
+                    <span class="title">{{ $pod.name }}</span>
+                    <span class="artist">{{ $pod.artistName }}</span>
+                  </span>
+                </a>
+              </li>
+            {{ end }}
+          </ol>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    {{/* Top 10 per top genres (same as charts/list.html) */}}
+    {{ $.Scratch.Set "genreSet" (slice) }}
+    {{ range first 100 $data.podcasts }}
+      {{ range .genres }}
+        {{ $g := . }}
+        {{ if not (in ($.Scratch.Get "genreSet") $g) }}
+          {{ $.Scratch.Add "genreSet" (slice $g) }}
+        {{ end }}
+        {{ $k := printf "gcnt-%s" (urlize $g) }}
+        {{ if not ($.Scratch.Get $k) }}
+          {{ $.Scratch.Set $k 1 }}
+        {{ else }}
+          {{ $.Scratch.Add $k 1 }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $.Scratch.Set "gfreq" (slice) }}
+    {{ range ($.Scratch.Get "genreSet") }}
+      {{ $name := . }}
+      {{ $k := printf "gcnt-%s" (urlize $name) }}
+      {{ $.Scratch.Add "gfreq" (slice (dict "name" $name "count" ($.Scratch.Get $k))) }}
+    {{ end }}
+    {{/* Featured Top 10 sections: localized list (SV vs EN) */}}
+    {{ $featured := .Site.Language.Params.featured_genres }}
+    {{ if not (gt (len $featured) 0) }}
+      {{ $featured = .Site.Params.featured_genres | default (slice "Society & Culture" "Comedy" "True Crime" "News" "Business") }}
+    {{ end }}
+
+    {{ range $featured }}
+      {{ $g := . }}
+      <section class="section genre-section">
+        {{/* Headline/Subhead priority: i18n per-genre > SEO data > fallback */}}
+        {{ $ghead := "" }}
+        {{ $gsub := "" }}
+        {{ $lang := $.Site.Language.Lang }}
+        {{/* Normalize genre to a safe i18n key suffix */}}
+        {{ $gkey := $g }}
+        {{ $gkey = replace $gkey "&" "and" }}
+        {{ $gkey = replace $gkey " / " "_" }}
+        {{ $gkey = replace $gkey "/" "_" }}
+        {{ $gkey = replace $gkey " " "_" }}
+        {{ $gkey = replace $gkey "-" "_" }}
+        {{ $gkey = replace $gkey "," "" }}
+        {{ $gkey = replace $gkey ":" "" }}
+        {{ $gkey = replace $gkey "’" "" }}
+        {{ $gkey = replace $gkey "'" "" }}
+        {{/* Swedish diacritics to ASCII */}}
+        {{ $gkey = replace $gkey "å" "a" }}
+        {{ $gkey = replace $gkey "ä" "a" }}
+        {{ $gkey = replace $gkey "ö" "o" }}
+        {{ $gkey = replace $gkey "æ" "ae" }}
+        {{ $gkey = replace $gkey "ø" "o" }}
+        {{ $gkey = replace $gkey "Å" "A" }}
+        {{ $gkey = replace $gkey "Ä" "A" }}
+        {{ $gkey = replace $gkey "Ö" "O" }}
+        {{ $gkey = replace $gkey "Æ" "Ae" }}
+        {{ $gkey = replace $gkey "Ø" "O" }}
+        {{ $gkey = replace $gkey "é" "e" }}
+        {{ $gkey = replace $gkey "É" "E" }}
+        {{ $gkey = replace $gkey "ó" "o" }}
+        {{ $gkey = replace $gkey "Ó" "O" }}
+        {{ $gkey = replace $gkey "ú" "u" }}
+        {{ $gkey = replace $gkey "Ú" "U" }}
+        {{ $gkey = replace $gkey "í" "i" }}
+        {{ $gkey = replace $gkey "Í" "I" }}
+        {{ $gkey = replace $gkey "á" "a" }}
+        {{ $gkey = replace $gkey "Á" "A" }}
+        {{ $headKey := printf "charts_top_10_%s" $gkey }}
+        {{ $subKey := printf "charts_sub_%s" $gkey }}
+        {{ $tryHead := i18n $headKey }}
+        {{ if ne $tryHead $headKey }}
+          {{ $ghead = $tryHead }}
+        {{ end }}
+        {{ $trySub := i18n $subKey }}
+        {{ if ne $trySub $subKey }}
+          {{ $gsub = $trySub }}
+        {{ end }}
+        {{ if eq $ghead "" }}
+          {{ with (index $.Site.Data "seo") }}
+            {{ with (index . $lang) }}
+              {{ $gfile := (index . "genres") }}
+              {{ with (index $gfile "genres") }}
+                {{ with (index . $g) }}
+                  {{ $ghead = (or .charts_headline "") }}
+                  {{ $gsub = (or .charts_sub .sub "") }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        <h2>{{ if $ghead }}{{ $ghead }}{{ else }}{{ i18n "charts_top_10_genre" (dict "Genre" $g) }}{{ end }}</h2>
+        {{ if $gsub }}<h4 class="section-sub">{{ $gsub }}</h4>{{ end }}
+        {{ $.Scratch.Delete "gdata" }}
+        {{ $groot := (index $.Site.Data.charts "genres" $country) }}
+        {{ if $groot }}
+          {{ range $k, $v := $groot }}
+            {{ if eq (or $v.genre "") $g }}
+              {{ $.Scratch.Set "gdata" $v }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ $gdata := ($.Scratch.Get "gdata") }}
+        <div class="tile-grid">
+          {{ $list := (where $data.podcasts "genres" "intersect" (slice $g)) }}
+          {{ with $gdata }}
+            {{ with .podcasts }}
+              {{ if gt (len .) 0 }}
+                {{ $list = . }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          {{ range $j, $p := first 10 $list }}
+            {{ $art := (or $p.artworkUrl $p.artworkUrl100) }}
+            {{ $pslug := (default "pod" $p.slug) }}
+            {{ $rank := cond (isset $p "rank") $p.rank (add $j 1) }}
+            {{ $id := printf "%v" $p.id }}
+            {{ $.Scratch.Set "hasPodDataG" false }}
+            {{ range $k, $v := $.Site.Data.episodes }}
+              {{ if eq (printf "%v" $v.podcast.id) $id }}
+                {{ $.Scratch.Set "hasPodDataG" true }}
+              {{ end }}
+            {{ end }}
+            {{ $href := (print ("/pod/" | relURL) $id "/" $pslug "/") }}
+            {{ if not ($.Scratch.Get "hasPodDataG") }}
+              {{ with $p.url }}{{ $href = . }}{{ end }}
+            {{ end }}
+            <a class="pod-tile {{ if le $rank 3 }}medal-{{ $rank }}{{ end }}" href="{{ $href }}" {{ if not ($.Scratch.Get "hasPodDataG") }}target="_blank" rel="noopener noreferrer"{{ end }}>
+              <div class="art">
+                {{ with $art }}
+                  {{ $img := . }}
+                  {{ $img200 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "200x200" $img) $img) }}
+                  {{ $img400 := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "400x400" $img) $img) }}
+                  <img src="{{ $img }}" srcset="{{ $img200 }} 200w, {{ $img400 }} 400w, {{ $img }} 600w" sizes="(max-width: 600px) 45vw, (max-width: 1200px) 22vw, 200px" alt="" loading="lazy" decoding="async" width="200" height="200" />
+                {{ end }}
+                <div class="rank-pill">#{{ $rank }}</div>
+              </div>
+              <div class="text">
+                <div class="name">{{ $p.name }}</div>
+                <div class="artist">{{ $p.artistName }}</div>
+              </div>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+
+    <p class="meta">{{ i18n "last_updated" }}: {{ $data.updated_at }}</p>
+  {{ end }}
+{{ end }}

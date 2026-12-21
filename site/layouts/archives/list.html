@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <h2>{{ i18n "archives" }}</h2>
+  {{ $pages := where .Site.RegularPages "Type" "posts" }}
+  {{ range ($pages.GroupByDate "2006-01") }}
+    <h3>{{ .Key }}</h3>
+    <ul>
+      {{ range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <span class="meta">— {{ .Date.Format "2006-01-02" }}</span>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+{{ end }}

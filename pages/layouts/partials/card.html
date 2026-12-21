@@ -1,0 +1,12 @@
+{{- $show := .show -}}
+<li class="show-card" data-genre="{{ $show.Params.genre }}" data-show>
+  <a href="{{ $show.RelPermalink }}">
+    <div class="art">
+      {{ partial "cover.html" . }}
+      <span class="rank">{{ printf "%02d" $show.Weight }}</span>
+      <span class="open">{{ partial "icon.html" "arrow" }}</span>
+    </div>
+    <h3 lang="sv">{{ $show.Title }}</h3>
+    <p>{{ $show.Params.artist }}</p>
+  </a>
+</li>

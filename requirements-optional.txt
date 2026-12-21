@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Only for transcription and review tools
+openai>=1.30.0
+podcast-transcriber>=1.4.3

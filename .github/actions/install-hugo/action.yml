@@ -1,0 +1,16 @@
+name: Install Hugo
+description: Install the pinned Linux x64 build for the GitHub-hosted runner.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p "$RUNNER_TEMP/echopress-hugo"
+        cd "$RUNNER_TEMP/echopress-hugo"
+        curl --fail --silent --show-error --location --retry 3 \
+          https://github.com/gohugoio/hugo/releases/download/v0.148.2/hugo_extended_0.148.2_linux-amd64.tar.gz -o hugo.tar.gz
+        echo 'dff500ade0d4b999ab0c680f4c6123756bb86904b5924d68c0e8ffb260195277  hugo.tar.gz' | sha256sum --check
+        tar -xzf hugo.tar.gz hugo
+        ./hugo version
+        echo "$PWD" >> "$GITHUB_PATH"

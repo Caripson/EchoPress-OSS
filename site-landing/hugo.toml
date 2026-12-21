@@ -1,0 +1,29 @@
+baseURL = "http://localhost:8002/"
+title = "PODRIN"
+languageCode = "en-us"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+site_name = "Podrin"
+publisher = "Podrin Media"
+brandPrimary = "#0ea5e9"
+brandSecondary = "#6366f1"
+
+# Landing SEO (override in local.toml for local preview if needed)
+page_title = "Podrin — Discover podcasts by country & category"
+page_description = "Discover the top podcasts in your country. Browse local podcast rankings by category and find your next favorite show."
+canonical = "https://example.org/"
+og_image = "/og-image.jpg"
+twitter_card = "summary_large_image"
+
+# Only the shared theme assets are mounted. Generated API data stays out.
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "../site/static"
+    target = "static"
+    includeFiles = ["css/site.css", "logo.svg", "favicon.svg", "favicon.ico"]

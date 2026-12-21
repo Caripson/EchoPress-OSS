@@ -1,0 +1,47 @@
+{{ $country := lower (default "" .country) }}
+{{ $code := upper $country }}
+{{ $extraClass := default "" .class }}
+<span class="country-flag {{ $extraClass }}" aria-hidden="true">
+  {{ if eq $country "se" }}
+    <svg viewBox="0 0 16 10" preserveAspectRatio="none" focusable="false">
+      <rect width="16" height="10" fill="#006aa7" />
+      <rect x="5" width="2" height="10" fill="#fecc02" />
+      <rect y="4" width="16" height="2" fill="#fecc02" />
+    </svg>
+  {{ else if eq $country "us" }}
+    <svg viewBox="0 0 19 10" preserveAspectRatio="none" focusable="false">
+      <rect width="19" height="10" fill="#fff" />
+      <path fill="#b22234" d="M0 0h19v.77H0zm0 1.54h19v.77H0zm0 1.54h19v.77H0zm0 1.54h19v.77H0zm0 1.54h19v.77H0zm0 1.54h19v.77H0zm0 1.54h19V10H0z" />
+      <rect width="7.6" height="5.38" fill="#3c3b6e" />
+      <g fill="#fff">
+        <circle cx="1" cy=".8" r=".16" /><circle cx="2.1" cy=".8" r=".16" /><circle cx="3.2" cy=".8" r=".16" /><circle cx="4.3" cy=".8" r=".16" /><circle cx="5.4" cy=".8" r=".16" /><circle cx="6.5" cy=".8" r=".16" />
+        <circle cx="1.55" cy="1.75" r=".16" /><circle cx="2.65" cy="1.75" r=".16" /><circle cx="3.75" cy="1.75" r=".16" /><circle cx="4.85" cy="1.75" r=".16" /><circle cx="5.95" cy="1.75" r=".16" />
+        <circle cx="1" cy="2.7" r=".16" /><circle cx="2.1" cy="2.7" r=".16" /><circle cx="3.2" cy="2.7" r=".16" /><circle cx="4.3" cy="2.7" r=".16" /><circle cx="5.4" cy="2.7" r=".16" /><circle cx="6.5" cy="2.7" r=".16" />
+        <circle cx="1.55" cy="3.65" r=".16" /><circle cx="2.65" cy="3.65" r=".16" /><circle cx="3.75" cy="3.65" r=".16" /><circle cx="4.85" cy="3.65" r=".16" /><circle cx="5.95" cy="3.65" r=".16" />
+        <circle cx="1" cy="4.6" r=".16" /><circle cx="2.1" cy="4.6" r=".16" /><circle cx="3.2" cy="4.6" r=".16" /><circle cx="4.3" cy="4.6" r=".16" /><circle cx="5.4" cy="4.6" r=".16" /><circle cx="6.5" cy="4.6" r=".16" />
+      </g>
+    </svg>
+  {{ else if eq $country "dk" }}
+    <svg viewBox="0 0 16 10" preserveAspectRatio="none" focusable="false">
+      <rect width="16" height="10" fill="#c60c30" />
+      <rect x="5" width="2" height="10" fill="#fff" />
+      <rect y="4" width="16" height="2" fill="#fff" />
+    </svg>
+  {{ else if eq $country "no" }}
+    <svg viewBox="0 0 22 16" preserveAspectRatio="none" focusable="false">
+      <rect width="22" height="16" fill="#ba0c2f" />
+      <rect x="6" width="4" height="16" fill="#fff" />
+      <rect y="6" width="22" height="4" fill="#fff" />
+      <rect x="7" width="2" height="16" fill="#00205b" />
+      <rect y="7" width="22" height="2" fill="#00205b" />
+    </svg>
+  {{ else if eq $country "fi" }}
+    <svg viewBox="0 0 18 11" preserveAspectRatio="none" focusable="false">
+      <rect width="18" height="11" fill="#fff" />
+      <rect x="5" width="3" height="11" fill="#002f6c" />
+      <rect y="4" width="18" height="3" fill="#002f6c" />
+    </svg>
+  {{ else }}
+    <span class="country-flag-fallback">{{ $code }}</span>
+  {{ end }}
+</span>

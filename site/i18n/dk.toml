@@ -1,0 +1,242 @@
+[top_podcasts]
+other = "Top-podcasts"
+
+[no_data]
+other = "Ingen toplistedata tilgængelig."
+
+[view_in_apple]
+other = "Åbn i Apple Podcasts"
+
+[rss_feed]
+other = "RSS-feed"
+
+[last_updated]
+other = "Sidst opdateret"
+
+[episodes]
+other = "Afsnit"
+
+[view_podcast]
+other = "Vis podcast"
+
+[categories]
+other = "Kategorier"
+
+[mosaic_title]
+other = "Vi elsker podcasts"
+
+[mosaic_prefix]
+other = "Vi"
+
+[mosaic_suffix]
+other = "Podcasts"
+
+[home_kicker]
+other = "Opdag Danmarks mest populære podcasts – toplister, kategorier og nye afsnit."
+
+[explore_top]
+other = "Udforsk Top 100"
+
+[view_all_categories]
+other = "Se alle kategorier →"
+
+[view_all_charts]
+other = "Se alle toplister →"
+
+[top_in_country]
+other = "Top i {{ .Country }}"
+
+[recently_updated]
+other = "Senest opdateret"
+
+[latest_posts]
+other = "Seneste indlæg"
+
+[pinned]
+other = "Fastgjort"
+
+[recent]
+other = "Seneste"
+
+[archives]
+other = "Arkiv"
+
+[charts_top_10]
+other = "Top 10"
+
+[charts_top_100]
+other = "Top 100"
+
+[show_more]
+other = "Vis mere"
+
+[range_1_50]
+other = "1–50"
+
+[range_51_100]
+other = "51–100"
+
+[charts_mosaic_title]
+other = "Toplister"
+
+[charts_kicker]
+other = "100 mest afspillede podcasts og top 10 i hver kategori."
+
+[charts_top_10_genre]
+other = "Top 10 — {{ .Genre }}"
+
+[charts_meta_title]
+other = "Podcast-toplister i Danmark — Top 100 & Top 10 per kategori"
+
+[charts_meta_desc]
+other = "Opdag Danmarks mest populære podcasts: Top 100 samlet samt Top 10 i Nyheder, Komedie, True crime, Erhverv og Samfund og kultur. Opdateres dagligt."
+
+[top_podcasts_count]
+other = "Top {{ .Count }} podcasts"
+
+[empty_genre]
+other = "Ingen podcasts i denne kategori endnu."
+
+[back_to_all_categories]
+other = "Tilbage til alle kategorier"
+
+[explore_by_category]
+other = "Udforsk podcasts efter kategori"
+
+[podcasts_label]
+other = "Podcasts"
+
+[home_top_headline]
+other = "Danmarks mest populære podcasts lige nu"
+
+[home_top_sub]
+other = "De mest lyttede podcasts i Danmark – opdateret dagligt."
+
+[home_recent_headline]
+other = "Nye podcastepisoder at lytte til i dag"
+
+[home_recent_sub]
+other = "Friske afsnit fra hele podcastuniverset – altid opdateret."
+
+[latest_episodes]
+other = "Seneste episoder"
+
+[playback_speed]
+other = "Afspilningshastighed"
+
+[open_episode]
+other = "Åbn afsnit"
+
+[latest_label]
+other = "Seneste"
+
+[average_length]
+other = "Gennemsnitlig længde"
+
+[update_frequency]
+other = "Opdateringstakt"
+
+[frequency_daily]
+other = "Dagligt"
+
+[frequency_several_weekly]
+other = "Flere gange om ugen"
+
+[frequency_weekly]
+other = "Ugentligt"
+
+[frequency_biweekly]
+other = "Hver anden uge"
+
+[frequency_monthly]
+other = "Månedligt"
+
+[frequency_irregular]
+other = "Uregelmæssigt"
+
+[frequency_unknown]
+other = "Ukendt"
+
+[total_listening_time]
+other = "Samlet spilletid"
+
+[first_episode]
+other = "Første afsnit"
+
+[recently_updated_pods]
+other = "Senest opdaterede podcasts"
+
+[ownership_disclaimer]
+other = "Podcasten og det tilhørende omslag på denne side tilhører {{ .Author }}. Indholdet er skabt af {{ .Author }} og er ikke tilknyttet eller produceret af {{ .Site }}."
+
+[pod_credit]
+other = "Podcasten {{ .Name }} produceres af {{ .Author }}."
+
+[search]
+other = "Søg"
+
+[close_menu]
+other = "Luk menu"
+
+[search_podcasts]
+other = "Søg podcasts"
+
+[search_placeholder]
+other = "Søg podcasts..."
+
+[footer_tagline]
+other = "Opdag podcasts: toplister, kategorier og afsnit"
+
+[footer_text]
+other = "Opdag, følg og afspil dine favoritpodcasts. Vi samler toplister og kategorier, så du hurtigt finder det rette afsnit til enhver situation."
+
+[footer_quicklinks]
+other = "Genveje"
+
+[footer_explore]
+other = "Udforsk"
+
+[footer_info]
+other = "Information"
+
+[footer_about]
+other = "Om os"
+
+[footer_contact]
+other = "Kontakt"
+
+[footer_ad]
+other = "Annonce og samarbejde"
+
+[footer_sources]
+other = "Kilder og data"
+
+[cookie_settings]
+other = "Cookie-indstillinger"
+
+[countries]
+other = "Lande"
+
+[change_country]
+other = "Skift land"
+
+[see_all_countries]
+other = "Se alle lande"
+
+[countries_title]
+other = "Vælg land"
+
+[countries_intro]
+other = "Vælg det podcastmarked, du vil udforske. Når flere europæiske lande bliver tilføjet, vises de her uden at headeren vokser."
+
+[country_podcast_count]
+other = "{{ .Count }} podcasts på hitlisten"
+
+[country_data_pending]
+other = "Data kommer snart"
+
+[current_country]
+other = "Aktuel"
+
+[open_country]
+other = "Åbn"

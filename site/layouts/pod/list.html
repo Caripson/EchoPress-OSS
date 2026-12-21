@@ -1,0 +1,239 @@
+{{ define "main" }}
+  {{ $episodesKey := .Params.episodes_key }}
+  {{ if not $episodesKey }}
+    <h1>{{ .Title }}</h1>
+    <div class="cards-grid">
+      {{ range .Pages }}
+        <div class="card">
+          <div>
+            <p class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+            <p class="meta">{{ with .Params.country }}{{ upper . }} · {{ end }}{{ i18n "episodes" }}</p>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ $data := index .Site.Data.episodes $episodesKey }}
+    {{ if not $data }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ i18n "no_data" }}</p>
+    {{ else }}
+      <h1>{{ .Title }}</h1>
+      {{ $siteKey := or .Params.site_key .Params.country $data.country "se" }}
+      {{ $siteSlug := or .Params.site_slug $data.site_slug $data.podcast.site_slug }}
+      {{ if not $siteSlug }}
+        {{ $siteSlug = printf "%s-%s" (urlize (or $data.podcast.name $data.title "podcast")) $data.podcast.id }}
+      {{ end }}
+      {{ $podcastUid := or .Params.podcast_uid $data.podcast_uid $data.podcast.podcast_uid }}
+      {{ $apiUrl := or .Params.api_url $data.api_url }}
+      {{ if and (not $apiUrl) $siteSlug }}
+        {{ $apiUrl = printf "/api/%s/podcasts/%s/episodes.json" $siteKey $siteSlug }}
+      {{ end }}
+      {{/* Hero player with latest episode */}}
+      {{ $sorted := cond (gt (len $data.episodes) 0) (sort $data.episodes "pub_date" "desc") (slice) }}
+      {{ $latest := cond (gt (len $sorted) 0) (index $sorted 0) nil }}
+      {{ if $latest }}
+        {{ $dtLatest := time $latest.pub_date }}
+        {{ $img := (or $data.podcast.artworkUrl $data.podcast.artworkUrl100 $data.image) }}
+        {{ partial "episode-player.html" (dict "Title" $latest.title "Params" (dict "audio_url" $latest.audio_url "image" $img "podcast" (or $data.podcast.name $data.title) "duration" $latest.duration "author" $data.podcast.artistName) "Date" $dtLatest) }}
+      {{ else }}
+        {{ $img := (or $data.podcast.artworkUrl $data.podcast.artworkUrl100 $data.image) }}
+        {{ partial "episode-player.html" (dict "Title" (i18n "latest_episodes") "Params" (dict "image" $img "podcast" (or $data.podcast.name $data.title) "author" $data.podcast.artistName) "Date" now) }}
+      {{ end }}
+    <section class="pod-hero-band bleed">
+      <div class="container">
+        {{ $cov := (or $data.podcast.artworkUrl $data.podcast.artworkUrl100 $data.image) }}
+        {{ with $cov }}
+          <div class="cover-hero">
+            <img src="{{ . }}" alt="cover" width="600" height="600"/>
+          </div>
+        {{ end }}
+        {{ with $data.description }}
+          <div class="pod-desc">{{ . | plainify | htmlUnescape }}</div>
+        {{ end }}
+      </div>
+    </section>
+    <div class="pod-show__meta-footer">
+      {{ with $data.podcast.genres }}
+        <div class="categories">
+          {{ range . }}
+            <a href="{{ "/genres/" | relURL }}{{ urlize . }}/" class="badge">{{ . }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+      {{/* Stats + links in a clean, responsive layout */}}
+      {{ $count := len $data.episodes }}
+      {{ $sorted := sort $data.episodes "pub_date" "desc" }}
+      {{ $latest := cond (gt (len $sorted) 0) (index $sorted 0) nil }}
+      {{/* Compute average duration in minutes */}}
+      {{ $.Scratch.Set "sumSec" 0 }}
+      {{ $.Scratch.Set "cnt" 0 }}
+      {{ range $data.episodes }}
+        {{ $d := .duration }}
+        {{ if $d }}
+          {{ $p := split $d ":" }}
+          {{ $n := len $p }}
+          {{ $sec := 0 }}
+          {{ if eq $n 3 }}
+            {{ $hRaw := (index $p 0) }}
+            {{ $mRaw := (index $p 1) }}
+            {{ $sRaw := (index $p 2) }}
+            {{ $hStr := (replaceRE "^0+" "" $hRaw) }}
+            {{ $mStr := (replaceRE "^0+" "" $mRaw) }}
+            {{ $sStr := (replaceRE "^0+" "" $sRaw) }}
+            {{ $h := int (cond (eq $hStr "") "0" $hStr) }}
+            {{ $m := int (cond (eq $mStr "") "0" $mStr) }}
+            {{ $s := int (cond (eq $sStr "") "0" $sStr) }}
+            {{ $sec = add (mul $h 3600) (add (mul $m 60) $s) }}
+          {{ else if eq $n 2 }}
+            {{ $mRaw := (index $p 0) }}
+            {{ $sRaw := (index $p 1) }}
+            {{ $mStr := (replaceRE "^0+" "" $mRaw) }}
+            {{ $sStr := (replaceRE "^0+" "" $sRaw) }}
+            {{ $m := int (cond (eq $mStr "") "0" $mStr) }}
+            {{ $s := int (cond (eq $sStr "") "0" $sStr) }}
+            {{ $sec = add (mul $m 60) $s }}
+          {{ else }}
+            {{ $m := int (replaceRE "^0+" "" $d) }}
+            {{ $sec = mul $m 60 }}
+          {{ end }}
+          {{ $.Scratch.Add "sumSec" $sec }}
+          {{ $.Scratch.Add "cnt" 1 }}
+        {{ end }}
+      {{ end }}
+      {{ $sum := $.Scratch.Get "sumSec" }}
+      {{ $cnt := $.Scratch.Get "cnt" }}
+      {{ $avgMin := "–" }}
+      {{ if gt $cnt 0 }}
+        {{ $avg := div (add $sum (mul $cnt 30)) (mul $cnt 60) }}
+        {{ $avgMin = printf "%d min" $avg }}
+      {{ end }}
+
+      <div class="pod-stats" role="group" aria-label="{{ i18n "episodes" }}">
+        <div class="stat"><div class="label">{{ i18n "episodes" }}</div><div class="value" id="ep-count-value">{{ $count }}</div></div>
+        <div class="stat"><div class="label">{{ i18n "latest_label" }}</div><div class="value" id="latest-date-value">{{ if $latest }}{{ (time $latest.pub_date).Format "2006-01-02" }}{{ end }}</div></div>
+        <div class="stat"><div class="label">{{ i18n "average_length" }}</div><div class="value">{{ $avgMin }}</div></div>
+      </div>
+
+      <div class="pod-extra">
+        <div>{{ i18n "pod_credit" (dict "Name" $data.podcast.name "Author" $data.podcast.artistName) }}</div>
+        <div class="pod-links-row">
+          {{ with $data.feed }}
+            <a href="{{ . }}" target="_blank" rel="noopener" class="pod-link" aria-label="{{ i18n "rss_feed" }}">{{ i18n "rss_feed" }}</a>
+          {{ end }}
+          {{ with $data.appleUrl }}
+            <a href="{{ . }}" target="_blank" rel="noopener" class="pod-link" aria-label="{{ i18n "view_in_apple" }}">{{ i18n "view_in_apple" }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ if .Site.Params.debugSlugs }}
+      {{ range first 3 $data.episodes }}
+        {{ $titleUrl := (urlize .title) }}
+        {{ $epSlug := (default (urlize (printf "%v" .guid)) .slug) }}
+        {{ warnf "episode slug: guid=%s title=%q urlize=%q final=%q" .guid .title $titleUrl $epSlug }}
+      {{ end }}
+    {{ end }}
+      {{ $sorted := sort $data.episodes "pub_date" "desc" }}
+      {{ $podId := $data.podcast.id }}
+      {{ $nameSlug := (default "pod" $data.podcast.slug) }}
+      {{ $.Scratch.Set "currentYear" "" }}
+      <section class="episodes-section"
+        data-episodes-hydrate
+        data-site-key="{{ $siteKey }}"
+        data-site-slug="{{ $siteSlug }}"
+        data-podcast-uid="{{ $podcastUid }}"
+        data-api-url="{{ $apiUrl | relURL }}"
+      >
+      <ul class="episodes" id="episodes-list"
+        data-episodes-key="{{ $episodesKey }}"
+        data-country="{{ .Params.country }}"
+        data-site-key="{{ $siteKey }}"
+        data-site-slug="{{ $siteSlug }}"
+        data-podcast-uid="{{ $podcastUid }}"
+        data-api-url="{{ $apiUrl | relURL }}"
+        data-pod-id="{{ $data.podcast.id }}"
+        data-pod-slug="{{ (default "pod" $data.podcast.slug) }}"
+        data-pod-name="{{ or $data.podcast.name $data.title }}"
+        data-pod-image="{{ or $data.podcast.artworkUrl $data.podcast.artworkUrl100 $data.image }}"
+      >
+        {{ range $sorted }}
+          {{ $dt := time .pub_date }}
+          {{ $y := printf "%d" $dt.Year }}
+          {{ if ne ($.Scratch.Get "currentYear") $y }}
+            {{ $.Scratch.Set "currentYear" $y }}
+            <li><h3 style="margin:1.2rem 0 .4rem 0">{{ $y }}</h3></li>
+          {{ end }}
+          {{/* Use shared slug logic to match generator */}}
+          {{ $.Scratch.Set "epSlug" (partial "episode-slug.html" .) }}
+          {{ $pageUrl := printf "/%s/%s/episodes/%s/" $podId $nameSlug ($.Scratch.Get "epSlug") }}
+          {{ $episodeKey := or .id .guid $pageUrl .audio_url (printf "%s|%s" .title .pub_date) }}
+          <li data-episode-key="{{ $episodeKey }}" data-published-at="{{ $dt.Format "2006-01-02T15:04:05Z07:00" }}">
+            <button class="player-btn row-play" type="button" aria-label="Play"
+              data-audio="{{ .audio_url }}"
+              data-title="{{ .title }}"
+              data-duration="{{ .duration }}"
+              data-date="{{ $dt.Format "2006-01-02T15:04:05Z07:00" }}"
+              data-pod="{{ or $data.podcast.name $data.title }}"
+              data-image="{{ or $data.podcast.artworkUrl $data.podcast.artworkUrl100 $data.image }}"
+            >
+              <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <div class="ep-body">
+              {{/* Episodes are generated under /<id>/<slug>/episodes/, not under /pod/ */}}
+              <a class="ep-title" href="{{ "/" | relURL }}{{ $podId }}/{{ $nameSlug }}/episodes/{{ $.Scratch.Get "epSlug" }}/">{{ .title }}</a>
+              <div class="ep-meta">{{ $dt.Format "2006-01-02" }}</div>
+              {{ with .description }}
+                <div class="ep-desc">{{ . | plainify | truncate 180 }}</div>
+              {{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ul>
+      </section>
+      <p class="disclaimer">{{ i18n "ownership_disclaimer" (dict "Author" $data.podcast.artistName "Site" .Site.Title) }}</p>
+      <script src="{{ "/js/podcast-episodes.js" | relURL }}" defer></script>
+
+      {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
+      {{ if not $isCI }}
+        {{/* Senaste uppdaterade poddar (3 mobil, 5 desktop) */}}
+        {{ $items := slice }}
+        {{ range $key, $val := .Site.Data.episodes }}
+          {{ $eps := $val.episodes }}
+          {{ if gt (len $eps) 0 }}
+            {{ $sorted := sort $eps "pub_date" "desc" }}
+            {{ $latest := index $sorted 0 }}
+            {{ $dt := time $latest.pub_date }}
+            {{ $latestTitle := $latest.title }}
+            {{ $id := $val.podcast.id }}
+            {{ $slug := (default "pod" $val.podcast.slug) }}
+            {{ $cover := (or $val.podcast.artworkUrl $val.podcast.artworkUrl100) }}
+            {{ $count := len $eps }}
+            {{ $desc := (default "" $val.description) }}
+            {{ if ne $id $data.podcast.id }}
+              {{ $items = $items | append (dict "id" $id "slug" $slug "name" $val.podcast.name "cover" $cover "latest" $dt "count" $count "desc" $desc "latestTitle" $latestTitle) }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        {{ $sortedAll := sort $items "latest" "desc" }}
+        <section class="recent-updated">
+          <h2 class="section-title">{{ i18n "recently_updated_pods" }}</h2>
+          <div class="tile-grid">
+            {{ range first 4 $sortedAll }}
+              <a class="pod-tile" href="{{ "/pod/" | relURL }}{{ .id }}/{{ .slug }}/" aria-label="{{ .name }}">
+                <div class="art">
+                  <img src="{{ .cover }}" alt="{{ .name }}" loading="lazy" decoding="async" width="200" height="200" />
+                </div>
+                <div class="text">
+                  <div class="name">{{ .name }}</div>
+                  {{ with .latestTitle }}<div class="artist">{{ . | plainify | truncate 90 }}</div>{{ end }}
+                </div>
+              </a>
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

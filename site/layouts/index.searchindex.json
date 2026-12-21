@@ -1,0 +1,51 @@
+{{- /* Build a podcast search index from episodes data + current country's charts. In CI mode, emit a tiny index to limit memory. */ -}}
+{{- $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") -}}
+{{- $country := (default "se" .Site.Params.country) -}}
+{{- $idx := dict -}}
+
+{{- if $isCI -}}
+  {{- /* Minimal index in CI to avoid loading all .Site.Data */ -}}
+  {{- $payload := dict "country" $country "count" 0 "podcasts" (slice) -}}
+  {{- $payload | jsonify -}}
+{{- else -}}
+
+{{- /* From episodes data (site/data/episodes/*.json) */ -}}
+{{- range $k, $v := .Site.Data.episodes -}}
+  {{- with $v.podcast -}}
+    {{- $id := printf "%v" .id -}}
+    {{- $item := dict
+      "id" $id
+      "name" .name
+      "artistName" .artistName
+      "slug" (or .slug (urlize .name))
+      "artworkUrl100" (or .artworkUrl100 .artworkUrl)
+      "artworkUrl" (or .artworkUrl .artworkUrl100)
+    -}}
+    {{- $idx = merge $idx (dict $id $item) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* From charts for current country */ -}}
+{{- with (index .Site.Data.charts $country) -}}
+  {{- range .podcasts -}}
+    {{- $id := printf "%v" .id -}}
+    {{- $item := dict
+      "id" $id
+      "name" .name
+      "artistName" .artistName
+      "slug" (or .slug (urlize .name))
+      "artworkUrl100" (or .artworkUrl100 .artworkUrl)
+      "artworkUrl" (or .artworkUrl .artworkUrl100)
+    -}}
+    {{- $idx = merge $idx (dict $id $item) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Emit as array */ -}}
+{{- $out := slice -}}
+{{- range $id, $p := $idx -}}
+  {{- $out = $out | append $p -}}
+{{- end -}}
+{{- $payload := dict "country" $country "count" (len $out) "podcasts" $out -}}
+{{- $payload | jsonify -}}
+{{- end -}}

@@ -1,0 +1,269 @@
+[top_podcasts]
+other = "Top Podcasts"
+
+[no_data]
+other = "No chart data available."
+
+[view_in_apple]
+other = "View in Apple Podcasts"
+
+[rss_feed]
+other = "RSS Feed"
+
+[last_updated]
+other = "Last updated"
+
+[episodes]
+other = "Episodes"
+
+[view_podcast]
+other = "View podcast"
+
+[categories]
+other = "Categories"
+
+[mosaic_title]
+other = "We love podcasts"
+
+[mosaic_prefix]
+other = "We"
+
+[mosaic_suffix]
+other = "Podcasts"
+
+[home_kicker]
+other = "Discover the US’s most popular podcasts — charts, categories, and new episodes."
+
+[explore_top]
+other = "Explore Top 100"
+
+[view_all_categories]
+other = "View all categories →"
+
+[view_all_charts]
+other = "View all charts →"
+
+[top_in_country]
+other = "Top in {{ .Country }}"
+
+[recently_updated]
+other = "Recently updated"
+
+[latest_posts]
+other = "Latest posts"
+
+[pinned]
+other = "Pinned"
+
+[recent]
+other = "Recent"
+
+[archives]
+other = "Archives"
+
+[charts_top_10]
+other = "Top 10"
+
+[charts_top_100]
+other = "Top 100"
+
+[show_more]
+other = "Show more"
+
+[range_1_50]
+other = "1–50"
+
+[range_51_100]
+other = "51–100"
+
+[charts_mosaic_title]
+other = "Top Charts"
+
+[charts_kicker]
+other = "100 most played podcasts and Top 10 per category."
+
+[charts_top_10_genre]
+other = "Top 10 — {{ .Genre }}"
+
+# Per-genre overrides for Charts page
+[charts_top_10_Society_and_Culture]
+other = "Top 10 Society & Culture Podcasts in the US"
+[charts_sub_Society_and_Culture]
+other = "Culture, lifestyle, and people — trending shows right now."
+
+[charts_top_10_Comedy]
+other = "Top 10 Comedy Podcasts in the US"
+[charts_sub_Comedy]
+other = "Funniest talk, improv, and stand-up picks this week."
+
+[charts_top_10_True_Crime]
+other = "Top 10 True Crime Podcasts in the US"
+[charts_sub_True_Crime]
+other = "Binge-worthy investigations, cold cases, and justice stories."
+
+[charts_top_10_News]
+other = "Top 10 News Podcasts in the US"
+[charts_sub_News]
+other = "Daily briefings, politics, and in-depth analysis."
+
+[charts_top_10_Business]
+other = "Top 10 Business Podcasts in the US"
+[charts_sub_Business]
+other = "Entrepreneurship, finance, tech, and leadership insights."
+
+# Charts page meta
+[charts_meta_title]
+other = "US Podcast Charts — Top 100 & Top 10 by Category"
+[charts_meta_desc]
+other = "Discover the most popular podcasts in the US: Top 100 overall plus Top 10 in News, Comedy, True Crime, Business, and Society & Culture. Updated daily."
+
+[top_podcasts_count]
+other = "Top {{ .Count }} podcasts"
+
+[empty_genre]
+other = "No podcasts in this category yet."
+
+[back_to_all_categories]
+other = "Back to all categories"
+
+[explore_by_category]
+other = "Explore podcasts by category"
+
+[podcasts_label]
+other = "Podcasts"
+
+# Homepage sections
+[home_top_headline]
+other = "The US’s most popular podcasts right now"
+
+[home_top_sub]
+other = "The most listened-to podcasts in the US — updated daily."
+
+[home_recent_headline]
+other = "New podcast episodes to listen to today"
+
+[home_recent_sub]
+other = "Fresh episodes from across podcasts — always up to date."
+
+# Pod page and components
+[latest_episodes]
+other = "Latest episodes"
+
+[playback_speed]
+other = "Playback speed"
+
+[open_episode]
+other = "Open episode"
+
+[latest_label]
+other = "Latest"
+
+[average_length]
+other = "Average length"
+
+[update_frequency]
+other = "Update cadence"
+
+[frequency_daily]
+other = "Daily"
+
+[frequency_several_weekly]
+other = "Several times a week"
+
+[frequency_weekly]
+other = "Weekly"
+
+[frequency_biweekly]
+other = "Every other week"
+
+[frequency_monthly]
+other = "Monthly"
+
+[frequency_irregular]
+other = "Irregular"
+
+[frequency_unknown]
+other = "Unknown"
+
+[total_listening_time]
+other = "Total runtime"
+
+[first_episode]
+other = "First episode"
+
+[recently_updated_pods]
+other = "Recently updated podcasts"
+
+[ownership_disclaimer]
+other = "The podcast and cover image on this page belong to {{ .Author }}. The content is created by {{ .Author }} and is not affiliated with or produced by {{ .Site }}."
+
+[pod_credit]
+other = "The podcast {{ .Name }} is by {{ .Author }}."
+
+[search]
+other = "Search"
+
+[close_menu]
+other = "Close menu"
+
+[search_podcasts]
+other = "Search podcasts"
+
+[search_placeholder]
+other = "Search podcasts..."
+[footer_tagline]
+other = "Discover podcasts: charts, categories, and episodes"
+
+[footer_text]
+other = "Discover, follow, and play your favorite podcasts. We bring together top charts and categories so you can quickly find the right episode for every moment."
+
+[footer_quicklinks]
+other = "Quick links"
+
+[footer_explore]
+other = "Explore"
+
+[footer_info]
+other = "Information"
+
+[footer_about]
+other = "About"
+
+[footer_contact]
+other = "Contact"
+
+[footer_ad]
+other = "Advertising & partnerships"
+
+[footer_sources]
+other = "Sources & data"
+
+[cookie_settings]
+other = "Cookie Settings"
+
+[countries]
+other = "Countries"
+
+[change_country]
+other = "Change country"
+
+[see_all_countries]
+other = "View all countries"
+
+[countries_title]
+other = "Choose country"
+
+[countries_intro]
+other = "Choose the podcast market you want to explore. As more European countries are added, they appear here without making the header grow."
+
+[country_podcast_count]
+other = "{{ .Count }} podcasts in charts"
+
+[country_data_pending]
+other = "Data coming soon"
+
+[current_country]
+other = "Current"
+
+[open_country]
+other = "Open"

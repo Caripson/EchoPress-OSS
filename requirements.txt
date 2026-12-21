@@ -1,0 +1,7 @@
+-r requirements-demo.txt
+python-dotenv>=1.0.1,<2
+
+# Development and CI
+pytest>=8.2,<10
+black==26.12.0
+ruff==0.17.8

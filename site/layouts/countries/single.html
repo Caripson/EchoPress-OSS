@@ -1,0 +1,43 @@
+{{ define "main" }}
+  <section class="page-head countries-head">
+    <p class="breadcrumb"><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a><span>/</span><span>{{ i18n "countries" }}</span></p>
+    <h1>{{ i18n "countries_title" }}</h1>
+    <p class="section-sub">{{ i18n "countries_intro" }}</p>
+  </section>
+
+  <section class="countries-layout" aria-label="{{ i18n "countries" }}">
+    <div class="countries-grid">
+      {{ range site.Sites }}
+        {{ $country := lower (.Language.Params.country | default .Language.Lang) }}
+        {{ $countryCode := upper $country }}
+        {{ $countryName := .Language.Params.country_name | default .Language.LanguageName }}
+        {{ $chart := index $.Site.Data.charts $country }}
+        {{ $podcastCount := 0 }}
+        {{ with $chart }}
+          {{ with .podcasts }}
+            {{ $podcastCount = len . }}
+          {{ end }}
+        {{ end }}
+        {{ $isCurrent := eq .Language.Lang $.Site.Language.Lang }}
+        <a class="country-card{{ if $isCurrent }} is-current{{ end }}" href="{{ .Home.Permalink }}" data-country-weight="{{ .Language.Weight }}" data-current-weight="{{ $.Site.Language.Weight }}" {{ if $isCurrent }}aria-current="page"{{ end }}>
+          <span class="country-card-code">{{ $countryCode }}</span>
+          <span class="country-card-main">
+            <span class="country-card-name">{{ $countryName }}</span>
+            <span class="country-card-meta">
+              {{ if gt $podcastCount 0 }}
+                {{ i18n "country_podcast_count" (dict "Count" $podcastCount) }}
+              {{ else }}
+                {{ i18n "country_data_pending" }}
+              {{ end }}
+            </span>
+          </span>
+          {{ if $isCurrent }}
+            <span class="country-card-status">{{ i18n "current_country" }}</span>
+          {{ else }}
+            <span class="country-card-action">{{ i18n "open_country" }}</span>
+          {{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
