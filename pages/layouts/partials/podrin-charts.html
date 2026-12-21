@@ -1,0 +1,28 @@
+<section class="top100-section">
+  <h2>Topp {{ len . }}</h2>
+  <div class="top100-grid">
+    {{ range $column, $group := slice (first 10 .) (after 10 .) }}
+      {{ if $group }}
+        {{ $start := add 1 (mul $column 10) }}
+        <div class="top100-col">
+          <div class="range-label">{{ $start }}–{{ add (sub $start 1) (len $group) }}</div>
+          <ol class="top100 mini" start="{{ $start }}">
+            {{ range $n, $show := $group }}
+              {{ $rank := add $n $start }}
+              <li class="row{{ if le $rank 3 }} medal-{{ $rank }}{{ end }}" data-show>
+                <a class="row-link" href="{{ $show.RelPermalink }}">
+                  <span class="num">{{ $rank }}</span>
+                  <span class="cover"><img src="{{ partial "podrin-art.html" (dict "show" $show "size" 100) }}" alt="" width="52" height="52" loading="lazy" decoding="async"></span>
+                  <span class="col name">
+                    <span class="title">{{ $show.Title }}</span>
+                    <span class="artist">{{ $show.Params.artist }}</span>
+                  </span>
+                </a>
+              </li>
+            {{ end }}
+          </ol>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

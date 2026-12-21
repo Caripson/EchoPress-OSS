@@ -1,0 +1,2 @@
+# Optional player regression tests. The demo has no browser tooling dependency.
+playwright==1.66.1

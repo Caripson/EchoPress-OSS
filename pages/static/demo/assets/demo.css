@@ -1,0 +1,31 @@
+/* Podrin's Swedish palette, normally set in site/hugo.toml. */
+:root {
+  --brand-primary: #0ea5e9;
+  --brand-secondary: #6366f1;
+  --color-text-muted: #94a3b8;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+.skip-demo { position: fixed; top: -10rem; left: 1rem; z-index: 300; }
+.skip-demo:focus { top: 1rem; background: var(--color-bg); padding: 1rem; }
+.country-switch { cursor: default; }
+.country-switch::after { display: none; }
+.cover-hero img { height: auto; }
+.page-head h1 { margin: 0; }
+.episodes .ep-title {
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.episodes li .row-play, .episodes li.is-playing .ep-title { color: #a5b4fc; }
+.episodes li.is-playing .row-play { background: #a5b4fc; }
+.episodes li:target .ep-desc, .episodes li:target .ep-title { display: block; white-space: normal; }
+.episodes noscript audio { display: block; width: 100%; margin-top: .75rem; }
+.episodes [id] { scroll-margin-block-end: 14rem; }
+@media (scripting: none) {
+  .burger, .search-toggle, .player-bar, .row-play, .episodes .ep-title, .full-player { display: none !important; }
+  .episodes li { display: block; }
+}

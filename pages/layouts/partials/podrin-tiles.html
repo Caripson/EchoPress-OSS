@@ -1,0 +1,11 @@
+<div class="tile-grid">
+  {{ range $index, $show := .shows }}
+    <a class="pod-tile" href="{{ $show.RelPermalink }}">
+      <div class="art">{{ partial "cover.html" (dict "show" $show "lazy" (or $.lazy (ge $index 4)) "podrin" true) }}</div>
+      <div class="text">
+        <div class="name">{{ $show.Title }}</div>
+        <div class="artist">{{ if $.recent }}{{ (index $show.Params.episodes 0).title }}{{ else }}{{ $show.Params.artist }}{{ end }}</div>
+      </div>
+    </a>
+  {{ end }}
+</div>

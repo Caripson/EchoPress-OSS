@@ -1,0 +1,8 @@
+{{- $items := slice -}}
+{{- range (site.GetPage "/demo").RegularPages.ByWeight -}}
+  {{- if ne .Permalink $.Permalink -}}
+    {{- $episode := index .Params.episodes 0 -}}
+    {{- $items = $items | append (dict "page" . "date" $episode.date) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (apply (sort $items "date" "desc") "index" "." "page") -}}

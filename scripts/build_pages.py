@@ -16,6 +16,34 @@ from scripts.check_pages import check_pages
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Only these theme files can cross over from the full, potentially populated site.
+PODRIN_PARTIALS = (
+    "podrin-header",
+    "country-flag",
+    "home-mosaic",
+    "charts-mosaic",
+    "episode-player",
+    "full-player",
+)
+PODRIN_STATIC = ("logo.svg", "favicon.svg", "css/site.css", "js/site.js")
+
+
+def _add_podrin_theme(site: Path, source: Path) -> None:
+    files = {"i18n/se.toml": "i18n/sv.toml"}
+    for name in PODRIN_PARTIALS:
+        path = f"layouts/partials/{name}.html"
+        files[path] = path
+    for name in PODRIN_STATIC:
+        files[f"static/{name}"] = f"static/demo/assets/{Path(name).name}"
+    for origin, destination in files.items():
+        src = site / origin
+        if src.resolve() != site.resolve() / origin or not src.is_file():
+            raise ValueError(f"Missing file or symlink in Podrin theme: {origin}")
+        target = source / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, target)
+
+
 def build_pages(base_url: str, shows: dict[str, dict], *, root: Path = ROOT) -> Path:
     """Replace build/pages only after validating a completely new artifact."""
     url = urlsplit(base_url)
@@ -38,6 +66,7 @@ def build_pages(base_url: str, shows: dict[str, dict], *, root: Path = ROOT) -> 
             source,
             ignore=shutil.ignore_patterns("public", "resources", ".hugo_build.lock", ".DS_Store"),
         )
+        _add_podrin_theme(root / "site", source)
         write_content(source, shows)
         subprocess.run(
             [

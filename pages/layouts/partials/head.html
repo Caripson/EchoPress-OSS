@@ -1,17 +1,28 @@
 {{- $sv := eq .Params.lang "sv" -}}
-{{- $podcast := and (eq .Section "demo") .IsPage -}}
+{{- $demo := eq .Section "demo" -}}
+{{- $podcast := and $demo .IsPage -}}
 {{- $title := .Title -}}
-{{- if $podcast }}{{ $title = printf "%s – Avsnitt och poddspelare | EchoPress" .Title }}{{ end -}}
-{{- $image := .Params.art | default ("images/social.jpg" | absURL) -}}
+{{- if $podcast }}{{ $title = printf "%s – Avsnitt och poddspelare | Podrin" .Title }}{{ end -}}
+{{- $preview := cond $demo "images/podrin.jpg" "images/social.jpg" -}}
+{{- $image := .Params.art | default ($preview | absURL) -}}
+{{- $alt := cond $demo "Podrin – Vi älskar poddar" "EchoPress" -}}
+{{- if .Params.art }}{{ $alt = .Title }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf8f0">
+<meta name="theme-color" content="{{ if $demo }}#080b14{{ else }}#fbf8f0{{ end }}">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://*.mzstatic.com; media-src https:; base-uri 'none'; form-action 'none'">
 <title>{{ if eq .Kind "404" }}Page not found | EchoPress{{ else }}{{ $title }}{{ end }}</title>
+{{ if $demo }}
+<link rel="icon" type="image/svg+xml" href="{{ "demo/assets/favicon.svg" | relURL }}">
+<link rel="stylesheet" href="{{ "demo/assets/site.css" | relURL }}">
+<link rel="stylesheet" href="{{ "demo/assets/demo.css" | relURL }}">
+<script src="{{ "demo/assets/site.js" | relURL }}" defer></script>
+{{ else }}
 <link rel="icon" type="image/svg+xml" href="{{ "images/mark.svg" | relURL }}">
 <link rel="preload" href="{{ "fonts/bricolage-grotesque.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+{{ end }}
 <script src="{{ "site.js" | relURL }}" defer></script>
 {{ if eq .Kind "404" }}
   <meta name="robots" content="noindex">
@@ -24,16 +35,17 @@
     <link rel="alternate" hreflang="x-default" href="{{ site.Home.Permalink }}">
   {{ end }}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EchoPress">
+  <meta property="og:site_name" content="{{ if $demo }}Podrin{{ else }}EchoPress{{ end }}">
   <meta property="og:locale" content="{{ if $sv }}sv_SE{{ else }}en_US{{ end }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ $image }}">
-  <meta property="og:image:alt" content="{{ if .Params.art }}{{ .Title }}{{ else }}EchoPress{{ end }}">
+  <meta property="og:image:alt" content="{{ $alt }}">
   <meta name="twitter:card" content="{{ if .Params.art }}summary{{ else }}summary_large_image{{ end }}">
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ .Description }}">
   <meta name="twitter:image" content="{{ $image }}">
+  <meta name="twitter:image:alt" content="{{ $alt }}">
   {{ partial "structured-data.html" . }}
 {{ end }}

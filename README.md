@@ -6,7 +6,7 @@
 
 Build a static podcast directory from Apple Podcasts charts and public RSS feeds. Python discovers shows and reads their feeds. Hugo turns the results into searchable listings, individual show pages and a sitemap.
 
-**[Project website](https://caripson.github.io/EchoPress-OSS/) · [På svenska](https://caripson.github.io/EchoPress-OSS/sv/) · [Live demo](https://caripson.github.io/EchoPress-OSS/demo/)**
+**[Project website](https://caripson.github.io/EchoPress-OSS/) · [På svenska](https://caripson.github.io/EchoPress-OSS/sv/) · [Live Podrin demo](https://caripson.github.io/EchoPress-OSS/demo/)**
 
 [![EchoPress project page with a microphone and printed audio waveform](pages/static/images/social.jpg)](https://caripson.github.io/EchoPress-OSS/)
 
@@ -28,7 +28,8 @@ Open [the project](http://127.0.0.1:1314/) or [the directory](http://127.0.0.1:1
 ## What the demo does
 
 - Reads a single Swedish chart with up to 20 shows. Each show gets up to three playable episodes from its RSS feed.
-- Lets visitors search by show or publisher, filter by genre and play audio from the publisher. Show pages and audio controls work without JavaScript.
+- Uses the Podrin theme for the [directory](https://caripson.github.io/EchoPress-OSS/demo/), [chart](https://caripson.github.io/EchoPress-OSS/demo/charts/) and [categories](https://caripson.github.io/EchoPress-OSS/demo/genres/). Visitors can search for a show or publisher.
+- Plays episodes in Podrin’s responsive player. Open the full player to see the artwork, skip 15 seconds or change speed. Audio streams directly from the publisher. Browser audio controls are available when JavaScript is off.
 - Produces English and Swedish project pages, canonical URLs, language links, social previews, JSON-LD and an XML sitemap.
 - Rebuilds on Mondays at 05:17 UTC through [GitHub Actions](.github/workflows/pages.yml). A failed build leaves the last successful deployment online.
 
@@ -53,10 +54,11 @@ See the [pipeline guide](docs/pipeline.md), [archive layout](docs/archive-datala
 | `make test` | Run the tests without fetching live feeds. Install Hugo for integration coverage. |
 | `make lint` | Check Python with Ruff and Black. |
 | `make format` | Apply formatting and safe lint fixes. |
-| `make ci` | Run the same lint and test checks as CI. |
+| `make ci` | Run Python checks and the test suite. |
+| `make test-player` | Exercise the player in Chromium with local audio. See [browser setup](CONTRIBUTING.md#test-the-player). |
 | `make build` | Render the multisite example under `site/public/`. |
 
-The generator lives in [echopress/](echopress/). The [Pages theme](pages/) has its own Hugo project so local archives never ship with the demo. The [multisite theme](site/), [site settings](data/sites/) and [tests](tests/) are separate.
+The generator lives in [echopress/](echopress/). The [Pages project](pages/) shares the header, artwork mosaics, player, styles and scripts with [Podrin](site/). Its build copies selected theme files so local archives stay out of the demo. See also [site settings](data/sites/) and [tests](tests/).
 
 ## Contribute
 

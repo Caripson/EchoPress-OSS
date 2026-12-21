@@ -1,6 +1,7 @@
 baseURL = "http://127.0.0.1:1314/"
 title = "EchoPress"
-languageCode = "en"
+defaultContentLanguage = "sv"
+languageCode = "sv-SE"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
 disableAliases = true

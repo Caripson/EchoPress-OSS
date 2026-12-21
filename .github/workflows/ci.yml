@@ -31,3 +31,9 @@ jobs:
       - run: make ci
       - run: make build
       - run: hugo -s site-landing --minify --panicOnWarning
+      - name: Test the Podrin player at desktop and mobile sizes
+        if: matrix.python == '3.13'
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --only-shell chromium
+          make test-player

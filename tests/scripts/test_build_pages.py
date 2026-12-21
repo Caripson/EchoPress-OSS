@@ -1,5 +1,3 @@
-import os
-import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -10,49 +8,6 @@ from scripts import build_pages as pages
 from scripts.check_pages import _Document, check_pages
 
 BASE = "https://example.org/Example-Project/"
-
-
-@pytest.fixture
-def shows():
-    return {
-        "sample-1": {
-            "title": "Röster & ljud",
-            "weight": 1,
-            "description": "Sökbara avsnitt i en poddkatalog.",
-            "params": {
-                "lang": "sv",
-                "artist": "Example Studio",
-                "genre": "Historia",
-                "art": "",
-                "apple": "https://podcasts.apple.com/se/podcast/id1",
-                "intro": "Röster om en plats.",
-                "episodes": [
-                    {
-                        "title": "A <script> & B",
-                        "audio": "https://audio.example.org/a.mp3?a=1&b=2",
-                        "date": "2026-03-03T11:00:00Z",
-                        "duration": "14:00",
-                        "summary": "</script><script>window.injected=true</script>",
-                    },
-                    {
-                        "title": "Andra avsnittet",
-                        "audio": "https://audio.example.org/b.mp3",
-                        "date": "",
-                        "duration": "",
-                        "summary": "",
-                    },
-                ],
-            },
-        }
-    }
-
-
-@pytest.fixture
-def source(tmp_path):
-    if not shutil.which(os.getenv("HUGO", "hugo")):
-        pytest.skip("Install Hugo to run the Pages integration tests")
-    shutil.copytree(pages.ROOT / "pages", tmp_path / "pages")
-    return tmp_path
 
 
 @pytest.fixture
@@ -71,13 +26,15 @@ def test_entire_site_under_subpath(source, shows):
     assert not previous.exists()
     assert not list(output.rglob("*.json"))
     assert (private / "episodes.json").is_file()
-    assert len(ET.parse(output / "sitemap.xml").findall(".//{*}loc")) == 4
+    assert len(ET.parse(output / "sitemap.xml").findall(".//{*}loc")) == 7
     html = (output / "demo" / "sample-1" / "index.html").read_text()
     assert "https://example.org/Example-Project/demo/sample-1/" in html
     assert "<script>window.injected" not in html
-    assert "<h3>A &lt;script" in html
-    assert len(_Document(output / "demo" / "sample-1" / "index.html").tags["script"]) == 2
-    assert html.count("<audio") == 2
+    assert "A &lt;script" in html
+    doc = _Document(output / "demo" / "sample-1" / "index.html")
+    assert len(doc.tags["script"]) == 4
+    assert len(doc.tags["source"]) == 1
+    assert html.count("<audio") == 3
     assert html.count("datePublished") == 1
     assert "noindex" in (output / "404.html").read_text()
     for path in ["", "sv"]:
@@ -117,7 +74,15 @@ def test_invalid_base_url(base, shows):
         ("index.html", "echopress_hu_", "absent_hu_", "Missing resource"),
         ("sv/index.html", "x-default", "x-removed", "language links"),
         ("sv/index.html", "https://example.org/", "http://example.org/", "metadata"),
-        ("demo/index.html", "data-show", "data-gone", "chart count"),
+        ("demo/charts/index.html", "data-show", "data-gone", "chart count"),
+        ("demo/index.html", "mosaic-logo", "removed", "mosaic"),
+        ("demo/index.html", "podrin-index", "removed", "search index"),
+        ("demo/index.html", "demo/assets/site.css", "style.css", "Podrin theme"),
+        ("demo/sample-1/index.html", "fp-cover", "removed", "player controls"),
+        ("demo/sample-1/index.html", "data-image", "removed", "player controls"),
+        ("demo/sample-1/index.html", "row-play", "removed", "Episode count"),
+        ("demo/sample-1/index.html", "preload=none", "preload=auto", "Episode count"),
+        ("demo/genres/index.html", '"numberOfItems":1', '"numberOfItems":0', "listing"),
         ("index.html", "https://github.com/", "http://github.com/", "Insecure external"),
         ("demo/sample-1/index.html", "<audio", "<removed", "Episode count"),
         ("sitemap.xml", "sample-1", "extra", "Sitemap"),
@@ -161,6 +126,12 @@ def test_image_variants_keep_original_and_have_local_fallback(source, shows):
     doc = _Document(output / "index.html")
     cover = next(img for img in doc.tags["img"] if img.get("class") == "cover")
     assert cover["src"].endswith("/400x400bb.webp")
+    pod = _Document(output / "demo/sample-1/index.html")
+    player = next(img for img in pod.tags["img"] if img.get("class") == "player-cover")
+    assert player["src"] == original.replace(".png", ".webp")
+    assert any(
+        tag.get("property") == "og:image" and tag["content"] == original for tag in pod.tags["meta"]
+    )
     assert cover["data-original"] == original
     assert cover["data-fallback"] == "/Example-Project/images/mark.svg"
     hero = next(img for img in doc.tags["img"] if img.get("class") == "illustration")
@@ -173,3 +144,24 @@ def test_output_rejects_linked_assets(rendered, shows):
     (rendered / "images" / "link.jpg").symlink_to(rendered / "images" / "social.jpg")
     with pytest.raises(ValueError, match="symlink"):
         check_pages(rendered, BASE, shows)
+
+
+def test_demo_uses_original_podrin_theme_and_independent_preview(rendered, source):
+    for path in pages.PODRIN_STATIC:
+        original = source / "site" / "static" / path
+        assert (rendered / "demo/assets" / original.name).read_bytes() == original.read_bytes()
+    for path, preview in [("", "social.jpg"), ("sv", "social.jpg"), ("demo", "podrin.jpg")]:
+        doc = _Document(rendered / path / "index.html")
+        assert any(
+            tag.get("property") == "og:image" and tag["content"] == BASE + "images/" + preview
+            for tag in doc.tags["meta"]
+        )
+
+
+def test_theme_rejects_symlink_before_publishing(source, shows):
+    js = source / "site/static/js/site.js"
+    js.unlink()
+    js.symlink_to(source / "site/static/logo.svg")
+    with pytest.raises(ValueError, match="symlink in Podrin theme"):
+        pages.build_pages(BASE, shows, root=source)
+    assert not (source / "build/pages").exists()

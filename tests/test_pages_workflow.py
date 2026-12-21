@@ -38,3 +38,14 @@ def test_github_actions_use_immutable_references():
     for path in WORKFLOW.parent.glob("*.yml"):
         for action in re.findall(r"uses: ([^\s]+)", path.read_text()):
             assert action.startswith("./") or re.fullmatch(r".+@[0-9a-f]{40}", action), action
+
+
+def test_podrin_assets_trigger_pages_build():
+    paths = _workflow()["on"]["push"]["paths"]
+    assert {
+        "site/layouts/partials/**",
+        "site/i18n/se.toml",
+        "site/static/css/site.css",
+        "site/static/js/site.js",
+        "site/static/*.svg",
+    } <= set(paths)

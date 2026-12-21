@@ -1,6 +1,8 @@
 {{- $show := .show -}}
-{{- $fallback := "images/mark.svg" | relURL -}}
+{{- $fallback := cond (default false .podrin) ("demo/assets/favicon.svg" | relURL) ("images/mark.svg" | relURL) -}}
 {{- $original := $show.Params.art | default $fallback -}}
-{{- $cover := replaceRE `/[0-9]+x[0-9]+bb(-[0-9]+)?[.](png|jpg|jpeg)$` "/400x400bb.webp" $original -}}
-<img class="cover" src="{{ $cover }}" data-fallback="{{ $fallback }}" {{ if ne $cover $original }}data-original="{{ $original }}"{{ end }}
-  width="400" height="400" decoding="async" {{ if .lazy }}loading="lazy"{{ end }} alt="">
+{{- $size := .size | default 400 -}}
+{{- $cover := partial "podrin-art.html" (dict "show" $show "size" $size) -}}
+{{- if not $show.Params.art }}{{ $cover = $fallback }}{{ end -}}
+<img {{ if not .podrin }}class="cover"{{ end }} src="{{ $cover }}" data-fallback="{{ $fallback }}" {{ if ne $cover $original }}data-original="{{ $original }}"{{ end }}
+  width="{{ $size }}" height="{{ $size }}" decoding="async" {{ if .lazy }}loading="lazy"{{ end }} alt="">

@@ -1,0 +1,130 @@
+"""Optional Chromium integration tests. Run with make test-player."""
+
+import io
+import os
+import wave
+from urllib.parse import urlsplit
+
+import pytest
+from playwright.sync_api import expect, sync_playwright
+
+from scripts import build_pages
+
+BASE = "https://example.org/Example-Project/"
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel=os.getenv("PLAYWRIGHT_CHROMIUM_CHANNEL"))
+        yield browser
+        browser.close()
+
+
+@pytest.fixture(scope="module")
+def silence():
+    """Forty seconds of seekable audio, with no external requests or codecs."""
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as stream:
+        stream.setparams((1, 2, 8000, 0, "NONE", ""))
+        stream.writeframes(bytes(40 * 8000 * 2))
+    return buffer.getvalue()
+
+
+@pytest.mark.parametrize("mobile", [False, True], ids=["desktop", "phone"])
+def test_podrin_player(browser, mobile, source, shows, silence):
+    # Block the remote artwork in phone mode to exercise the local cover fallback.
+    if mobile:
+        shows["sample-1"]["params"]["art"] = "https://is1-ssl.mzstatic.com/show/600x600bb.png"
+    output = build_pages.build_pages(BASE, shows, root=source)
+    viewport = {"width": 390, "height": 844} if mobile else {"width": 1280, "height": 900}
+    page = browser.new_page(viewport=viewport, is_mobile=mobile, has_touch=mobile)
+    media = []
+    errors = []
+
+    def serve(route):
+        request = route.request
+        url = urlsplit(request.url)
+        if url.hostname == "audio.example.org":
+            media.append(url.path)
+            # Exercise Chromium's native play, pause and seeking with a local WAV.
+            start = int(request.headers.get("range", "bytes=0-").split("=")[1].split("-")[0])
+            route.fulfill(
+                status=206,
+                content_type="audio/wav",
+                headers={
+                    "Accept-Ranges": "bytes",
+                    "Content-Range": f"bytes {start}-{len(silence)-1}/{len(silence)}",
+                },
+                body=silence[start:],
+            )
+        elif request.url.startswith(BASE):
+            path = output / url.path.removeprefix(urlsplit(BASE).path)
+            route.fulfill(path=path / "index.html" if path.is_dir() else path)
+        else:
+            route.abort()
+
+    def activate(selector):
+        item = page.locator(selector)
+        if mobile:
+            item.tap()
+        else:
+            item.click()
+
+    page.on("pageerror", errors.append)
+    page.route("**/*", serve)
+    page.set_default_timeout(5000)
+    try:
+        page.goto(BASE + "demo/")
+        if mobile:
+            activate("#nav-toggle")
+        activate("#search-toggle-mobile" if mobile else "#search-toggle")
+        page.locator("#search-input").fill("roster")
+        activate("a.search-item")
+        expect(page).to_have_url(BASE + "demo/sample-1/")
+        audio = page.locator("audio")
+        expect(audio).to_have_count(1)
+        expect(audio).to_have_js_property("controls", False)
+        expect(page.locator(".player-cover")).to_be_in_viewport()
+        fallback = BASE + "demo/assets/favicon.svg"
+        expect(page.locator(".player-cover")).to_have_js_property("src", fallback)
+        assert not media
+        audio.evaluate("audio => { audio.muted = true }")
+        # Pausing while the first play() promise is pending should not show an error.
+        page.locator("#ep-player .player-btn").evaluate("btn => { btn.click(); btn.click() }")
+        expect(audio).to_have_js_property("paused", True)
+        assert not page.locator("#ep-player").get_attribute("data-player-error")
+        activate("#ep-player .player-btn")
+        expect(audio).to_have_js_property("duration", 40)
+        expect(page.locator(".row-play").first).to_have_attribute("aria-pressed", "true")
+        assert media[0] == "/a.mp3"
+        activate("#ep-player .player-btn")
+        expect(audio).to_have_js_property("paused", True)
+        activate("#ep-player .seek-forward")
+        assert audio.evaluate("audio => audio.currentTime") >= 15
+        activate("#ep-player .seek-back")
+        assert audio.evaluate("audio => audio.currentTime") < 5
+        page.locator(".row-play").last.evaluate("b => b.scrollIntoView({block:'center'})")
+        activate("[data-episode]:last-child .row-play")
+        expect(page.locator(".row-play").last).to_have_attribute("aria-pressed", "true")
+        expect(audio).to_have_js_property("duration", 40)
+        assert media[-1] == "/b.mp3"
+        activate("#open-full-player")
+        expect(page.locator("#fp-title")).to_have_text("Andra avsnittet")
+        expect(page.locator("#fp-pod")).to_have_text("Röster & ljud")
+        expect(page.locator("#fp-cover")).to_have_js_property("src", fallback)
+        if mobile:
+            page.set_viewport_size({"width": 844, "height": 390})
+        for selector in ("#fp-cover", "#fp-play", "#fp-speed"):
+            expect(page.locator(selector)).to_be_in_viewport(ratio=0.98)
+        activate("#fp-play")
+        expect(audio).to_have_js_property("paused", True)
+        activate("#fp-speed")
+        expect(audio).to_have_js_property("playbackRate", 1.25)
+        activate(".full-player-close")
+        expect(page.locator("#full-player")).to_have_attribute("aria-hidden", "true")
+        expect(page.locator(".is-selected.speed-opt")).to_have_attribute("data-rate", "1.25")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert not errors
+    finally:
+        page.close()

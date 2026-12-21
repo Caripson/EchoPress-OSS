@@ -15,12 +15,24 @@ make ci
 
 The test suite uses synthetic data. Hugo integration tests render to a temporary directory on a project subpath. For a live preview, run `make demo-preview` and open [the local site](http://127.0.0.1:1314/). Use `make format` to apply the Python style.
 
+## Test the player
+
+The browser tests use the shared Podrin templates and a short WAV file generated in memory. Playwright serves every request locally. CI runs the tests with Python 3.13 on desktop and phone layouts.
+
+```sh
+python -m pip install -r requirements-browser.txt
+python -m playwright install --only-shell chromium
+make test-player
+```
+
+With Google Chrome already installed, you can skip the browser download and run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome make test-player`. For manual checks, open a show in the demo. Play a second episode, expand the player with the up arrow, and check the cover, playback speed and seeking in both orientations.
+
 ## Find the right files
 
 - Update discovery or RSS handling in `echopress/charts.py` and `echopress/feeds.py`. Add regression tests using synthetic feeds and stubbed HTTP.
 - Edit the two project introductions in `pages/content/_index.md` and `pages/content/sv.md`. The demo templates are in `pages/layouts/demo/`.
 - Keep the demo limits in `echopress/demo.py` separate from the multisite defaults. When adding a feed provider, review its HTTPS host and any redirect destinations.
-- Test the original directory theme with `make build`. Its source is in `site/`.
+- Edit the shared player in `site/layouts/partials/episode-player.html`, `site/layouts/partials/full-player.html`, `site/static/js/site.js` and `site/static/css/site.css`. Check the multisite theme with `make build` and the public demo with `make demo`.
 
 ## Send a pull request
 

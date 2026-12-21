@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="container toolbar">
+    <a class="brand" href="{{ .home }}" aria-label="{{ .title }}">
+      <img class="brand-logo" width="904" height="349" src="{{ .logo }}" alt="{{ .title }}" decoding="async" />
+    </a>
+    <button class="burger" id="nav-toggle" aria-label="{{ .menuLabel | default "Menu" }}" aria-controls="mobile-menu" aria-expanded="false"><span aria-hidden="true"></span></button>
+    <a href="#" class="search-toggle mobile-header-search" role="button" aria-label="{{ i18n "search" }}" aria-controls="search-overlay" aria-expanded="false"></a>
+    <nav class="desktop-nav" aria-label="{{ .title }}">
+      <div class="nav-links">
+        <a href="{{ .charts }}">{{ i18n "top_podcasts" }}</a>
+        <a href="{{ .genres }}">{{ i18n "categories" }}</a>
+      </div>
+      {{ .countryMenu }}
+      <a href="#" id="search-toggle" class="search-toggle" role="button" aria-label="{{ i18n "search" }}" aria-controls="search-overlay" aria-expanded="false"></a>
+    </nav>
+  </div>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" inert>
+    <div class="container">
+      <div class="mobile-head">
+        <a href="#" id="search-toggle-mobile" class="search-toggle mobile-search" role="button" aria-label="{{ i18n "search" }}" aria-controls="search-overlay" aria-expanded="false"></a>
+        <button class="mobile-close" type="button" aria-label="{{ i18n "close_menu" }}"><span aria-hidden="true"></span></button>
+      </div>
+      <a href="{{ .charts }}">{{ i18n "top_podcasts" }}</a>
+      <a href="{{ .genres }}">{{ i18n "categories" }}</a>
+      {{ .countryMenu }}
+    </div>
+  </div>
+</header>
+{{/* Search overlay (outside header to avoid fixed/stacking issues) */}}
+<div class="search-overlay" id="search-overlay" inert aria-hidden="true" role="dialog" aria-label="{{ i18n "search_podcasts" }}">
+  <div class="search-inner">
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="{{ i18n "search_placeholder" }}" autocomplete="off" spellcheck="false" aria-label="{{ i18n "search_podcasts" }}" />
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</div>

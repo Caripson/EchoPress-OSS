@@ -1,49 +1,27 @@
 "use strict";
 
+// Keep the cover, player and episode buttons in sync if a resized image fails.
 for (const cover of document.querySelectorAll("img[data-fallback]")) {
+  const updateCover = (src) => {
+    cover.src = src;
+    if (cover.closest(".cover-hero")) {
+      const player = document.querySelector(".player-cover");
+      const full = document.querySelector("#fp-cover");
+      if (player) player.src = src;
+      if (full?.hasAttribute("src")) full.src = src;
+      for (const row of document.querySelectorAll(".row-play")) row.dataset.image = src;
+    }
+  };
   const fallback = () => {
     if (cover.dataset.original) {
-      cover.addEventListener("error", () => { cover.src = cover.dataset.fallback; }, { once: true });
-      cover.src = cover.dataset.original;
+      cover.addEventListener("error", () => updateCover(cover.dataset.fallback), { once: true });
+      updateCover(cover.dataset.original);
     } else {
-      cover.src = cover.dataset.fallback;
+      updateCover(cover.dataset.fallback);
     }
   };
   if (cover.complete && !cover.naturalWidth) fallback();
   else cover.addEventListener("error", fallback, { once: true });
-}
-
-const filters = document.querySelector(".filters");
-if (filters) {
-  const input = filters.querySelector("input");
-  const genre = filters.querySelector("select");
-  const output = filters.querySelector("output");
-  const empty = document.querySelector(".empty");
-  const cards = [...document.querySelectorAll("[data-show]")];
-  const normalize = value => value.toLocaleLowerCase("sv").normalize("NFD").replace(/\p{M}/gu, "");
-  const filter = () => {
-    const query = normalize(input.value.trim());
-    let visible = 0;
-    for (const card of cards) {
-      const match = (!genre.value || card.dataset.genre === genre.value) &&
-        normalize(card.textContent).includes(query);
-      card.hidden = !match;
-      if (match) visible++;
-    }
-    output.textContent = visible === 1 ? "1 podd" : visible + " poddar";
-    empty.hidden = visible !== 0;
-  };
-  input.addEventListener("input", filter);
-  genre.addEventListener("change", filter);
-  window.addEventListener("pageshow", filter);
-  empty.querySelector("button").addEventListener("click", () => {
-    input.value = "";
-    genre.value = "";
-    filter();
-    input.focus();
-  });
-  filters.hidden = false;
-  filter();
 }
 
 const copy = document.querySelector("[data-copy]");
@@ -68,15 +46,5 @@ if (copy && navigator.clipboard) {
     }
     clearTimeout(reset);
     reset = setTimeout(() => { label.textContent = idle; }, 2500);
-  });
-}
-
-const players = document.querySelectorAll("audio");
-for (const player of players) {
-  player.addEventListener("play", () => {
-    for (const other of players) if (other !== player) other.pause();
-  });
-  player.addEventListener("error", () => {
-    player.nextElementSibling.hidden = false;
   });
 }

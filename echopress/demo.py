@@ -88,6 +88,20 @@ def _download(url: str) -> bytes:
     return raw
 
 
+def _average_minutes(episodes: list[dict]) -> int | None:
+    seconds = []
+    for episode in episodes:
+        value = episode["duration"]
+        if not re.fullmatch(r"[0-9]{1,6}(?::[0-5]?[0-9]){0,2}", value):
+            continue
+        total = 0
+        for part in value.split(":"):
+            total = total * 60 + int(part)
+        if total:
+            seconds.append(total)
+    return max(1, round(sum(seconds) / (60 * len(seconds)))) if seconds else None
+
+
 def _show(item: charts.PodcastChartItem, excluded: set[str]) -> dict | None:
     try:
         raw = _download(item.feedUrl or "")
@@ -130,7 +144,8 @@ def _show(item: charts.PodcastChartItem, excluded: set[str]) -> dict | None:
                 "lang": "sv",
                 "artist": artist,
                 "art": artwork,
-                "genre": _text((item.genres or ["Poddar"])[0], 55),
+                "genre": _text((item.genres or ["Poddar"])[0], 55) or "Poddar",
+                "average": _average_minutes(episodes),
                 "intro": summary,
                 "apple": f"https://podcasts.apple.com/se/podcast/id{item.id}",
                 "episodes": episodes,
@@ -170,6 +185,21 @@ def collect_shows(site: Path) -> dict[str, dict]:
     return shows
 
 
+def genre_paths(shows: dict[str, dict]) -> dict[str, str]:
+    """Build distinct safe category paths from only the shows in this week's demo."""
+    genres = sorted({show["params"]["genre"] for show in shows.values()})
+    result = {}
+    for genre in genres:
+        stem = ascii_slug(genre)[:55].strip("-") or "poddar"
+        slug = stem
+        serial = 1
+        while slug in result:
+            serial += 1
+            slug = f"{stem}-{serial}"
+        result[slug] = genre
+    return result
+
+
 def write_content(source: Path, shows: dict[str, dict]) -> None:
     """Write only allowlisted front matter in an isolated Hugo project."""
     if not 1 <= len(shows) <= SHOW_LIMIT:
@@ -181,6 +211,17 @@ def write_content(source: Path, shows: dict[str, dict]) -> None:
             raise ValueError("Expected 1–3 episodes per podcast")
         path = source / "content" / "demo" / f"{slug}.md"
         path.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
+    for slug, genre in genre_paths(shows).items():
+        folder = source / "content" / "demo" / "genres" / slug
+        folder.mkdir(parents=True, exist_ok=True)
+        page = {
+            "title": f"{genre} – Svenska poddar | Podrin",
+            "description": f"Lyssna på svenska poddar inom {genre.lower()} och deras senaste avsnitt i Podrin.",
+            "params": {"lang": "sv", "view": "genre", "genre": genre},
+        }
+        (folder / "_index.md").write_text(
+            json.dumps(page, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     (source / "data").mkdir(exist_ok=True)
     (source / "data" / "chart.json").write_text(
         json.dumps({"updated": now_iso()}), encoding="utf-8"

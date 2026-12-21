@@ -194,3 +194,26 @@ def test_duplicate_audio_and_missing_metadata(monkeypatch):
     assert result["description"].startswith("Lyssna på Röster 1.")
     item.name = "<p></p>"
     assert demo._show(item, set()) is None
+
+
+@pytest.mark.parametrize(
+    "values, expected",
+    [
+        (["300", "20:00", "1:05:00"], 30),
+        (["0:03", "", "N/A"], 1),
+        (["01:30", "2:30", "0:00"], 2),
+        (["", "0", "99999999", "2:69", "10 minutes"], None),
+        ([], None),
+    ],
+)
+def test_average_minutes_handles_rss_durations(values, expected):
+    episodes = [{"duration": value} for value in values]
+    assert demo._average_minutes(episodes) == expected
+
+
+def test_genre_paths_handle_duplicate_names_empty_slugs_and_accents():
+    names = ["Kör", "Kor", "!!!", "Kor", "Poddar"]
+    shows = {str(n): {"params": {"genre": name}} for n, name in enumerate(names)}
+    expected = {"kor": "Kor", "kor-2": "Kör", "poddar": "!!!", "poddar-2": "Poddar"}
+    assert demo.genre_paths(shows) == expected
+    assert demo.genre_paths(dict(reversed(shows.items()))) == expected

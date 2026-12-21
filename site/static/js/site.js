@@ -69,7 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const bar = document.querySelector('.player-bar');
   // Media Session helpers (iOS/Android lock screen artwork & metadata)
   const hasMS = typeof navigator !== 'undefined' && 'mediaSession' in navigator;
-  const imgType = (u) => (u && u.toLowerCase().includes('.png') ? 'image/png' : 'image/jpeg');
+  const imgType = (url) => {
+    if (/\.webp$/i.test(url)) return 'image/webp';
+    if (/\.svg$/i.test(url)) return 'image/svg+xml';
+    return /\.png$/i.test(url) ? 'image/png' : 'image/jpeg';
+  };
   const resizeArtwork = (url, size) => {
     if (!url) return url;
     try {
@@ -195,7 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const applyMeta = () => {
       try {
-        const t = (bar.querySelector('.ep-text')?.textContent || '').trim();
+        const episodeText = bar.querySelector('.ep-text');
+        const t = (episodeText?.dataset.orig || episodeText?.textContent || '').trim();
         const p = (bar.querySelector('.pod-name')?.textContent || '').trim();
         const img = currentCover();
         setMediaMeta(t, p, img);
@@ -233,7 +238,8 @@ document.addEventListener('DOMContentLoaded', () => {
           setPlayerError(null);
           setBtnState();
         }).catch((error) => {
-          setPlayerError(error);
+          // Pausing or changing episode can cancel a pending play request.
+          if (error.name !== 'AbortError') setPlayerError(error);
           setBtnState();
         });
       }
@@ -252,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setAudioSource(src, duration);
         setControlsEnabled(true);
       }
-      if (duration) setDurationText(duration);
+      if (duration && !Number.isFinite(audio.duration)) setDurationText(duration);
 
       const titleEl = bar.querySelector('.title .ep-text');
       const podEl = bar.querySelector('.title .pod-name');
@@ -263,8 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (podEl && pod) podEl.textContent = pod;
       if (typeof updateMarquee === 'function') updateMarquee();
       const imgEl = bar.querySelector('.player-cover');
-      if (imgEl && img) imgEl.setAttribute('src', img);
+      if (imgEl && img && imgEl.getAttribute('src') !== img) imgEl.setAttribute('src', img);
       const meta = bar.querySelector('.meta');
+      if (meta && !dateObj) meta.textContent = '';
       if (meta && dateObj && !Number.isNaN(dateObj.getTime())) {
         const d = `${dateObj.getFullYear()}-${String(dateObj.getMonth()+1).padStart(2,'0')}-${String(dateObj.getDate()).padStart(2,'0')}`;
         meta.textContent = d;
@@ -326,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const tDurInline = bar.querySelector('.t-duration-inline');
       const updateInline = () => {
         if (tCurInline) tCurInline.textContent = fmt(audio.currentTime);
-        if (tDurInline) tDurInline.textContent = fmt(audio.duration);
+        if (tDurInline && Number.isFinite(audio.duration)) tDurInline.textContent = fmt(audio.duration);
       };
       audio.addEventListener('timeupdate', updateInline);
       audio.addEventListener('loadedmetadata', updateInline);
@@ -460,6 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hasAudio: () => Boolean(getAudioSrc()),
       setEpisode: setPlayerEpisode,
       play: playAudio,
+      setRate: (rate) => setPlaybackRate(rate, true),
       pause: () => { if (audio) audio.pause(); },
     };
 
@@ -473,7 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       switch (e.key) {
         case ' ':
-          if (active === btn || bar.contains(active)) {
+          if (active === btn) {
             e.preventDefault();
             if (audio.paused) playAudio(); else audio.pause();
           }
@@ -519,9 +527,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Per-row play button: swap top player to target episode
     bar.ownerDocument.addEventListener('click', (e) => {
-      const rowBtn = e.target.closest && e.target.closest('.row-play');
-      if (!rowBtn) return;
-      if (!audio) return;
+      const rowBtn = e.target.closest('.row-play') ||
+        e.target.closest('[data-play-title]')?.closest('li')?.querySelector('.row-play');
+      if (!rowBtn || !audio) return;
+      if (rowBtn.dataset.audio === getAudioSrc() && !audio.paused) {
+        audio.pause();
+        return;
+      }
       setPlayerEpisode({
         audio: rowBtn.getAttribute('data-audio') || '',
         title: rowBtn.getAttribute('data-title') || '',
@@ -540,7 +552,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchOverlay = document.getElementById('search-overlay');
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
-  let searchData = null; // lazy-loaded
+  // A bounded demo can embed its own index, including project-relative URLs.
+  const embeddedIndex = document.getElementById('podrin-index');
+  let searchData = embeddedIndex ? JSON.parse(embeddedIndex.textContent) : null;
   const setTogglesUI = (open) => {
     searchToggles.forEach((t) => {
       try { t.setAttribute('aria-expanded', open ? 'true' : 'false'); } catch {}
@@ -549,6 +563,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const openSearch = async () => {
     if (!searchOverlay) return;
+    searchOverlay.inert = false;
+    searchOverlay.setAttribute('aria-hidden', 'false');
     searchOverlay.classList.add('open');
     document.body.classList.add('search-open'); // prevent background scroll
     setTogglesUI(true);
@@ -564,11 +580,15 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { if (searchInput) searchInput.focus(); }, 10);
   };
   const closeSearch = () => {
-    if (!searchOverlay) return;
+    if (!searchOverlay?.classList.contains('open')) return;
+    searchOverlay.inert = true;
+    searchOverlay.setAttribute('aria-hidden', 'true');
     searchOverlay.classList.remove('open');
     document.body.classList.remove('search-open');
     document.body.classList.remove('menu-open'); // safety: ensure scroll enabled
     setTogglesUI(false);
+    const toggle = window.innerWidth <= 885 ? document.getElementById('nav-toggle') : document.getElementById('search-toggle');
+    toggle?.focus();
     if (searchInput) searchInput.value = '';
     if (searchResults) searchResults.innerHTML = '';
   };
@@ -582,6 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mobileOverlay = document.getElementById('mobile-overlay');
         const navToggle = document.getElementById('nav-toggle');
         if (mobileMenu && mobileMenu.classList.contains('open')) {
+          mobileMenu.inert = true;
           mobileMenu.classList.remove('open');
           if (mobileOverlay) mobileOverlay.classList.remove('open');
           document.body.classList.remove('menu-open');
@@ -610,29 +631,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const a = document.createElement('a');
       a.className = 'search-item';
       const slug = p.slug || 'pod';
-      const hrefLocal = `/pod/${p.id}/${slug}/`;
-      a.href = hrefLocal;
-      a.setAttribute('aria-label', p.name || 'pod');
+      a.href = embeddedIndex ? p.url : `/pod/${p.id}/${slug}/`;
       const img = document.createElement('img');
       img.className = 'cover';
       img.src = p.artworkUrl100 || p.artworkUrl || '';
-      img.alt = p.name || '';
+      img.alt = '';
+      img.width = img.height = 50;
       const wrap = document.createElement('div');
       const t = document.createElement('div'); t.className = 'title'; t.textContent = p.name || '';
       const ar = document.createElement('div'); ar.className = 'artist'; ar.textContent = p.artistName || '';
       wrap.appendChild(t); wrap.appendChild(ar);
       a.appendChild(img); a.appendChild(wrap);
-      frag.appendChild(a);
+      const item = document.createElement('li');
+      item.appendChild(a);
+      frag.appendChild(item);
     });
+    if (!items.length && embeddedIndex) {
+      const empty = document.createElement('li');
+      empty.className = 'empty-state';
+      empty.textContent = 'Ingen podd eller utgivare matchar sökningen.';
+      frag.appendChild(empty);
+    }
     searchResults.appendChild(frag);
   };
   if (searchInput) {
     searchInput.addEventListener('input', () => {
-      const q = (searchInput.value || '').trim().toLowerCase();
+      const norm = (value) => String(value || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+      const q = norm(searchInput.value.trim());
       if (!q) { if (searchResults) searchResults.innerHTML = ''; return; }
       if (!searchData) return;
-      const norm = (s) => (s || '').toString().toLowerCase();
-      const items = searchData.filter((p) => norm(p.name).includes(q));
+      const items = searchData.filter((p) => norm(p.name).includes(q) || norm(p.artistName).includes(q));
       renderResults(items);
     });
   }
@@ -643,6 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileClose = document.querySelector('.mobile-close');
   if (navToggle && mobileMenu) {
     const closeMenu = () => {
+      if (!mobileMenu.classList.contains('open')) return;
+      mobileMenu.inert = true;
       mobileMenu.classList.remove('open');
       if (mobileOverlay) mobileOverlay.classList.remove('open');
       document.body.classList.remove('menu-open');
@@ -651,6 +681,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { navToggle.focus(); } catch {}
     };
     const openMenu = () => {
+      mobileMenu.inert = false;
       mobileMenu.classList.add('open');
       if (mobileOverlay) mobileOverlay.classList.add('open');
       document.body.classList.add('menu-open');
@@ -772,13 +803,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openFullPlayer = () => {
     if (!fullPlayer) return;
+    fullPlayer.inert = false;
     fullPlayer.classList.add('open');
     fullPlayer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     syncFullPlayer();
+    fpClose?.focus({ preventScroll: true });
   };
   const closeFullPlayer = () => {
     if (!fullPlayer) return;
+    openFpBtn?.focus({ preventScroll: true });
+    fullPlayer.inert = true;
     fullPlayer.classList.remove('open');
     fullPlayer.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -791,7 +826,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const podEl = bar.querySelector('.pod-name');
     const epEl = bar.querySelector('.ep-text');
     if (fpCover && coverEl) fpCover.src = coverEl.src || '';
-    if (fpTitle && epEl) fpTitle.textContent = epEl.textContent || '';
+    if (fpTitle && epEl) fpTitle.textContent = epEl.dataset.orig || epEl.textContent || '';
+    if (fpCur) fpCur.textContent = bar.querySelector('.t-current-inline')?.textContent || '0:00';
+    if (fpDur) fpDur.textContent = bar.querySelector('.t-duration-inline')?.textContent || '0:00';
+    if (fpFill) fpFill.style.width = bar.querySelector('.progress-fill')?.style.width || '0%';
     if (fpPod && podEl) fpPod.textContent = podEl.textContent || '';
     if (fpPlay && audio) fpPlay.classList.toggle('is-playing', !audio.paused && !audio.ended);
     if (fpSpeedLabel && audio) fpSpeedLabel.textContent = `${String(audio.playbackRate).replace(/\.0$/, '')}x`;
@@ -801,7 +839,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (fpClose) fpClose.addEventListener('click', closeFullPlayer);
   if (fullPlayer) {
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && fullPlayer.classList.contains('open')) closeFullPlayer();
+      if (!fullPlayer.classList.contains('open')) return;
+      if (e.key === 'Escape') closeFullPlayer();
+      if (e.key === 'Tab' && e.shiftKey && document.activeElement === fpClose) {
+        e.preventDefault();
+        fpSpeed?.focus();
+      } else if (e.key === 'Tab' && !e.shiftKey && document.activeElement === fpSpeed) {
+        e.preventDefault();
+        fpClose?.focus();
+      }
     });
   }
 
@@ -809,7 +855,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fpPlay.addEventListener('click', () => {
       const audio = bar.querySelector('audio');
       if (!audio) return;
-      if (audio.paused) { try { audio.play(); } catch {} }
+      if (audio.paused) window.podrinPlayer.play();
       else audio.pause();
     });
   }
@@ -833,10 +879,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const cur = audio.playbackRate;
       const idx = speeds.findIndex((s) => Math.abs(s - cur) < 0.01);
       const next = speeds[(idx + 1) % speeds.length];
-      audio.playbackRate = next;
-      audio.defaultPlaybackRate = next;
-      if (fpSpeedLabel) fpSpeedLabel.textContent = `${String(next).replace(/\.0$/, '')}x`;
-      try { localStorage.setItem('podrin-playback-rate', String(next)); } catch {}
+      window.podrinPlayer.setRate(next);
+      if (fpSpeedLabel) fpSpeedLabel.textContent = `${next}x`;
     });
   }
 
@@ -896,7 +940,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const audio = bar.querySelector('audio');
         if (!audio) return;
         bar.removeAttribute('data-player-error');
-        try { audio.load(); audio.play(); } catch {}
+        audio.load();
+        window.podrinPlayer.play();
       });
     }
     const audio = bar.querySelector('audio');
@@ -914,13 +959,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (bar) {
     const audio = bar.querySelector('audio');
     const highlightActive = () => {
-      const src = audio && (audio.currentSrc || audio.src || '');
-      document.querySelectorAll('.episodes li.is-playing').forEach((li) => li.classList.remove('is-playing'));
-      if (!src) return;
+      const src = audio?.currentSrc || audio?.src || '';
       document.querySelectorAll('.episodes li .row-play').forEach((btn) => {
-        if (btn.getAttribute('data-audio') === src) {
-          const li = btn.closest('li');
-          if (li) li.classList.add('is-playing');
+        const playing = Boolean(src && !audio.paused && !audio.ended && btn.dataset.audio === src);
+        btn.closest('li')?.classList.toggle('is-playing', playing);
+        btn.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', String(playing));
+        if (btn.closest('[data-episode]')) {
+          btn.setAttribute('aria-label', (playing ? 'Pausa ' : 'Spela ') + btn.dataset.title);
         }
       });
     };

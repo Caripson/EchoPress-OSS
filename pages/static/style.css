@@ -58,7 +58,7 @@ button, a { touch-action: manipulation; }
 .masthead { border-bottom: 1px solid var(--rule); }
 .bar, .bar nav, .brand, .repo, .language, .menu-link, .actions, .button, .text-link,
 .heading-row, .footer, .footer nav, .eyebrow, .terminal-top, .terminal-top > *,
-.filters, .query, .genre, .step-header, .episode-meta {
+.step-header {
   display: flex;
   align-items: center;
 }
@@ -87,7 +87,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 760; line-height: 1.03; t
 h1 { font-size: clamp(3rem, 5.85vw, 5rem); letter-spacing: -.045em; }
 h2 { font-size: clamp(2.15rem, 3.65vw, 3.2rem); letter-spacing: -.04em; }
 h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.035em; }
-.eyebrow, .step-header, .episode-meta, .terminal-top, .rank {
+.eyebrow, .step-header, .terminal-top, .rank {
   font: 650 .8rem/1.3 var(--mono);
   text-transform: uppercase;
   letter-spacing: .085em;
@@ -176,16 +176,16 @@ h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.035em; }
 .show-card a:is(:hover, :focus-visible) .open { opacity: 1; }
 .show-card a:is(:hover, :focus-visible) h3 { color: var(--red); }
 .show-card h3 { margin-top: .95rem; font-size: 1.28rem; font-weight: 730; overflow-wrap: anywhere; }
-.show-card p, .chart-note, .filters output { font-size: .95rem; color: var(--muted); line-height: 1.4; }
+.show-card p, .chart-note { font-size: .95rem; color: var(--muted); line-height: 1.4; }
 .show-card p { margin-top: .32rem; overflow-wrap: anywhere; }
 .chart-note { margin-top: 2rem; font-size: .89rem; }
-.chart-note a, .audio-error a { text-decoration: underline; text-underline-offset: 3px; }
+.chart-note a { text-decoration: underline; text-underline-offset: 3px; }
 
 .process ol, .setup { display: grid; gap: clamp(2rem, 5vw, 5rem); }
 .process ol { grid-template-columns: repeat(3, 1fr); margin-top: 2.8rem; }
 .step-header { padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--rule); font-size: .95rem; }
 .step-header .icon { width: 34px; height: 34px; color: var(--red); }
-.process p, .setup p, .show-heading p:not(.eyebrow), .episode p, .missing p {
+.process p, .setup p, .missing p {
   margin-top: .82rem;
   color: var(--muted);
   font-size: 1.055rem;
@@ -193,7 +193,7 @@ h3 { font-size: 1.55rem; line-height: 1.15; letter-spacing: -.035em; }
   max-width: 67ch;
 }
 .setup { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; }
-.setup .text-link, .show-heading .text-link { margin-top: 1rem; }
+.setup .text-link { margin-top: 1rem; }
 .terminal { border-radius: 1rem; color: var(--paper); background: var(--ink); overflow: hidden; }
 .terminal-top { padding: .5rem 1.4rem; border-bottom: 1px solid #ffffff36; }
 .terminal-top > * { gap: .6rem; }
@@ -211,36 +211,7 @@ pre, code { font: .94rem/1.8 var(--mono); }
 .footer nav { flex-wrap: wrap; gap: .5rem 1.65rem; font-size: .94rem; font-weight: 570; }
 .footer nav a { padding-block: .4rem; }
 
-.chart, .missing { padding-block: clamp(3.2rem, 6vw, 5.3rem); }
-.chart h1 { margin-block: 1.2rem; }
-.filters { margin-top: 2.4rem; gap: 1rem; }
-.query, .genre { border: 1px solid #777368; background: #fffdf8; min-height: 3.1rem; border-radius: .65rem; }
-.query { padding-left: 1rem; width: min(100%, 27rem); gap: .75rem; }
-.genre { position: relative; }
-.genre svg { position: absolute; right: 1rem; pointer-events: none; }
-.query input, .genre select { width: 100%; min-height: 3.1rem; border: 0; padding: .68rem 1rem; background: transparent; }
-.query input { flex: 1; min-width: 0; padding-left: 0; }
-.query input::placeholder { opacity: 1; color: #636157; }
-.genre select { padding-right: 2.65rem; appearance: none; }
-.query:focus-within, .genre:focus-within { outline: 3px solid #1262ad; outline-offset: 2px; }
-.filters :focus { outline: 0; }
-.filters output { margin-left: auto; white-space: nowrap; }
-.chart .cards { margin-block: 2rem 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
-.empty { padding-block: 2rem; text-align: center; }
-.empty p { font: 700 1.8rem var(--display); margin-bottom: 1rem; }
-.show { padding-block: 2rem 4rem; max-width: 1020px; }
-.show-heading { display: grid; grid-template-columns: 30% 1fr; gap: clamp(2rem, 4vw, 4.25rem); align-items: center; margin: 2rem 0 3.5rem; }
-.show-heading h1 { font-size: clamp(2.6rem, 4.5vw, 4.75rem); margin-block: .65rem; overflow-wrap: anywhere; }
-.show-heading .eyebrow { color: var(--red); }
-.show-heading .byline { font-weight: 700; }
-.episodes { border-top: 1px solid; padding-top: 2.5rem; }
-.episodes h2 { font-size: 2.3rem; margin-bottom: 2rem; }
-.episode { border-top: 1px solid var(--rule); padding: 2rem 0 2.25rem; }
-.episode-meta { color: var(--muted); gap: 1.1rem; margin-bottom: .65rem; }
-.episode h3 { font-size: 1.65rem; overflow-wrap: anywhere; }
-.episode p { overflow-wrap: anywhere; }
-audio { width: min(100%, 45rem); display: block; margin-top: 1.25rem; }
-.episode .audio-error { color: var(--red); }
+.missing { padding-block: clamp(3.2rem, 6vw, 5.3rem); }
 .missing { min-height: 70vh; }
 .missing h1, .missing .button { margin-top: 1rem; }
 
@@ -272,12 +243,6 @@ audio { width: min(100%, 45rem); display: block; margin-top: 1.25rem; }
   .step-header { padding-bottom: .7rem; margin-bottom: .95rem; }
   .step-header .icon { width: 27px; height: 27px; }
   .process p { margin-top: .55rem; }
-  .show-heading { grid-template-columns: 30% minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-  .show-heading .cover { margin-top: .2rem; }
-  .filters { flex-wrap: wrap; }
-  .query { flex: 1; min-width: 14rem; }
-  .filters output { width: 100%; }
-  .chart .cards { margin-top: 1rem; }
 }
 
 @media (max-width: 590px) {
@@ -307,26 +272,13 @@ audio { width: min(100%, 45rem); display: block; margin-top: 1.25rem; }
   .show-card h3 { font-size: 1.1rem; margin-top: .72rem; }
   .show-card p { font-size: .87rem; }
   .chart-note { font-size: .84rem; }
-  .process p, .setup p, .episode p, .show-heading p:not(.eyebrow) { font-size: 1rem; }
+  .process p, .setup p { font-size: 1rem; }
   .terminal-top { padding: .45rem .95rem; }
   .terminal pre { padding: 1rem; }
   pre, code { font-size: .82rem; }
   .terminal p { padding: 0 1rem 1rem; }
   .footer nav { gap: .2rem 1.05rem; font-size: .9rem; }
   .footer { padding-block: 2rem; gap: 1rem; }
-  .show { padding-top: 1.25rem; }
-  .show-heading { grid-template-columns: minmax(0, 1fr); margin: 1.25rem 0 2rem; }
-  .show-heading .cover { width: min(52%, 14rem); }
-  .show-heading h1 { font-size: 2.55rem; }
-  .episodes h2 { font-size: 2rem; }
-  .episode h3 { font-size: 1.42rem; }
-  .chart { padding-block: 2.5rem; }
-  .chart h1 { font-size: clamp(2.4rem, 11vw, 3.5rem); }
-  .chart .lead { font-size: 1.04rem; }
-  .filters { margin-top: 1.6rem; gap: .8rem; }
-  .filters .query { flex-basis: 100%; min-width: 0; }
-  .filters .genre { max-width: 68%; flex-grow: 1; }
-  .filters output { width: auto; font-size: .85rem; }
 }
 
 @media (max-width: 375px) {

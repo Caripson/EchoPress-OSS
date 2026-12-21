@@ -1,0 +1,60 @@
+{{- $mosaicPodcasts := . -}}
+{{ $cols := 24 }}
+{{ $rows := 6 }}
+{{ $tile := div 1000 $cols }}
+{{ $fs := 140 }}
+{{ if eq site.Language.Lang "us" }}{{ $fs = 120 }}{{ end }}
+{{ if eq site.Language.Lang "fi" }}{{ $fs = 108 }}{{ end }}
+{{ if or (eq site.Language.Lang "dk") (eq site.Language.Lang "no") }}{{ $fs = 124 }}{{ end }}
+{{ $prefixLen := 130 }}
+{{ $suffixLen := 520 }}
+{{ if eq site.Language.Lang "us" }}{{ $prefixLen = 132 }}{{ $suffixLen = 650 }}{{ end }}
+{{ if eq site.Language.Lang "fi" }}{{ $prefixLen = 118 }}{{ $suffixLen = 600 }}{{ end }}
+{{ if or (eq site.Language.Lang "dk") (eq site.Language.Lang "no") }}{{ $prefixLen = 116 }}{{ $suffixLen = 650 }}{{ end }}
+{{ $heartLen := 100 }}
+{{ $logoGap := 18 }}
+{{ $logoTotal := add (add (add $prefixLen $heartLen) $suffixLen) (mul $logoGap 2) }}
+{{ $logoStart := div (sub 1000 $logoTotal) 2 }}
+{{ $heartX := add (add $logoStart $prefixLen) $logoGap }}
+{{ $suffixX := add (add $heartX $heartLen) $logoGap }}
+{{ $heartY := 75 }}
+{{ $heartPath := "M50 90C20 62 6 47 6 28C6 12 18 2 33 2C41 2 47 6 50 13C53 6 59 2 67 2C82 2 94 12 94 28C94 47 80 62 50 90Z" }}
+<svg class="mosaic-logo" viewBox="0 0 1000 240" role="img" aria-label="{{ i18n "mosaic_title" }}" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <clipPath id="logoClip" clipPathUnits="userSpaceOnUse">
+      <text x="{{ $logoStart }}" y="50%" dy=".35em" class="mosaic-text" font-size="{{ $fs }}" textLength="{{ $prefixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_prefix" }}</text>
+      <path d="{{ $heartPath }}" transform="translate({{ $heartX }} {{ $heartY }})" />
+      <text x="{{ $suffixX }}" y="50%" dy=".35em" class="mosaic-text" font-size="{{ $fs }}" textLength="{{ $suffixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_suffix" }}</text>
+    </clipPath>
+  </defs>
+  <!-- Fallback gradient fill inside text mask to keep logo filled even without images -->
+  <g clip-path="url(#logoClip)">
+    <defs>
+      <linearGradient id="mosaicFallback" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0ea5e9" />
+        <stop offset="100%" stop-color="#6366f1" />
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="1000" height="240" fill="url(#mosaicFallback)" opacity="0.35" />
+  </g>
+  {{ if gt (len $mosaicPodcasts) 0 }}
+    <g clip-path="url(#logoClip)" class="mosaic-shadow">
+      {{ $podcastCount := len $mosaicPodcasts }}
+      {{ range $i := seq 0 (sub (mul $cols $rows) 1) }}
+        {{ $p := index $mosaicPodcasts (mod $i $podcastCount) }}
+        {{ $img := (or $p.artworkUrl $p.artworkUrl100) }}
+        {{ $imgSmall := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "100x100" $img) $img) }}
+        {{ $x := mul (mod $i $cols) $tile }}
+        {{ $y := mul (div $i $cols) $tile }}
+        {{ if $img }}
+          <image href="{{ $imgSmall }}" xlink:href="{{ $imgSmall }}" x="{{ $x }}" y="{{ $y }}" width="{{ $tile }}" height="{{ $tile }}" preserveAspectRatio="xMidYMid slice" />
+        {{ end }}
+      {{ end }}
+      <!-- Contrast overlay within mask -->
+      <rect x="0" y="0" width="1000" height="240" fill="#000" opacity="0.15" />
+    </g>
+  {{ end }}
+  <text x="{{ $logoStart }}" y="50%" dy=".35em" class="mosaic-text mosaic-outline" font-size="{{ $fs }}" textLength="{{ $prefixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_prefix" }}</text>
+  <path class="mosaic-outline" d="{{ $heartPath }}" transform="translate({{ $heartX }} {{ $heartY }})" />
+  <text x="{{ $suffixX }}" y="50%" dy=".35em" class="mosaic-text mosaic-outline" font-size="{{ $fs }}" textLength="{{ $suffixLen }}" lengthAdjust="spacingAndGlyphs">{{ i18n "mosaic_suffix" }}</text>
+</svg>

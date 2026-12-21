@@ -1,0 +1,39 @@
+<!-- Full Player Overlay -->
+<div class="full-player" id="full-player" inert aria-hidden="true" role="dialog" aria-label="Spelare" aria-modal="true">
+  <button class="full-player-close" type="button" aria-label="Minimera spelare">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="full-player-inner">
+    <img class="full-player-cover" id="fp-cover" alt="" width="600" height="600" />
+    <div class="full-player-info">
+      <h2 class="full-player-title" id="fp-title"></h2>
+      <p class="full-player-pod" id="fp-pod"></p>
+    </div>
+    <div class="full-player-progress">
+      <div class="full-player-bar" id="fp-bar">
+        <div class="full-player-bar-fill" id="fp-fill"></div>
+      </div>
+      <div class="full-player-times">
+        <span id="fp-cur">0:00</span>
+        <span id="fp-dur">0:00</span>
+      </div>
+    </div>
+    <div class="full-player-controls">
+      <button class="seek-btn" type="button" aria-label="Backa 15 sekunder" id="fp-back">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5a8.256 8.256 0 0 1-3.315-.67 8.608 8.608 0 0 1-2.697-1.819 8.609 8.609 0 0 1-1.819-2.695A8.254 8.254 0 0 1 3.5 13H5c0 1.95.68 3.604 2.038 4.962C8.396 19.321 10.05 20 12 20c1.95 0 3.604-.68 4.962-2.038C18.322 16.604 19 14.95 19 13c0-1.95-.68-3.604-2.038-4.963C15.604 6.68 13.95 6 12 6h-.265l1.588 1.588-1.054 1.085L8.846 5.24l3.443-3.432 1.053 1.084L11.735 4.5H12c1.18 0 2.285.223 3.316.67a8.607 8.607 0 0 1 2.696 1.818 8.607 8.607 0 0 1 1.819 2.696c.446 1.03.669 2.136.669 3.315 0 1.18-.223 2.285-.67 3.316a8.605 8.605 0 0 1-1.818 2.696 8.61 8.61 0 0 1-2.696 1.82A8.252 8.252 0 0 1 12 21.5Z"/><path fill-rule="evenodd" d="M14.522 11.21h-1.484l-.016.586a1.03 1.03 0 0 1 .333-.043c.19 0 .364.029.523.086.158.057.295.14.41.25.114.11.203.242.266.398.063.156.095.33.095.524 0 .215-.036.407-.108.576a1.23 1.23 0 0 1-.75.693c-.175.061-.364.092-.568.092-.324 0-.596-.08-.814-.242-.218-.162-.368-.405-.449-.732l.83-.193a.548.548 0 0 0 .169.33.488.488 0 0 0 .343.127.526.526 0 0 0 .404-.161c.1-.108.15-.244.15-.41a.569.569 0 0 0-.076-.308.582.582 0 0 0-.2-.194.827.827 0 0 0-.278-.1 1.763 1.763 0 0 0-.306-.026c-.13 0-.262.012-.394.037-.132.025-.26.06-.383.103l.042-2.103h2.261v.71ZM10.2 11.403l-.75.673-.45-.527 1.22-1.049h.74v3.807h-.76v-2.904Z" clip-rule="evenodd"/></svg>
+      </button>
+      <button class="player-btn" type="button" aria-label="Spela/Pausa" id="fp-play">
+        <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button class="seek-btn" type="button" aria-label="Framåt 15 sekunder" id="fp-fwd">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5a8.255 8.255 0 0 1-3.315-.67 8.608 8.608 0 0 1-2.697-1.819 8.607 8.607 0 0 1-1.819-2.696A8.255 8.255 0 0 1 3.5 13c0-1.18.223-2.285.67-3.316a8.607 8.607 0 0 1 1.818-2.696A8.607 8.607 0 0 1 8.685 5.17 8.256 8.256 0 0 1 12 4.5h.265l-1.607-1.607 1.053-1.084 3.443 3.432-3.423 3.433-1.054-1.085L12.265 6H12c-1.95 0-3.604.679-4.962 2.037C5.679 9.396 5 11.05 5 13c0 1.95.68 3.604 2.038 4.962C8.396 19.321 10.05 20 12 20c1.95 0 3.604-.68 4.962-2.038C18.322 16.604 19 14.95 19 13h1.5c0 1.18-.223 2.284-.67 3.315a8.605 8.605 0 0 1-1.818 2.696 8.608 8.608 0 0 1-2.697 1.82A8.255 8.255 0 0 1 12 21.5Z"/><path fill-rule="evenodd" d="M14.522 11.21h-1.484l-.016.586a1.03 1.03 0 0 1 .333-.043c.19 0 .364.029.523.086.158.057.295.14.41.25.114.11.203.242.266.398.063.156.095.33.095.524 0 .215-.036.407-.108.576a1.23 1.23 0 0 1-.75.693c-.175.061-.364.092-.568.092-.324 0-.596-.08-.814-.242-.218-.162-.368-.405-.449-.732l.83-.193a.548.548 0 0 0 .169.33.488.488 0 0 0 .343.127.526.526 0 0 0 .404-.161c.1-.108.15-.244.15-.41a.569.569 0 0 0-.076-.308.582.582 0 0 0-.2-.194.827.827 0 0 0-.278-.1 1.763 1.763 0 0 0-.306-.026c-.13 0-.262.012-.394.037-.132.025-.26.06-.383.103l.042-2.103h2.261v.71ZM10.2 11.403l-.75.673-.45-.527 1.22-1.049h.74v3.807h-.76v-2.904Z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+    <div class="full-player-extras">
+      <button class="speed-btn" type="button" id="fp-speed">
+        <span class="sr-only">Uppspelningshastighet </span><span class="speed-label" id="fp-speed-label">1x</span>
+      </button>
+    </div>
+  </div>
+</div>

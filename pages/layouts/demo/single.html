@@ -1,33 +1,73 @@
 {{ define "main" }}
-<div class="wrap show">
-  <a class="text-link" href="{{ "demo/" | relURL }}">{{ partial "icon.html" "back" }} Till topplistan</a>
-  <article>
-    <header class="show-heading">
-      {{ partial "cover.html" (dict "show" .) }}
-      <div>
-        <p class="eyebrow">#{{ .Weight }} · {{ .Params.genre }}</p>
-        <h1>{{ .Title }}</h1>
-        <p class="byline">{{ .Params.artist }}</p>
-        {{ with .Params.intro }}<p>{{ . }}</p>{{ end }}
-        <a class="text-link" href="{{ .Params.apple }}" rel="external">Öppna i Apple Podcasts {{ partial "icon.html" "external" }}</a>
-      </div>
-    </header>
-    <section aria-labelledby="episodes" class="episodes">
-      <h2 id="episodes">Senaste avsnitten</h2>
-      {{ range $index, $episode := .Params.episodes }}
-        <article class="episode" id="avsnitt-{{ add $index 1 }}" data-episode>
-          <div class="episode-meta">
-            {{ with $episode.date }}<time datetime="{{ . }}">{{ time.Format "2006-01-02" . }}</time>{{ end }}
-            {{ with $episode.duration }}<span>{{ . }}</span>{{ end }}
-          </div>
-          <h3>{{ $episode.title }}</h3>
-          {{ with $episode.summary }}<p>{{ . }}</p>{{ end }}
-          <audio preload="none" controls src="{{ $episode.audio }}" aria-label="Lyssna på {{ $episode.title }}"></audio>
-          <p class="audio-error" hidden>Det gick inte att spela avsnittet. <a href="{{ $.Params.apple }}">Öppna podden i Apple Podcasts</a>.</p>
-        </article>
-      {{ end }}
-      <p class="chart-note">Ljudet strömmas direkt från utgivaren när du trycker på spela. Omslag och avsnitt tillhör respektive upphovsperson.</p>
-    </section>
-  </article>
+{{- $latest := index .Params.episodes 0 -}}
+{{- $art := partial "podrin-art.html" (dict "show" . "size" 600) -}}
+{{- $date := false -}}
+{{- with $latest.date }}{{ $date = time.AsTime . }}{{ end -}}
+<h1>{{ .Title }}</h1>
+{{ partial "episode-player.html" (dict "Title" $latest.title "Date" $date "Params" (dict
+  "audio_url" $latest.audio "duration" $latest.duration "image" $art "podcast" .Title)) }}
+<section class="pod-hero-band bleed">
+  <div class="container">
+    <div class="cover-hero">{{ partial "cover.html" (dict "show" . "podrin" true "size" 600) }}</div>
+    {{ with .Params.intro }}<div class="pod-desc">{{ . }}</div>{{ end }}
+  </div>
+</section>
+<div class="pod-show__meta-footer">
+  <div class="categories">
+    {{ range where (site.GetPage "/demo/genres").Sections "Params.genre" .Params.genre }}
+      <a href="{{ .RelPermalink }}" class="badge">{{ .Params.genre }}</a>
+    {{ end }}
+  </div>
+  <div class="pod-stats" role="group" aria-label="Avsnitt i demon">
+    <div class="stat"><div class="label">{{ i18n "episodes" }}</div><div class="value">{{ len .Params.episodes }}</div></div>
+    <div class="stat"><div class="label">{{ i18n "latest_label" }}</div><div class="value">{{ with $date }}{{ .Format "2006-01-02" }}{{ else }}–{{ end }}</div></div>
+    <div class="stat"><div class="label">{{ i18n "average_length" }}</div><div class="value">{{ with .Params.average }}{{ . }} min{{ else }}–{{ end }}</div></div>
+  </div>
+  <div class="pod-extra">
+    {{ with .Params.artist }}<div>{{ i18n "pod_credit" (dict "Name" $.Title "Author" .) }}</div>{{ end }}
+    <div class="pod-links-row">
+      <a class="pod-link" href="{{ .Params.apple }}" rel="external">{{ i18n "view_in_apple" }}</a>
+    </div>
+  </div>
 </div>
+<section class="episodes-section" aria-labelledby="episodes">
+  <h2 class="sr-only" id="episodes">{{ i18n "latest_episodes" }}</h2>
+  <ul class="episodes" id="episodes-list">
+    {{ $year := "" }}
+    {{ range $n, $episode := .Params.episodes }}
+      {{ with .date }}
+        {{ $thisYear := time.Format "2006" . }}
+        {{ if ne $year $thisYear }}<li class="episode-year"><h3>{{ $thisYear }}</h3></li>{{ end }}
+        {{ $year = $thisYear }}
+      {{ end }}
+      <li id="avsnitt-{{ add $n 1 }}" data-episode>
+        <button class="player-btn row-play" type="button" aria-label="Spela {{ .title }}"
+          data-audio="{{ .audio }}" data-title="{{ .title }}" data-duration="{{ .duration }}"
+          data-date="{{ .date }}" data-pod="{{ $.Title }}" data-image="{{ $art }}">
+          <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <div class="ep-body">
+          <button type="button" class="ep-title" data-play-title>{{ .title }}</button>
+          <div class="ep-meta">
+            {{ with .date }}<time datetime="{{ . }}">{{ time.Format "2006-01-02" . }}</time>{{ end }}
+            {{ with .duration }}{{ if $episode.date }} · {{ end }}{{ . }}{{ end }}
+          </div>
+          {{ with .summary }}<div class="ep-desc">{{ . }}</div>{{ end }}
+          <noscript>
+            <strong>{{ .title }}</strong>
+            <audio preload="none" controls src="{{ .audio }}" aria-label="Lyssna på {{ .title }}"></audio>
+          </noscript>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+<p class="disclaimer">{{ if .Params.artist }}{{ i18n "ownership_disclaimer" (dict "Author" .Params.artist "Site" "Podrin") }}{{ else }}Avsnitt och omslag tillhör respektive upphovsperson.{{ end }}</p>
+{{ with partial "podrin-recent.html" . }}
+  <section class="recent-updated">
+    <h2 class="section-title">{{ i18n "recently_updated_pods" }}</h2>
+    {{ partial "podrin-tiles.html" (dict "shows" (first 4 .) "recent" true "lazy" true) }}
+  </section>
+{{ end }}
 {{ end }}

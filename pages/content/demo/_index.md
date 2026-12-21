@@ -1,6 +1,7 @@
 ---
-title: Svenska poddtoppen – Lyssna på poddar | EchoPress
-description: Utforska Sveriges topplista från Apple Podcasts. Sök efter en podd, filtrera efter genre och lyssna på nya avsnitt i EchoPress veckodemo.
+title: Podrin – Upptäck och lyssna på svenska poddar
+description: Hitta din nästa favoritpodd i Podrin. Utforska svenska topplistor och kategorier eller lyssna på nya avsnitt i EchoPress veckodemo.
 params:
   lang: sv
+  view: home
 ---

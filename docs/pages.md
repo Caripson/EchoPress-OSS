@@ -1,6 +1,6 @@
 # Publish on GitHub Pages
 
-[The project website](https://caripson.github.io/EchoPress-OSS/) and [the Swedish chart](https://caripson.github.io/EchoPress-OSS/demo/) are one deployment. The small Hugo project in `pages/` is independent of the Podrin example, AWS and previous builds.
+[The project website](https://caripson.github.io/EchoPress-OSS/) and [the Swedish Podrin demo](https://caripson.github.io/EchoPress-OSS/demo/) are one deployment. The Hugo project in `pages/` renders the two EchoPress introductions and a Swedish directory using the Podrin theme. The build runs without AWS or a local archive.
 
 ## Run locally
 
@@ -21,6 +21,12 @@ make demo PAGES_BASE_URL=https://example.org/my-project/
 
 Only publish `build/pages/`. Never serve the checkout or the parent `build/` folder.
 
+## Try the Podrin player
+
+Open a show from the chart, a category or the search results. The bottom bar starts with the latest episode. Select another title to switch episodes. Use the up arrow to open the full player with its cover, progress bar, speed and skip controls. On a keyboard, Escape closes the full player.
+
+Playback starts on demand. The browser requests artwork from Apple and audio from the publisher. Podrin saves playback speed and the last playback position in the browser’s local storage. With JavaScript disabled, each episode has a native audio control.
+
 ## Deploy a fork
 
 1. Edit `params.repository` in [pages/hugo.toml](../pages/hugo.toml) and the clone command in [the project template](../pages/layouts/partials/project.html) for your fork.
@@ -37,8 +43,8 @@ GitHub can [disable scheduled workflows after 60 days of repository inactivity](
 The generator calls EchoPress chart discovery for the Swedish top 20 and resolves each feed. It consults the Swedish override and exclusion files. It does not expand genre charts or add other shows from the override file. A missing feed, duplicate or unplayable episode can reduce the total.
 
 - [echopress/demo.py](../echopress/demo.py) restricts feed downloads and redirects to approved HTTPS hosts. It extracts up to three entries per show, strips HTML from excerpts and skips duplicate audio entries. Feed downloads are limited to 16 MiB each.
-- [scripts/build_pages.py](../scripts/build_pages.py) renders a fresh temporary Hugo source tree. No feed caches, transcripts, API exports, secret files or previous project outputs are used.
-- [scripts/check_pages.py](../scripts/check_pages.py) checks the page set, sitemap, metadata, structured data, internal links and audio counts before the upload. A build with fewer than ten playable shows fails to protect the last good deployment from a widespread upstream outage.
+- [scripts/build_pages.py](../scripts/build_pages.py) renders a fresh temporary Hugo source tree. It copies only the listed Podrin partials, the Swedish translations, two SVGs, CSS and JavaScript from `site/`. No feed caches, transcripts, API exports, secret files or previous project outputs are used.
+- [scripts/check_pages.py](../scripts/check_pages.py) checks the page set, sitemap, metadata, structured data, internal links, search index, player controls, artwork and audio sources before the upload. A build with fewer than ten playable shows fails to protect the last good deployment from a widespread upstream outage.
 - The deployment job receives the validated Pages artifact. It is the only Pages job with permission to deploy. No repository write permission is needed.
 
 Show pages are part of a moving chart. A show that leaves the chart disappears on the next deployment. The custom 404 page links back to the current chart.
@@ -53,4 +59,4 @@ Show pages are part of a moving chart. A show that leaves the chart disappears o
 | No audio | Publishers can restrict hosting or remove an episode. Use the Apple Podcasts link on the show page. |
 | No Pages deployment | Verify the Pages source, the workflow run and the `github-pages` environment rules. |
 
-The sitemap includes the two project introductions, the chart and the current show pages. Every indexable page has a canonical URL. The two introductions reference each other with `hreflang`. A project-level `robots.txt` is published for standalone hosting. On GitHub project sites, crawlers read the file at the host root. Use the absolute [sitemap URL](https://caripson.github.io/EchoPress-OSS/sitemap.xml) when submitting this site to a search engine.
+The sitemap includes the two project introductions, the demo homepage, the chart, categories and the current show pages. Every indexable page has a canonical URL. The two introductions reference each other with `hreflang`. A project-level `robots.txt` is published for standalone hosting. On GitHub project sites, crawlers read the file at the host root. Use the absolute [sitemap URL](https://caripson.github.io/EchoPress-OSS/sitemap.xml) when submitting this site to a search engine.

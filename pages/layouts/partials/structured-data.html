@@ -6,11 +6,18 @@
     "license" (print site.Params.repository "/blob/main/LICENSE") "image" ("images/echopress.webp" | absURL)) -}}
 {{- else if .IsSection -}}
   {{- $items := slice -}}
-  {{- range $index, $show := .RegularPages.ByWeight -}}
-    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "item"
-      (dict "@type" "PodcastSeries" "@id" (print $show.Permalink "#series") "url" $show.Permalink "name" $show.Title)) -}}
+  {{- $pages := (site.GetPage "/demo").RegularPages.ByWeight -}}
+  {{- if eq .Params.view "home" }}{{ $pages = first 12 $pages }}{{ end -}}
+  {{- if eq .Params.view "genres" }}{{ $pages = .Sections.ByWeight }}{{ end -}}
+  {{- if eq .Params.view "genre" }}{{ $pages = where $pages "Params.genre" .Params.genre }}{{ end -}}
+  {{- range $index, $show := $pages -}}
+    {{- $item := dict "@type" "PodcastSeries" "@id" (print $show.Permalink "#series") "url" $show.Permalink "name" $show.Title -}}
+    {{- if $show.IsSection -}}
+      {{- $item = dict "@type" "CollectionPage" "url" $show.Permalink "name" $show.Params.genre -}}
+    {{- end -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $index 1) "item" $item) -}}
   {{- end -}}
-  {{- $entity = merge $entity (dict "@type" "CollectionPage" "name" "Svenska poddtoppen"
+  {{- $entity = merge $entity (dict "@type" "CollectionPage" "name" .Title
     "mainEntity" (dict "@type" "ItemList" "numberOfItems" (len $items) "itemListElement" $items)) -}}
 {{- else -}}
   {{- $id := print .Permalink "#series" -}}

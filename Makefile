@@ -320,9 +320,12 @@ linkcheck:
 build-all: pages build linkcheck
 
 # Isolated GitHub Pages build. Does not read the generated multisite directory.
-.PHONY: demo demo-preview
+.PHONY: demo demo-preview test-player
 DEMO_PORT ?= 1314
 PAGES_BASE_URL ?= http://127.0.0.1:$(DEMO_PORT)/
+
+test-player:
+	$(PY) -m pytest -q tests/scripts/podrin_browser.py
 
 demo:
 	HUGO="$(HUGO)" $(PY) -m scripts.build_pages --base-url "$(PAGES_BASE_URL)"

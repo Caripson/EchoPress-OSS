@@ -1,35 +1,80 @@
 {{ define "main" }}
-{{- $shows := .RegularPages.ByWeight -}}
-{{- $count := 0 -}}
-{{- $genres := slice -}}
-{{- range $shows -}}
-  {{- $count = add $count (len .Params.episodes) -}}
-  {{- $genres = $genres | append .Params.genre -}}
-{{- end -}}
-<div class="wrap chart">
-  <p class="eyebrow"><span class="dot"></span>EchoPress demo</p>
-  <h1>Svenska poddtoppen</h1>
-  <p class="lead">{{ len $shows }} poddar och {{ $count }} avsnitt från veckans topplista. Välj en podd för att lyssna.</p>
-  <div class="filters" hidden>
-    <label class="query">{{ partial "icon.html" "search" }}<input type="search" aria-label="Sök efter podd eller utgivare" placeholder="Sök efter podd eller utgivare" autocomplete="off"></label>
-    <label class="genre"><select aria-label="Filtrera efter genre">
-      <option value="">Alla genrer</option>
-      {{ range sort (uniq $genres) }}<option>{{ . }}</option>{{ end }}
-    </select>{{ partial "icon.html" "down" }}</label>
-    <output aria-live="polite"></output>
-  </div>
-  <section aria-labelledby="shows">
-    <h2 class="sr-only" id="shows">Poddar</h2>
-    <ol class="cards">
-      {{ range $index, $show := $shows }}
-        {{ partial "card.html" (dict "show" $show "lazy" (ge $index 5)) }}
-      {{ end }}
-    </ol>
-    <div class="empty" hidden>
-      <p>Ingen podd matchar din sökning.</p>
-      <button class="text-link" type="button">Rensa filtren {{ partial "icon.html" "arrow" }}</button>
+{{- $shows := (site.GetPage "/demo").RegularPages.ByWeight -}}
+{{- $view := .Params.view -}}
+{{ if in (slice "home" "charts") $view }}
+  {{- $mosaic := slice -}}
+  {{- range $shows -}}
+    {{- $mosaic = $mosaic | append (dict "artworkUrl" (partial "podrin-art.html" (dict "show" . "size" 100))) -}}
+  {{- end -}}
+  <h1 class="sr-only">{{ if eq $view "home" }}{{ i18n "mosaic_title" }}{{ else }}{{ i18n "charts_mosaic_title" }}{{ end }}</h1>
+  <section class="home-hero">
+    <div class="bg">
+      <div class="wrap">
+        {{ if eq $view "home" }}
+          {{ partial "home-mosaic.html" $mosaic }}
+          <p class="kicker">Hitta din nästa favoritpodd. Vi samlar Sveriges populäraste poddar och uppdaterar listan varje vecka.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{{ "demo/charts/" | relURL }}">Utforska topp {{ len $shows }}</a>
+            <a class="btn btn-secondary" href="{{ "demo/genres/" | relURL }}">{{ i18n "categories" }}</a>
+          </div>
+        {{ else }}
+          {{ partial "charts-mosaic.html" $mosaic }}
+          <p class="kicker">Veckans {{ len $shows }} populäraste poddar på Apple Podcasts i Sverige.</p>
+        {{ end }}
+      </div>
     </div>
   </section>
-  <p class="chart-note">Källa <a href="https://podcasts.apple.com/se/charts">Apple Podcasts</a> och utgivarnas RSS-flöden. Uppdaterad <time datetime="{{ site.Data.chart.updated }}">{{ time.Format "2006-01-02" site.Data.chart.updated }}</time>. Listan visar upp till 20 poddar med spelbara avsnitt.</p>
-</div>
+{{ end }}
+{{ if eq $view "home" }}
+  <section class="section">
+    <h2 class="section-title">{{ i18n "home_top_headline" }}</h2>
+    <p class="section-sub">Veckans topplista från Apple Podcasts i Sverige.</p>
+    {{ partial "podrin-tiles.html" (dict "shows" (first 12 $shows)) }}
+    <p class="section-sub"><a href="{{ "demo/charts/" | relURL }}">{{ i18n "view_all_charts" }}</a></p>
+  </section>
+  <section class="section">
+    <h2 class="section-title">{{ i18n "home_recent_headline" }}</h2>
+    <p class="section-sub">De senaste avsnitten från poddarna på topplistan.</p>
+    {{ partial "podrin-tiles.html" (dict "shows" (first 12 (partial "podrin-recent.html" .)) "recent" true "lazy" true) }}
+  </section>
+  {{ range (site.GetPage "/demo/genres").Sections.ByWeight }}
+    {{ $pods := where $shows "Params.genre" .Params.genre }}
+    {{ if gt (len $pods) 1 }}
+      <section class="section">
+        <h2 class="section-title">{{ .Params.genre }}</h2>
+        {{ partial "podrin-tiles.html" (dict "shows" (first 8 $pods) "lazy" true) }}
+        <p class="section-sub"><a href="{{ .RelPermalink }}">Visa alla inom {{ lower .Params.genre }} →</a></p>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ else if eq $view "charts" }}
+  {{ partial "podrin-charts.html" $shows }}
+{{ else if eq $view "genres" }}
+  <div class="page-head">
+    <h1>{{ i18n "categories" }}</h1>
+    <div class="meta">{{ i18n "explore_by_category" }}</div>
+  </div>
+  <div class="tile-grid">
+    {{ range .Sections.ByWeight }}
+      {{ $pods := where $shows "Params.genre" .Params.genre }}
+      <a class="cover-item" href="{{ .RelPermalink }}">
+        <div class="mini-covers" aria-hidden="true">
+          {{ range first 8 $pods }}
+            <img src="{{ partial "podrin-art.html" (dict "show" . "size" 100) }}" width="100" height="100" alt="" loading="lazy" decoding="async">
+          {{ end }}
+        </div>
+        <span class="cap">{{ .Params.genre }}</span>
+        <span class="cap2">{{ i18n "podcasts_label" }} <span class="badge">{{ len $pods }}</span></span>
+      </a>
+    {{ end }}
+  </div>
+{{ else }}
+  {{ $pods := where $shows "Params.genre" .Params.genre }}
+  <div class="page-head">
+    <div class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">{{ i18n "categories" }}</a> · {{ .Params.genre }}</div>
+    <h1>{{ .Params.genre }}</h1>
+    <div class="meta">{{ len $pods }} {{ if eq (len $pods) 1 }}podd{{ else }}poddar{{ end }} på veckans topplista</div>
+  </div>
+  {{ partial "podrin-tiles.html" (dict "shows" $pods) }}
+{{ end }}
 {{ end }}

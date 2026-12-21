@@ -6,7 +6,7 @@ The [MIT license](LICENSE) covers the original EchoPress source and documentatio
 
 - The example multisite theme bundles [Klaro 0.7.21](https://github.com/kiprotect/klaro/tree/v0.7.21). See its [BSD 3-Clause license](site/static/klaro/LICENSE). Tag Manager is off by default.
 - [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) and [DM Sans](https://fontsource.org/fonts/dm-sans) are served locally as Latin variable WOFF2 fonts. Both use the SIL Open Font License 1.1. The [Bricolage Grotesque notice](pages/static/fonts/bricolage-grotesque-OFL.txt) and [DM Sans notice](pages/static/fonts/dm-sans-OFL.txt) accompany the files.
-- The [microphone illustration](pages/static/images/echopress.webp) was generated for this project with OpenAI ImageGen. The [social preview](pages/static/images/social.jpg) is a render of the project page.
+- The [microphone illustration](pages/static/images/echopress.webp) was generated for this project with OpenAI ImageGen. The [social preview](pages/static/images/social.jpg) is a render of the project page. The [Podrin preview](pages/static/images/podrin.jpg) uses the theme’s logo and gradient lettering without publisher artwork.
 
 ## Podcast content
 

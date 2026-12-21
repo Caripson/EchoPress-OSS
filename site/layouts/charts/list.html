@@ -2,55 +2,13 @@
   {{/* Country from page params or site language params; default 'se' */}}
   {{ $country := (or .Params.country .Site.Language.Params.country "se") }}
   {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
-  {{ $keys := slice }}
-  {{ range $k, $_ := .Site.Data.charts }}
-    {{ $keys = $keys | append $k }}
-  {{ end }}
-  {{ warnf "charts country=%s data keys=%v" $country $keys }}
   {{ $data := index .Site.Data.charts $country }}
 
   {{/* Hero like homepage, without buttons */}}
   <section class="home-hero">
     <div class="bg">
       <div class="wrap">
-        {{ $cols := 24 }}
-        {{ $rows := 6 }}
-        {{ $tile := div 1000 $cols }}
-        {{ $fs := 140 }}
-        {{ if eq .Site.Language.Lang "fi" }}{{ $fs = 132 }}{{ end }}
-        <svg class="mosaic-logo" viewBox="0 0 1000 240" role="img" aria-label="{{ i18n "charts_mosaic_title" }}" xmlns:xlink="http://www.w3.org/1999/xlink">
-          <defs>
-            <clipPath id="logoClipCharts" clipPathUnits="userSpaceOnUse">
-              <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="mosaic-text" font-size="{{ $fs }}">{{ i18n "charts_mosaic_title" }}</text>
-            </clipPath>
-          </defs>
-          <g clip-path="url(#logoClipCharts)">
-            <defs>
-              <linearGradient id="mosaicFallbackCharts" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0ea5e9" />
-                <stop offset="100%" stop-color="#6366f1" />
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="1000" height="240" fill="url(#mosaicFallbackCharts)" opacity="0.35" />
-          </g>
-          {{ if and $data (gt (len $data.podcasts) 0) }}
-            <g clip-path="url(#logoClipCharts)" class="mosaic-shadow">
-              {{ $podcastCount := len $data.podcasts }}
-              {{ range $i := seq 0 (sub (mul $cols $rows) 1) }}
-                {{ $p := index $data.podcasts (mod $i $podcastCount) }}
-                {{ $img := (or $p.artworkUrl $p.artworkUrl100) }}
-                {{ $imgSmall := (cond (gt (len (findRE "\\d{2,4}x\\d{2,4}" $img)) 0) (replaceRE "\\d{2,4}x\\d{2,4}" "100x100" $img) $img) }}
-                {{ $x := mul (mod $i $cols) $tile }}
-                {{ $y := mul (div $i $cols) $tile }}
-                {{ if $img }}
-                  <image href="{{ $imgSmall }}" xlink:href="{{ $imgSmall }}" x="{{ $x }}" y="{{ $y }}" width="{{ $tile }}" height="{{ $tile }}" preserveAspectRatio="xMidYMid slice" />
-                {{ end }}
-              {{ end }}
-              <rect x="0" y="0" width="1000" height="240" fill="#000" opacity="0.15" />
-            </g>
-          {{ end }}
-          <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="mosaic-text mosaic-outline" font-size="{{ $fs }}">{{ i18n "charts_mosaic_title" }}</text>
-        </svg>
+        {{ partial "charts-mosaic.html" (and $data $data.podcasts | default (slice)) }}
         <p class="kicker">{{ i18n "charts_kicker" }}</p>
       </div>
     </div>

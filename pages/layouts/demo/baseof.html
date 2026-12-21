@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="podrin-demo{{ if eq .Params.view "home" }} is-home{{ end }}">
+    <a class="skip-demo" href="#main">Hoppa till innehållet</a>
+    {{ partial "podrin-header.html" (dict
+      "home" ("demo/" | relURL) "title" "Podrin" "logo" ("demo/assets/logo.svg" | relURL)
+      "charts" ("demo/charts/" | relURL) "genres" ("demo/genres/" | relURL)
+      "menuLabel" "Meny" "countryMenu" (partial "podrin-country.html" .)) }}
+    <main class="container" id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "podrin-footer.html" . }}
+    {{ if .Params.episodes }}{{ partial "full-player.html" . }}{{ end }}
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    {{- $index := slice -}}
+    {{- range (site.GetPage "/demo").RegularPages.ByWeight -}}
+      {{- $art := partial "podrin-art.html" (dict "show" . "size" 100) -}}
+      {{- $index = $index | append (dict "name" .Title "artistName" .Params.artist "url" .RelPermalink "artworkUrl100" $art) -}}
+    {{- end -}}
+    <script type="application/json" id="podrin-index">{{ $index | jsonify | safeJS }}</script>
+  </body>
+</html>
