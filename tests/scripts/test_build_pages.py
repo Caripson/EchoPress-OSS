@@ -130,6 +130,15 @@ def test_image_variants_keep_original_and_have_local_fallback(source, shows):
     player = next(img for img in pod.tags["img"] if img.get("class") == "player-cover")
     assert player["src"] == original.replace(".png", ".webp")
     assert any(
+        img.get("fetchpriority") == "high" and img.get("src") == player["src"]
+        for img in pod.tags["img"]
+    )
+    demo = _Document(output / "demo/index.html")
+    tile = next(img for img in demo.tags["img"] if img.get("data-original") == original)
+    for size in (200, 320, 400):
+        assert f"/{size}x{size}bb.webp {size}w" in tile["srcset"]
+    assert "50vw" in tile["sizes"]
+    assert any(
         tag.get("property") == "og:image" and tag["content"] == original for tag in pod.tags["meta"]
     )
     assert cover["data-original"] == original

@@ -89,7 +89,24 @@ def test_podrin_player(browser, mobile, source, shows, silence):
         fallback = BASE + "demo/assets/favicon.svg"
         expect(page.locator(".player-cover")).to_have_js_property("src", fallback)
         assert not media
-        audio.evaluate("audio => { audio.muted = true }")
+        mute = page.locator(".mute-btn")
+        expect(mute.locator(".icon-vol")).to_be_visible()
+        expect(mute.locator(".icon-muted")).to_be_hidden()
+        if not mobile:
+            page.locator(".vol-range").fill("0.4")
+        activate(".mute-btn")
+        expect(audio).to_have_js_property("muted", True)
+        expect(mute).to_have_attribute("aria-pressed", "true")
+        expect(mute.locator(".icon-vol")).to_be_hidden()
+        expect(mute.locator(".icon-muted")).to_be_visible()
+        if not mobile:
+            page.keyboard.press("m")
+            expect(audio).to_have_js_property("muted", False)
+            expect(page.locator(".vol-range")).to_have_value("0.4")
+            page.locator(".vol-range").fill("0")
+            activate(".mute-btn")
+            expect(audio).to_have_js_property("volume", 0.4)
+            activate(".mute-btn")
         # Pausing while the first play() promise is pending should not show an error.
         page.locator("#ep-player .player-btn").evaluate("btn => { btn.click(); btn.click() }")
         expect(audio).to_have_js_property("paused", True)
@@ -97,6 +114,7 @@ def test_podrin_player(browser, mobile, source, shows, silence):
         activate("#ep-player .player-btn")
         expect(audio).to_have_js_property("duration", 40)
         expect(page.locator(".row-play").first).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#ep-player .player-btn")).to_have_accessible_name("Pausa")
         assert media[0] == "/a.mp3"
         activate("#ep-player .player-btn")
         expect(audio).to_have_js_property("paused", True)
@@ -119,6 +137,7 @@ def test_podrin_player(browser, mobile, source, shows, silence):
             expect(page.locator(selector)).to_be_in_viewport(ratio=0.98)
         activate("#fp-play")
         expect(audio).to_have_js_property("paused", True)
+        expect(page.locator("#fp-play")).to_have_accessible_name("Spela")
         activate("#fp-speed")
         expect(audio).to_have_js_property("playbackRate", 1.25)
         activate(".full-player-close")

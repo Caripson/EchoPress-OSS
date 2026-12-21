@@ -121,6 +121,15 @@ other = "Friske afsnit fra hele podcastuniverset – altid opdateret."
 [latest_episodes]
 other = "Seneste episoder"
 
+[play]
+other = "Afspil"
+
+[pause]
+other = "Sæt på pause"
+
+[mute]
+other = "Slå lyd fra"
+
 [playback_speed]
 other = "Afspilningshastighed"
 

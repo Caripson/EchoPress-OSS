@@ -149,6 +149,15 @@ other = "Fresh episodes from across podcasts — always up to date."
 [latest_episodes]
 other = "Latest episodes"
 
+[play]
+other = "Play"
+
+[pause]
+other = "Pause"
+
+[mute]
+other = "Mute"
+
 [playback_speed]
 other = "Playback speed"
 

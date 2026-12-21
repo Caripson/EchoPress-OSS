@@ -1343,6 +1343,7 @@ path.mosaic-outline { stroke-width: 3.5px; }
   opacity: 0.35;
   cursor: not-allowed;
 }
+.mute-btn:not(.is-muted) .icon-muted, .mute-btn.is-muted .icon-vol { display: none; }
 .player-btn .icon-pause { display: none; }
 .player-btn.is-playing .icon-play { display: none; }
 .player-btn.is-playing .icon-pause { display: block; }

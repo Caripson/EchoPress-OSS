@@ -121,6 +121,15 @@ other = "Ferske episoder fra hele podkastuniverset – alltid oppdatert."
 [latest_episodes]
 other = "Siste episoder"
 
+[play]
+other = "Spill av"
+
+[pause]
+other = "Pause"
+
+[mute]
+other = "Demp lyd"
+
 [playback_speed]
 other = "Avspillingshastighet"
 

@@ -181,7 +181,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const setBtnState = () => {
       if (!(btn && audio)) return;
-      btn.classList.toggle('is-playing', !audio.paused && !audio.ended);
+      const playing = !audio.paused && !audio.ended;
+      for (const control of [btn, document.getElementById('fp-play')]) {
+        if (!control) continue;
+        control.classList.toggle('is-playing', playing);
+        control.setAttribute('aria-label', playing ? btn.dataset.pause : btn.dataset.play);
+      }
     };
     const setDurationText = (duration) => {
       const value = duration || '0:00';
@@ -358,41 +363,32 @@ document.addEventListener('DOMContentLoaded', () => {
       if (fwd) fwd.addEventListener('click', () => seekBy(15));
     }
 
-    // Volume & mute controls
-    if (audio && vol) {
-      try { vol.value = String(audio.volume || 1); } catch {}
-      const applyMuteState = () => {
-        if (muteBtn) {
-          if (audio.muted || (audio.volume === 0)) muteBtn.classList.add('is-muted');
-          else muteBtn.classList.remove('is-muted');
-        }
+    // Keep the mute icon, slider and keyboard shortcut in sync.
+    if (audio) {
+      let lastVolume = audio.volume || 1;
+      const syncVolume = () => {
+        if (audio.volume > 0) lastVolume = audio.volume;
+        const muted = audio.muted || audio.volume === 0;
+        muteBtn?.classList.toggle('is-muted', muted);
+        muteBtn?.setAttribute('aria-pressed', String(muted));
+        if (vol) vol.value = String(muted ? 0 : audio.volume);
       };
-      vol.addEventListener('input', () => {
-        const v = parseFloat(vol.value);
-        if (!Number.isNaN(v)) {
-          audio.volume = Math.max(0, Math.min(1, v));
-          if (audio.volume === 0) audio.muted = true; else if (audio.muted) audio.muted = false;
-          applyMuteState();
-        }
+      vol?.addEventListener('input', () => {
+        audio.volume = vol.valueAsNumber;
+        audio.muted = audio.volume === 0;
+        syncVolume();
       });
-      audio.addEventListener('volumechange', () => {
-        if (typeof audio.volume === 'number' && !Number.isNaN(audio.volume)) {
-          vol.value = String(audio.volume);
-        }
-        applyMuteState();
-      });
-    }
-    if (audio && muteBtn) {
-      muteBtn.addEventListener('click', () => {
-        audio.muted = !audio.muted;
-        if (audio.muted) {
-          if (vol) vol.value = '0';
+      muteBtn?.addEventListener('click', () => {
+        if (audio.volume === 0) {
+          audio.volume = lastVolume;
+          audio.muted = false;
         } else {
-          if (vol && parseFloat(vol.value) === 0) { vol.value = '0.5'; audio.volume = 0.5; }
+          audio.muted = !audio.muted;
         }
-        muteBtn.classList.toggle('is-muted', audio.muted || (audio.volume === 0));
+        syncVolume();
       });
-      muteBtn.classList.toggle('is-muted', audio.muted || (audio.volume === 0));
+      audio.addEventListener('volumechange', syncVolume);
+      syncVolume();
     }
 
     // Playback speed popover
@@ -476,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!audio || !getAudioSrc()) return;
       const active = document.activeElement;
       const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
-      if (isInput) return;
+      if (isInput || e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.body.classList.contains('search-open')) return;
 
       switch (e.key) {
@@ -500,10 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
           break;
         case 'm':
         case 'M':
-          if (!isInput) {
-            audio.muted = !audio.muted;
-            if (muteBtn) muteBtn.classList.toggle('is-muted', audio.muted);
-          }
+          if (!e.repeat) muteBtn?.click();
           break;
       }
     });
@@ -831,7 +824,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fpDur) fpDur.textContent = bar.querySelector('.t-duration-inline')?.textContent || '0:00';
     if (fpFill) fpFill.style.width = bar.querySelector('.progress-fill')?.style.width || '0%';
     if (fpPod && podEl) fpPod.textContent = podEl.textContent || '';
-    if (fpPlay && audio) fpPlay.classList.toggle('is-playing', !audio.paused && !audio.ended);
     if (fpSpeedLabel && audio) fpSpeedLabel.textContent = `${String(audio.playbackRate).replace(/\.0$/, '')}x`;
   };
 
@@ -903,7 +895,6 @@ document.addEventListener('DOMContentLoaded', () => {
           if (fpCur) fpCur.textContent = fmtTime(audio.currentTime);
           if (fpDur) fpDur.textContent = fmtTime(audio.duration);
         }
-        fpPlay && fpPlay.classList.toggle('is-playing', !audio.paused && !audio.ended);
       };
       audio.addEventListener('timeupdate', updateFp);
       audio.addEventListener('loadedmetadata', updateFp);

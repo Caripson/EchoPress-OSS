@@ -13,6 +13,7 @@ for (const cover of document.querySelectorAll("img[data-fallback]")) {
     }
   };
   const fallback = () => {
+    cover.removeAttribute("srcset");
     if (cover.dataset.original) {
       cover.addEventListener("error", () => updateCover(cover.dataset.fallback), { once: true });
       updateCover(cover.dataset.original);

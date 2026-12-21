@@ -126,6 +126,15 @@ other = "Podden och tillhörande omslagsbild på den här sidan tillhör {{ .Aut
 [latest_episodes]
 other = "Senaste avsnitten"
 
+[play]
+other = "Spela"
+
+[pause]
+other = "Pausa"
+
+[mute]
+other = "Ljud av"
+
 [playback_speed]
 other = "Uppspelningshastighet"
 

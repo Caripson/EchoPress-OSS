@@ -121,6 +121,15 @@ other = "Tuoreita jaksoja kaikista podcasteista – aina ajan tasalla."
 [latest_episodes]
 other = "Viimeisimmät jaksot"
 
+[play]
+other = "Toista"
+
+[pause]
+other = "Keskeytä"
+
+[mute]
+other = "Mykistä"
+
 [playback_speed]
 other = "Toistonopeus"
 
