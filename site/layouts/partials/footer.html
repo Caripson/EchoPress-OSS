@@ -17,6 +17,7 @@
         <a href="{{ "/genres/" | relURL }}">{{ i18n "categories" }}</a>
       </nav>
       {{ $lang := .Site.Language.Lang }}
+      {{ if .Site.GetPage "/pages/om" }}
       {{ $aboutSlug := (cond (eq $lang "se") "om" "about") }}
       {{ $contactSlug := (cond (eq $lang "se") "kontakt" "contact") }}
       {{ $adSlug := (cond (eq $lang "se") "annons-samarbete" "advertising-partnerships") }}
@@ -31,6 +32,7 @@
         <a href="{{ (print "/pages/" $adSlug "/") | relURL }}">{{ i18n "footer_ad" }}</a>
         <a href="{{ (print "/pages/" $sourcesSlug "/") | relURL }}">{{ i18n "footer_sources" }}</a>
       </nav>
+      {{ end }}
     </div>
   </div>
   <div class="site-footer--legal">
@@ -39,13 +41,14 @@
       <div class="legal-right">
         {{ if .Site.Language.Params.gtm_id }}
         <a href="#cookies" onclick="if(window.klaro){klaro.show();} return false;">{{ i18n "cookie_settings" }}</a>
-        <span aria-hidden="true">·</span>
         {{ end }}
+        {{ if .Site.GetPage "/pages/cookies" }}
         <a href="{{ "/pages/cookies/" | relURL }}">Cookies</a>
         <span aria-hidden="true">·</span>
         <a href="{{ "/pages/privacy-policy/" | relURL }}">Privacy Policy</a>
         <span aria-hidden="true">·</span>
         <a href="{{ "/pages/terms-of-use/" | relURL }}">Terms of Use</a>
+        {{ end }}
       </div>
     </div>
   </div>

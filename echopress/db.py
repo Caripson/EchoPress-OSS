@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 from typing import Iterable, Optional
 
-# DB usage is opt-in and only enabled when a --db PATH is provided via CLI.
+# Legacy SQLite access is opt-in for Python callers. The CLI uses the file archive.
 _ENABLED: bool = False
 _DB_FILE: Optional[Path] = None
 
@@ -25,7 +25,7 @@ def is_enabled() -> bool:
 @contextmanager
 def connect() -> Iterable[sqlite3.Connection]:
     if not is_enabled():
-        raise RuntimeError("Database not enabled. Pass --db PATH to enable.")
+        raise RuntimeError("Database not enabled. Call enable_db(path) before connecting.")
     assert _DB_FILE is not None
     con = sqlite3.connect(str(_DB_FILE), timeout=60.0)
     try:

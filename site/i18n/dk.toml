@@ -249,3 +249,36 @@ other = "Aktuel"
 
 [open_country]
 other = "Åbn"
+
+[menu]
+other = "Menu"
+
+[player]
+other = "Afspiller"
+
+[player_controls]
+other = "Afspillerknapper"
+
+[seek_back]
+other = "15 sekunder tilbage"
+
+[seek_forward]
+other = "15 sekunder frem"
+
+[volume]
+other = "Lydstyrke"
+
+[expand_player]
+other = "Åbn afspiller i fuld skærm"
+
+[minimize_player]
+other = "Minimer afspiller"
+
+[playback_error]
+other = "Afsnittet kunne ikke afspilles."
+
+[retry]
+other = "Prøv igen"
+
+[empty_search]
+other = "Ingen podcasts eller udgivere matcher din søgning."

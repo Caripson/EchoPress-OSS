@@ -44,6 +44,8 @@ def generate_podcast_pages(
 
     for jf in sorted(data_dir.glob("*.json")):
         data = json.loads(jf.read_text(encoding="utf-8"))
+        if (data.get("country") or "se") != country:
+            continue
         podcast = data.get("podcast", {})
         pod_id = str(podcast.get("id", ""))
         if allowed_ids is not None and pod_id not in allowed_ids:

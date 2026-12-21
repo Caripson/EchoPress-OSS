@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
+<html lang="{{ .Site.Language.LanguageCode | default .Site.Language.Lang }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +16,7 @@
     <link rel="icon" href="{{ "/favicon.svg" | relURL }}" type="image/svg+xml"/>
     <link rel="icon" href="{{ "/favicon.ico" | relURL }}" sizes="any"/>
     <link rel="apple-touch-icon" href="{{ "/favicon.svg" | relURL }}"/>
-    <script src="{{ "/js/site.js?v=20260630-redesign" | relURL }}" defer></script>
+    <script src="{{ "/js/site.js?v=20261221-multisite" | relURL }}" defer></script>
     {{/* Dynamic brand CSS variables from params (fallbacks included) */}}
     <style>
       :root{
@@ -24,6 +24,10 @@
         --brand-secondary: {{ default "#6366f1" .Site.Params.brandSecondary }};
       }
     </style>
+    {{ with resources.Get "theme.css" }}
+      {{ $style := . | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    {{ end }}
 
     {{- with .Site.Language.Params.gtm_id -}}
     <script>
@@ -71,7 +75,11 @@
       "charts" ("/charts/" | relURL) "genres" ("/genres/" | relURL)
       "countryMenu" (partial "country-switch.html" .)) }}
     <main class="container">
-      {{ block "main" . }}{{ end }}
+      {{ if and .IsHome (templates.Exists "partials/theme/home.html") }}
+        {{ partial "theme/home.html" . }}
+      {{ else }}
+        {{ block "main" . }}{{ end }}
+      {{ end }}
     </main>
     {{ partial "footer.html" . }}
 

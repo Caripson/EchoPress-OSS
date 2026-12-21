@@ -1,6 +1,5 @@
 baseURL = "http://localhost:8000/"
 # Multihost gör det möjligt att bygga flera språk/domäner samtidigt
-# Lämna på true även om endast sv är aktiv nu
 multihost = true
 title = "PODRIN"
 languageCode = "sv-SE"
@@ -11,8 +10,7 @@ removePathAccents = true
 # Avoid loading legacy/generated files that are deployed outside Hugo or no longer rendered.
 ignoreFiles = [
   "^data/rss/.*$",
-  "^content/[0-9]+/.*$",
-  "^static/api/.*$"
+  "^content/[0-9]+/.*$"
 ]
 
 [pagination]
@@ -22,7 +20,7 @@ pagerSize = 10
 site_name = "Podrin"
 publisher = "Podrin Media"
 twitter = "@PODRIN"
-defaultImage = "/images/cover.jpg"
+defaultImage = "/logo.svg"
 countries = ["se", "us", "dk", "no", "fi"]
 country = "se"
 featured_genres = ["Society & Culture", "Comedy", "True Crime", "News", "Business"]
@@ -222,3 +220,34 @@ author = "authors"
 [sitemap]
 changefreq = "daily"
 priority = 0.5
+
+# Keep a shared static directory and mount only the current market’s API.
+[[module.mounts]]
+source = "static"
+target = "static"
+excludeFiles = ["api/**"]
+
+[[module.mounts]]
+source = "static/api/se"
+target = "static/api/se"
+lang = "se"
+
+[[module.mounts]]
+source = "static/api/us"
+target = "static/api/us"
+lang = "us"
+
+[[module.mounts]]
+source = "static/api/dk"
+target = "static/api/dk"
+lang = "dk"
+
+[[module.mounts]]
+source = "static/api/no"
+target = "static/api/no"
+lang = "no"
+
+[[module.mounts]]
+source = "static/api/fi"
+target = "static/api/fi"
+lang = "fi"

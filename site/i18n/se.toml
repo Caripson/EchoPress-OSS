@@ -277,3 +277,36 @@ other = "Aktuell"
 
 [open_country]
 other = "Öppna"
+
+[menu]
+other = "Meny"
+
+[player]
+other = "Spelare"
+
+[player_controls]
+other = "Spelarkontroller"
+
+[seek_back]
+other = "Backa 15 sekunder"
+
+[seek_forward]
+other = "Framåt 15 sekunder"
+
+[volume]
+other = "Volym"
+
+[expand_player]
+other = "Öppna fullskärmsspelare"
+
+[minimize_player]
+other = "Minimera spelare"
+
+[playback_error]
+other = "Det gick inte att spela upp avsnittet."
+
+[retry]
+other = "Försök igen"
+
+[empty_search]
+other = "Ingen podd eller utgivare matchar sökningen."

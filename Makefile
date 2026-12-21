@@ -2,6 +2,8 @@
 
 PY ?= python3
 HUGO ?= hugo
+THEME ?=
+THEME_ARGS = $(if $(THEME),--theme "$(THEME)",)
 comma := ,
 HUGO_SERVER_BIND ?= 127.0.0.1
 HUGO_SERVER_PORT ?= 1313
@@ -39,12 +41,12 @@ HUGO_BUILD_OK ?= 1
 HUGO_BUILD_SECONDS ?= 0
 
 dev:
-	@$(HUGO) -s site -D $(if $(BASEURL),--baseURL $(BASEURL),)
+	@$(HUGO) -s site $(THEME_ARGS) -D $(if $(BASEURL),--baseURL $(BASEURL),)
 
 build:
 	@echo "Normalizing RSS XML encodings to UTF-8..."
 	@$(PY) scripts/normalize_xml_utf8.py
-	$(HUGO) -s site \
+	$(HUGO) -s site $(THEME_ARGS) \
 		$(if $(BASEURL),--baseURL $(BASEURL),) \
 		--minify \
 		$(HUGO_ARGS)
@@ -52,14 +54,14 @@ build:
 build-dev:
 	@echo "Normalizing RSS XML encodings to UTF-8..."
 	@$(PY) scripts/normalize_xml_utf8.py
-	$(HUGO) -s site \
+	$(HUGO) -s site $(THEME_ARGS) \
 		$(if $(BASEURL),--baseURL $(BASEURL),) \
 		$(HUGO_ARGS)
 
 hugo-server:
 	$(HUGO_SERVER_PREPARE)
 	HUGO_FAST=$(HUGO_FAST) $(HUGO) -s $(HUGO_SERVER_SOURCE) server \
-		$(HUGO_SERVER_CONFIG_ARGS) \
+		$(HUGO_SERVER_CONFIG_ARGS) $(THEME_ARGS) \
 		--minify \
 		--bind $(HUGO_SERVER_BIND) \
 		--port $(HUGO_SERVER_PORT) \
@@ -259,7 +261,7 @@ pages-from-chart-update: genrepages-from-chart-update podpages-from-chart-update
 content: archive-update current-export api-export pages
 
 content-all:
-	@for site in $(COUNTRIES); do \
+	@set -e; for site in $(COUNTRIES); do \
 		echo "==> Generating content for $$site"; \
 		$(MAKE) content SITE=$$site COUNTRY=$$site CHART_LIMIT=$(CHART_LIMIT) GENRE_LIMIT=$(GENRE_LIMIT) PER_PODCAST=$(PER_PODCAST) BATCH_LIMIT=$(BATCH_LIMIT); \
 	done
@@ -318,6 +320,18 @@ linkcheck:
 	python3 scripts/link_check.py
 
 build-all: pages build linkcheck
+
+# Offline sample with five hosts and synthetic feeds. Keep it separate from real data.
+.PHONY: multisite-example multisite-preview
+MULTISITE_PORT ?= 1320
+
+multisite-example:
+	HUGO="$(HUGO)" $(PY) -m scripts.multisite_example $(THEME_ARGS)
+
+multisite-preview: multisite-example
+	$(HUGO) -s build/multisite-example/site server $(THEME_ARGS) \
+		--themesDir "$(CURDIR)/site/themes" \
+		--bind 127.0.0.1 --port $(MULTISITE_PORT) --disableFastRender
 
 # Isolated GitHub Pages build. Does not read the generated multisite directory.
 .PHONY: demo demo-preview test-player

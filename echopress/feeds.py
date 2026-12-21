@@ -32,7 +32,7 @@ from .scheduler import schedule_next_check
 from .site_archive import record_feed_payload, write_global_feed_state
 from .site_archive import global_episodes_dir, podcast_sites, site_membership
 from .site_archive import sync_current_site_to_new_archive, sync_legacy_canonical_to_new_archive
-from .utils import ascii_slug, dump_json, sanitize_html, slugify
+from .utils import ascii_slug, dump_json, episode_data_path, sanitize_html, slugify
 
 ITUNES_NS = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}"
@@ -837,7 +837,7 @@ def update_feeds_from_charts(
             state = read_feed_state(podcast_uid)
             next_check = _parse_timestamp(state.get("next_check_at"))
             json_slug = slugify(f"{name}-{pod_id}")
-            json_path = out_dir / f"{json_slug}.json"
+            json_path = episode_data_path(out_dir, json_slug, country)
             can_skip = False
             if next_check and next_check > datetime.now(timezone.utc) and xml_path.exists():
                 state_feed = str(state.get("feed_url") or "")
@@ -956,7 +956,7 @@ def update_feeds_from_charts(
             "image": data.get("image"),
             "description": data.get("description", ""),
         }
-        path = out_dir / f"{slug}.json"
+        path = episode_data_path(out_dir, slug, country)
         # Transitional compatibility write for Hugo/current-export. Global RSS
         # canonical and feed state are written alongside this file.
         dump_json(path, payload)

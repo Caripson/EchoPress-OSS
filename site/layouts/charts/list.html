@@ -42,12 +42,7 @@
               <li class="row {{ if le $rank 3 }}medal-{{ $rank }}{{ end }}" {{ if or (eq $rank 1) (eq $rank 25) }}id="r{{ $rank }}"{{ end }}>
                 {{ $id := printf "%v" $pod.id }}
                 {{ if not $isCI }}
-                  {{ $.Scratch.Set "hasPodDataTop" false }}
-                  {{ range $k, $v := $.Site.Data.episodes }}
-                    {{ if eq (printf "%v" $v.podcast.id) $id }}
-                      {{ $.Scratch.Set "hasPodDataTop" true }}
-                    {{ end }}
-                  {{ end }}
+                  {{ $.Scratch.Set "hasPodDataTop" (isset (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $id) }}
                 {{ else }}
                   {{ $.Scratch.Set "hasPodDataTop" true }}
                 {{ end }}
@@ -78,12 +73,7 @@
               <li class="row" {{ if or (eq $rank 50) (eq $rank 75) }}id="r{{ $rank }}"{{ end }}>
                 {{ $id := printf "%v" $pod.id }}
                 {{ if not $isCI }}
-                  {{ $.Scratch.Set "hasPodDataTop2" false }}
-                  {{ range $k, $v := $.Site.Data.episodes }}
-                    {{ if eq (printf "%v" $v.podcast.id) $id }}
-                      {{ $.Scratch.Set "hasPodDataTop2" true }}
-                    {{ end }}
-                  {{ end }}
+                  {{ $.Scratch.Set "hasPodDataTop2" (isset (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $id) }}
                 {{ else }}
                   {{ $.Scratch.Set "hasPodDataTop2" true }}
                 {{ end }}

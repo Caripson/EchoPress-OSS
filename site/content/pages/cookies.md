@@ -36,4 +36,4 @@ Du har full kontroll över hur cookies hanteras på din enhet. I inställningarn
 
 Att blockera cookies kan påverka funktionaliteten på vissa webbplatser, men på Podrin kommer den grundläggande tjänsten att fungera som vanligt.
 
-För mer information om hur vi hanterar din data, se vår [Integritetspolicy](/privacy-policy/).
+För mer information om hur vi hanterar din data, se vår [Integritetspolicy](/pages/privacy-policy/).

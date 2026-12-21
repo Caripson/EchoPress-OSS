@@ -39,6 +39,7 @@ def main() -> None:
         "config/preview.toml",
         "i18n",
         "layouts",
+        "themes",
         "content/genres",
         "content/pages",
         "content/pod",

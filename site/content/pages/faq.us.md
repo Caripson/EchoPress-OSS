@@ -31,7 +31,7 @@ For many podcasts we provide an embedded player so you can listen in your browse
 
 ### 7) How do you handle privacy and cookies?
 
-We take privacy seriously. We don’t store personal data about you. For details on analytics and ads (used only with your consent), see our [Privacy Policy](/privacy-policy/) and [Cookie Policy](/cookies/).
+We take privacy seriously. We don’t store personal data about you. For details on analytics and ads (used only with your consent), see our [Privacy Policy](/pages/privacy-policy/) and [Cookie Policy](/pages/cookies/).
 
 ### 8) Who do I contact?
 

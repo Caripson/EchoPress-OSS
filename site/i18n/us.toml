@@ -276,3 +276,36 @@ other = "Current"
 
 [open_country]
 other = "Open"
+
+[menu]
+other = "Menu"
+
+[player]
+other = "Player"
+
+[player_controls]
+other = "Player controls"
+
+[seek_back]
+other = "Back 15 seconds"
+
+[seek_forward]
+other = "Forward 15 seconds"
+
+[volume]
+other = "Volume"
+
+[expand_player]
+other = "Open full-screen player"
+
+[minimize_player]
+other = "Minimize player"
+
+[playback_error]
+other = "This episode could not be played."
+
+[retry]
+other = "Try again"
+
+[empty_search]
+other = "No shows or publishers match your search."

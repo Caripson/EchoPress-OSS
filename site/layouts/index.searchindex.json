@@ -1,6 +1,6 @@
 {{- /* Build a podcast search index from episodes data + current country's charts. In CI mode, emit a tiny index to limit memory. */ -}}
 {{- $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") -}}
-{{- $country := (default "se" .Site.Params.country) -}}
+{{- $country := .Site.Language.Params.country | default .Site.Language.Lang -}}
 {{- $idx := dict -}}
 
 {{- if $isCI -}}
@@ -10,7 +10,7 @@
 {{- else -}}
 
 {{- /* From episodes data (site/data/episodes/*.json) */ -}}
-{{- range $k, $v := .Site.Data.episodes -}}
+{{- range $k, $v := (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) -}}
   {{- with $v.podcast -}}
     {{- $id := printf "%v" .id -}}
     {{- $item := dict

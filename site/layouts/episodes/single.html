@@ -1,28 +1,4 @@
 {{ define "main" }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "PodcastEpisode",
-  "name": "{{ .Title }}",
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-  "description": "{{ .Params.description | default .Summary }}",
-  "url": "{{ .Permalink }}",
-  {{- with .Params.audio_url }}
-  "associatedMedia": {
-    "@type": "AudioObject",
-    "contentUrl": "{{ . }}"
-    {{- with $.Params.duration }},
-    "duration": "PT{{ replace (replace . ":" "M") ":" "S" }}"
-    {{- end }}
-  },
-  {{- end }}
-  "partOfSeries": {
-    "@type": "PodcastSeries",
-    "name": "{{ .Params.podcast }}",
-    "url": "{{ (printf "/%s/%s/" (index (split .File.Path "/") 0) (index (split .File.Path "/") 1)) | relURL }}"
-  }
-}
-</script>
 <article>
   <h1>{{ .Title }}</h1>
   <p class="meta">{{ .Date.Format "2006-01-02" }} · {{ with .Params.author }}{{ . }}{{ end }}</p>
@@ -46,13 +22,8 @@
   {{ $parts := split $path "/" }}
   {{ $podId := (index $parts 0) }}
   {{ $nameSlug := (index $parts 1) }}
-  {{ $currentSlug := .File.BaseFileName }}
-  {{ $podData := dict }}
-  {{ range .Site.Data.episodes }}
-    {{ if eq (printf "%v" .podcast.id) $podId }}
-      {{ $podData = . }}
-    {{ end }}
-  {{ end }}
+  {{ $currentSlug := .File.TranslationBaseName }}
+  {{ $podData := index (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $podId }}
   {{ with $podData }}
     {{ $eps := sort .episodes "pub_date" "desc" }}
     <section class="recent-episodes">

@@ -14,6 +14,7 @@
     </div>
   {{ else }}
     {{ $data := index .Site.Data.episodes $episodesKey }}
+    {{ if and $data (ne ($data.country | default "se") .Site.Language.Lang) }}{{ $data = nil }}{{ end }}
     {{ if not $data }}
       <h1>{{ .Title }}</h1>
       <p>{{ i18n "no_data" }}</p>
@@ -152,6 +153,7 @@
         data-site-slug="{{ $siteSlug }}"
         data-podcast-uid="{{ $podcastUid }}"
         data-api-url="{{ $apiUrl | relURL }}"
+        data-play="{{ i18n "play" }}"
         data-pod-id="{{ $data.podcast.id }}"
         data-pod-slug="{{ (default "pod" $data.podcast.slug) }}"
         data-pod-name="{{ or $data.podcast.name $data.title }}"
@@ -169,7 +171,7 @@
           {{ $pageUrl := printf "/%s/%s/episodes/%s/" $podId $nameSlug ($.Scratch.Get "epSlug") }}
           {{ $episodeKey := or .id .guid $pageUrl .audio_url (printf "%s|%s" .title .pub_date) }}
           <li data-episode-key="{{ $episodeKey }}" data-published-at="{{ $dt.Format "2006-01-02T15:04:05Z07:00" }}">
-            <button class="player-btn row-play" type="button" aria-label="Play"
+            <button class="player-btn row-play" type="button" aria-label="{{ i18n "play" }} {{ .title }}"
               data-audio="{{ .audio_url }}"
               data-title="{{ .title }}"
               data-duration="{{ .duration }}"
@@ -199,7 +201,7 @@
       {{ if not $isCI }}
         {{/* Senaste uppdaterade poddar (3 mobil, 5 desktop) */}}
         {{ $items := slice }}
-        {{ range $key, $val := .Site.Data.episodes }}
+        {{ range $key, $val := (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) }}
           {{ $eps := $val.episodes }}
           {{ if gt (len $eps) 0 }}
             {{ $sorted := sort $eps "pub_date" "desc" }}

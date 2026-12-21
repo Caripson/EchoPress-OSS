@@ -249,3 +249,36 @@ other = "Nykyinen"
 
 [open_country]
 other = "Avaa"
+
+[menu]
+other = "Valikko"
+
+[player]
+other = "Soitin"
+
+[player_controls]
+other = "Soittimen säätimet"
+
+[seek_back]
+other = "15 sekuntia taaksepäin"
+
+[seek_forward]
+other = "15 sekuntia eteenpäin"
+
+[volume]
+other = "Äänenvoimakkuus"
+
+[expand_player]
+other = "Avaa soitin koko näytölle"
+
+[minimize_player]
+other = "Pienennä soitin"
+
+[playback_error]
+other = "Jakson toistaminen epäonnistui."
+
+[retry]
+other = "Yritä uudelleen"
+
+[empty_search]
+other = "Hakua vastaavia podcasteja tai julkaisijoita ei löytynyt."

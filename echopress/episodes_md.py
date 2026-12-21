@@ -163,6 +163,8 @@ def generate_episodes_markdown(
                 continue
 
         data = json.loads(jf.read_text(encoding="utf-8"))
+        if (data.get("country") or "se") != country:
+            continue
         podcast = data.get("podcast", {})
         episodes = data.get("episodes", [])
         if not episodes:

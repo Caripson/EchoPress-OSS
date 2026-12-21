@@ -13,7 +13,7 @@ from .config import load_settings
 from .feeds import update_feeds_from_charts
 from .identity import podcast_uid_for_feed_url
 from .site_archive import site_slug_for_podcast, sync_current_site_to_new_archive
-from .utils import ascii_slug, slugify
+from .utils import ascii_slug, episode_data_path, slugify
 
 ARCHIVE_DIR = Path("data") / "archive"
 DEFAULT_RAW_RETENTION = 10
@@ -448,12 +448,12 @@ def update_archive(
     )
 
 
-def _episode_export_name(data: dict[str, Any]) -> str:
+def _episode_export_slug(data: dict[str, Any]) -> str:
     podcast = data.get("podcast", {}) or {}
     pid = str(podcast.get("id", "")).strip()
     name = str(podcast.get("name", "")).strip()
     slug = slugify(f"{name}-{pid}") if pid else slugify(name)
-    return f"{slug or pid or 'podcast'}.json"
+    return slug or "podcast"
 
 
 def _with_current_site_metadata(data: dict[str, Any], country: str) -> dict[str, Any]:
@@ -614,7 +614,9 @@ def export_current(
             if wanted_podcast_ids is not None and pid not in wanted_podcast_ids:
                 continue
             data = _with_current_site_metadata(data, country)
-            out = settings.site_dir / "data" / "episodes" / _episode_export_name(data)
+            out = episode_data_path(
+                settings.site_dir / "data" / "episodes", _episode_export_slug(data), country
+            )
             _write_json(out, data)
             result.podcasts += 1
             result.paths.append(out)

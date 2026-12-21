@@ -6,6 +6,7 @@ import unicodedata
 from typing import Any
 
 from .config import load_settings
+from .utils import episode_data_path, slugify
 
 
 def ascii_slug(value: str) -> str:
@@ -31,7 +32,9 @@ def print_slug_report(country: str = "se", per_podcast: int = 2) -> None:
         pid = str(pod.get("id", ""))
         pslug = ascii_slug(name)
         print(f"POD  id={pid}  name={name!r}  slug={pslug}")
-        ep_file = settings.site_dir / "data" / "episodes" / f"{ascii_slug(name)}-{pid}.json"
+        ep_file = episode_data_path(
+            settings.site_dir / "data" / "episodes", slugify(f"{name}-{pid}"), country
+        )
         if ep_file.exists():
             data: dict[str, Any] = json.loads(ep_file.read_text(encoding="utf-8"))
             for ep in data.get("episodes", [])[: per_podcast or 1]:

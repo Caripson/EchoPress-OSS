@@ -1,0 +1,24 @@
+{{- $country := .Site.Language.Params.country -}}
+<section class="paper">
+  <p>{{ .Site.Language.LanguageName }} / {{ i18n "top_podcasts" }}</p>
+  <h1>{{ i18n "mosaic_title" }}</h1>
+  <ol>
+    {{ with index .Site.Data.charts $country }}
+      {{ range $i, $show := first 10 .podcasts }}
+        {{ $url := printf "/pod/%v/%s/" .id (default "pod" .slug) }}
+        <li>
+          <a href="{{ $url | relURL }}">
+            <span>{{ printf "%02d" (add $i 1) }}</span>
+            {{ with or .artworkUrl .artworkUrl100 }}
+              <img src="{{ . }}" alt="" width="96" height="96">
+            {{ end }}
+            <div><h2>{{ $show.name }}</h2>{{ $show.artistName }}</div>
+          </a>
+        </li>
+      {{ end }}
+    {{ else }}
+      <li>{{ i18n "no_data" }}</li>
+    {{ end }}
+  </ol>
+  <a href="{{ "/charts/" | relURL }}">{{ i18n "view_all_charts" }}</a>
+</section>

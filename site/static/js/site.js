@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tDur = bar.querySelector('.t-duration');
     const speedWrap = bar.querySelector('.speed-control');
     const speedBtn = bar.querySelector('.speed-btn');
+    const speedName = speedBtn?.getAttribute('aria-label');
     const speedLabel = bar.querySelector('.speed-label');
     const speedPopover = bar.querySelector('.speed-popover');
     const speedOpts = bar.querySelectorAll('.speed-opt');
@@ -134,8 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const label = formatRate(rate);
       if (speedLabel) speedLabel.textContent = label;
       if (speedBtn) {
-        speedBtn.setAttribute('aria-label', `Uppspelningshastighet ${label}`);
-        speedBtn.setAttribute('title', `Uppspelningshastighet ${label}`);
+        speedBtn.setAttribute('aria-label', `${speedName} ${label}`);
+        speedBtn.setAttribute('title', `${speedName} ${label}`);
       }
       speedOpts.forEach((opt) => {
         const optionRate = parseFloat(opt.getAttribute('data-rate') || '1');
@@ -636,10 +637,10 @@ document.addEventListener('DOMContentLoaded', () => {
       item.appendChild(a);
       frag.appendChild(item);
     });
-    if (!items.length && embeddedIndex) {
+    if (!items.length && searchResults.dataset.empty) {
       const empty = document.createElement('li');
       empty.className = 'empty-state';
-      empty.textContent = 'Ingen podd eller utgivare matchar sökningen.';
+      empty.textContent = searchResults.dataset.empty;
       frag.appendChild(empty);
     }
     searchResults.appendChild(frag);
@@ -936,7 +937,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (audio) {
       audio.addEventListener('error', () => {
         const err = audio.error;
-        const msg = err ? (err.message || 'Uppspelningsfel') : 'Uppspelningsfel';
+        const msg = err?.message || bar.querySelector('.player-error-msg')?.textContent || 'error';
         bar.setAttribute('data-player-error', msg);
       });
       audio.addEventListener('play', () => bar.removeAttribute('data-player-error'));
@@ -946,6 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─── Active Episode Highlighting ───
   if (bar) {
     const audio = bar.querySelector('audio');
+    const labels = bar.querySelector('.player-btn')?.dataset;
     const highlightActive = () => {
       const src = audio?.currentSrc || audio?.src || '';
       document.querySelectorAll('.episodes li .row-play').forEach((btn) => {
@@ -953,8 +955,8 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.closest('li')?.classList.toggle('is-playing', playing);
         btn.classList.toggle('is-playing', playing);
         btn.setAttribute('aria-pressed', String(playing));
-        if (btn.closest('[data-episode]')) {
-          btn.setAttribute('aria-label', (playing ? 'Pausa ' : 'Spela ') + btn.dataset.title);
+        if (labels && btn.dataset.title) {
+          btn.setAttribute('aria-label', (playing ? labels.pause : labels.play) + ' ' + btn.dataset.title);
         }
       });
     };

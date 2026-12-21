@@ -28,4 +28,4 @@ If you don’t consent, we do not load Analytics or AdSense.
 
 You can manage and delete cookies in your browser settings. Blocking cookies can affect functionality on some sites; Podrin’s core experience will still work.
 
-For more on data handling, see our [Privacy Policy](/privacy-policy/).
+For more on data handling, see our [Privacy Policy](/pages/privacy-policy/).

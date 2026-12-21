@@ -1,0 +1,33 @@
+/* A different home page with the shared navigation, search and player. */
+:root {
+  --brand-primary: #ff744e;
+  --brand-secondary: #ffb84e;
+  --paper-ink: #1c232f;
+  --paper-accent: #ae3019;
+}
+.is-home { background: #fbf5e8; }
+.is-home::before { display: none; }
+.is-home .site-header, .is-home .site-footer { background: var(--color-bg); }
+.paper {
+  color: var(--paper-ink);
+  padding-block: clamp(2rem, 6vw, 5rem);
+  margin: auto;
+  max-width: 56rem;
+}
+.paper > p, .paper > a, .paper span { color: var(--paper-accent); font-weight: 750; }
+.paper > p { letter-spacing: .12em; text-transform: uppercase; }
+.paper h1, .paper h2 { font-family: Georgia, serif; color: inherit; margin: 0; line-height: 1.05; }
+.paper h1 { font-size: clamp(2.6rem, 7vw, 5.8rem); letter-spacing: -.055em; }
+.paper h2 { font-size: clamp(1.35rem, 4vw, 2.3rem); overflow-wrap: anywhere; }
+.paper ol { list-style: none; padding: 0; margin: 2rem 0; border-top: 3px double; }
+.paper li { border-bottom: 1px solid; }
+.paper li a {
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 3vw, 2rem);
+  padding: 1.25rem 0;
+  color: inherit;
+}
+.paper img { width: clamp(4rem, 14vw, 6rem); height: auto; aspect-ratio: 1; object-fit: cover; }
+.paper span { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.paper li a:is(:hover, :focus-visible) h2 { text-decoration: underline; }

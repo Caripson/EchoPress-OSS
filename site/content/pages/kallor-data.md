@@ -27,4 +27,4 @@ Topplistorna och informationen om nya avsnitt uppdateras flera gånger per dygn 
 
 All data som presenteras på Podrin är en direkt spegling av den information som finns tillgänglig från våra tredjepartskällor (Apple Podcasts och enskilda RSS-flöden). Vi kan inte garantera att denna information alltid är 100% korrekt eller fullständig, då vi är beroende av kvaliteten på den data som tillhandahålls av podcast-skaparna själva.
 
-Om du upptäcker ett fel eller har frågor om vår data, är du välkommen att [kontakta oss](/kontakt/).
+Om du upptäcker ett fel eller har frågor om vår data, är du välkommen att [kontakta oss](/pages/kontakt/).

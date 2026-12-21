@@ -55,7 +55,7 @@
     {{ $headline := .Title }}
     {{ $sub := "" }}
     {{ with (index .Site.Data "seo") }}
-      {{ $seoLang := (or (index . $country) (index . "se") (index . "us")) }}
+      {{ $seoLang := (index . $country) }}
       {{ with $seoLang }}
         {{ $gfile := (index . "genres") }}
         {{ with (index $gfile "genres") }}
@@ -121,12 +121,7 @@
           {{/* Determine href: prefer internal pod page if episodes data exists; else fallback to external Apple URL */}}
           {{ $href := (print ("/pod/" | relURL) $podSlug "/") }}
           {{ if not $isCI }}
-            {{ $.Scratch.Set "hasPodData" false }}
-            {{ range $k, $v := $.Site.Data.episodes }}
-              {{ if eq (printf "%v" $v.podcast.id) $id }}
-                {{ $.Scratch.Set "hasPodData" true }}
-              {{ end }}
-            {{ end }}
+            {{ $.Scratch.Set "hasPodData" (isset (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $id) }}
           {{ else }}
             {{ $.Scratch.Set "hasPodData" true }}
           {{ end }}

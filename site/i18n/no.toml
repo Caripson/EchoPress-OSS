@@ -249,3 +249,36 @@ other = "Aktuell"
 
 [open_country]
 other = "Åpne"
+
+[menu]
+other = "Meny"
+
+[player]
+other = "Spiller"
+
+[player_controls]
+other = "Avspillingskontroller"
+
+[seek_back]
+other = "15 sekunder tilbake"
+
+[seek_forward]
+other = "15 sekunder frem"
+
+[volume]
+other = "Volum"
+
+[expand_player]
+other = "Åpne spiller i fullskjerm"
+
+[minimize_player]
+other = "Minimer spiller"
+
+[playback_error]
+other = "Kunne ikke spille av episoden."
+
+[retry]
+other = "Prøv igjen"
+
+[empty_search]
+other = "Ingen podkaster eller utgivere passer til søket."

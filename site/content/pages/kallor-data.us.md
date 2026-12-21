@@ -24,4 +24,4 @@ Charts and episode information are refreshed multiple times per day.
 
 ### Accuracy & disclaimer
 
-All data mirrors what third‑party sources publish. We can’t guarantee 100% accuracy. If you spot an issue, [contact us](/kontakt/).
+All data mirrors what third‑party sources publish. We can’t guarantee 100% accuracy. If you spot an issue, [contact us](/pages/contact/).

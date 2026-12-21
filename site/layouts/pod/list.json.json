@@ -7,6 +7,7 @@
   {{ dict "title" .Title "pods" $items | jsonify }}
 {{ else }}
   {{ $data := index .Site.Data.episodes $episodesKey }}
+  {{ if and $data (ne ($data.country | default "se") .Site.Language.Lang) }}{{ $data = nil }}{{ end }}
   {{ if $data }}
     {{ dict "title" .Title "podcast" $data.podcast "episodes" $data.episodes | jsonify }}
   {{ else }}

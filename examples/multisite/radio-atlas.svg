@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <rect width="360" height="360" fill="#103939"/>
+  <g stroke="#c5f3d9" stroke-width="3" fill="none" transform="rotate(-22 180 201)">
+    <circle cx="180" cy="201" r="118"/>
+    <ellipse cx="180" cy="201" rx="74" ry="118"/>
+    <ellipse cx="180" cy="201" rx="29" ry="118"/>
+    <ellipse cx="180" cy="201" rx="118" ry="39"/>
+  </g>
+  <circle cx="254" cy="173" r="26" fill="#ff8049"/>
+  <text x="20" y="58" font-family="Georgia, serif" font-size="54" letter-spacing="-2" fill="#fff3d4">Radio Atlas</text>
+</svg>

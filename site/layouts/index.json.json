@@ -1,4 +1,4 @@
-{{ $country := "se" }}
+{{ $country := .Site.Language.Params.country | default .Site.Language.Lang }}
 {{ $data := index .Site.Data.charts $country }}
 {{ $payload := dict
   "title" .Site.Title

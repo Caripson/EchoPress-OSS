@@ -2,6 +2,19 @@
 {{ $desc := .Params.description | default .Summary | default (print .Site.Title " – " .Site.Params.publisher) }}
 {{ $url := .Permalink }}
 {{ $image := .Params.image | default .Site.Params.defaultImage }}
+{{ with .Params.episodes_key }}
+  {{ with index $.Site.Data.episodes . }}
+    {{ if eq (.country | default "se") $.Site.Language.Lang }}
+      {{ $image = or .podcast.artworkUrl .podcast.artworkUrl100 .image $image }}
+      {{ with .description }}{{ $desc = . | plainify | truncate 160 }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $image }}{{ $image = . | absURL }}{{ end }}
+{{ if .IsHome }}
+  {{ $title = printf "%s – %s" .Site.Title (i18n "footer_tagline") }}
+  {{ $desc = i18n "home_kicker" }}
+{{ end }}
 {{ $langCode := .Site.Language.LanguageCode | default .Site.Language.Lang }}
 {{ $ogLocale := replace (or $langCode "sv-SE") "-" "_" }}
 {{ $currentHreflang := replace (or $langCode .Site.Language.Lang) "_" "-" }}
@@ -15,7 +28,7 @@
 <link rel="canonical" href="{{ $url }}" />
 <meta property="og:locale" content="{{ $ogLocale }}" />
 <link rel="alternate" hreflang="{{ $currentHreflang }}" href="{{ .Permalink }}" />
-{{ range .AllTranslations }}
+{{ range .Translations }}
   {{ $altCode := replace ((.Language.LanguageCode) | default .Lang) "_" "-" }}
   <link rel="alternate" hreflang="{{ $altCode }}" href="{{ .Permalink }}" />
   {{ $altOg := replace ((.Language.LanguageCode) | default .Lang) "-" "_" }}
@@ -25,7 +38,7 @@
 <!-- OpenGraph -->
 <meta property="og:title" content="{{ $title }}"/>
 <meta property="og:description" content="{{ $desc }}"/>
-<meta property="og:type" content="{{ cond (eq .Params.type "podcast") "article" "website" }}"/>
+<meta property="og:type" content="{{ cond (or .Params.episodes_key .Params.audio_url) "article" "website" }}"/>
 <meta property="og:url" content="{{ $url }}"/>
 {{ with $image }}<meta property="og:image" content="{{ . }}"/>{{ end }}
 <meta property="og:site_name" content="{{ .Site.Title }}"/>
@@ -36,46 +49,19 @@
 <meta name="twitter:description" content="{{ $desc }}"/>
 {{ with $image }}<meta name="twitter:image" content="{{ . }}"/>{{ end }}
 
-<!-- JSON-LD -->
-{{ $isPodcast := eq .Params.type "podcast" }}
-{{ $isEpisode := and (eq .Section "pod") (ne .Kind "section") (.Params.audio_url) }}
-{{ if $isEpisode }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "PodcastEpisode",
-  "name": {{ $title | jsonify }},
-  "description": {{ $desc | jsonify }},
-  "url": "{{ $url }}",
-  {{ with .Params.audio_url }}"associatedMedia": {"@type": "AudioObject", "contentUrl": "{{ . }}"},{{ end }}
-  {{ with .Params.duration }}"timeRequired": "{{ . }}",{{ end }}
-  {{ with .Date }}"datePublished": "{{ .Format "2006-01-02" }}",{{ end }}
-  {{ with .Params.podcast }}"partOfSeries": {"@type": "PodcastSeries", "name": {{ . | jsonify }}},{{ end }}
-  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
-}
-</script>
-{{ else if $isPodcast }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "PodcastSeries",
-  "name": {{ $title | jsonify }},
-  "description": {{ $desc | jsonify }},
-  "url": "{{ $url }}",
-  {{ with $image }}"image": "{{ . }}",{{ end }}
-  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
-}
-</script>
-{{ else }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": {{ $title | jsonify }},
-  "description": {{ $desc | jsonify }},
-  "url": "{{ $url }}",
-  {{ with $image }}"image": "{{ . }}",{{ end }}
-  "publisher": {"@type": "Organization", "name": {{ .Site.Params.publisher | jsonify }}}
-}
-</script>
+{{ $type := "WebPage" }}
+{{ if .Params.episodes_key }}{{ $type = "PodcastSeries" }}{{ end }}
+{{ if and .IsPage .Params.podcast }}{{ $type = "PodcastEpisode" }}{{ end }}
+{{ $entity := dict
+  "@context" "https://schema.org" "@type" $type "name" $title "description" $desc
+  "url" $url "inLanguage" $langCode
+  "publisher" (dict "@type" "Organization" "name" .Site.Params.publisher) }}
+{{ with $image }}{{ $entity = merge $entity (dict "image" .) }}{{ end }}
+{{ if eq $type "PodcastEpisode" }}
+  {{ $entity = merge $entity (dict "partOfSeries" (dict "@type" "PodcastSeries" "name" .Params.podcast)) }}
+  {{ with .Date }}{{ $entity = merge $entity (dict "datePublished" (.Format "2006-01-02")) }}{{ end }}
+  {{ with .Params.audio_url }}
+    {{ $entity = merge $entity (dict "associatedMedia" (dict "@type" "AudioObject" "contentUrl" (. | absURL))) }}
+  {{ end }}
 {{ end }}
+<script type="application/ld+json">{{ $entity | jsonify | safeJS }}</script>

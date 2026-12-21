@@ -24,7 +24,7 @@
     </ul>
     {{ template "_internal/pagination.html" . }}
   {{ else }}
-    <h2>{{ .Title }}</h2>
+    <h1>{{ .Title }}</h1>
     <ul>
       {{ range .Paginator.Pages }}
       <li>

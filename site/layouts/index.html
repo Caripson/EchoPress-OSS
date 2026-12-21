@@ -9,13 +9,6 @@
       {{ $mosaicPodcasts = . }}
     {{ end }}
   {{ end }}
-  {{ if not (gt (len $mosaicPodcasts) 0) }}
-    {{ with index .Site.Data.charts "se" }}
-      {{ with .podcasts }}
-        {{ $mosaicPodcasts = . }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
 
   <section class="home-hero">
     <div class="bg">
@@ -45,12 +38,7 @@
           {{ $nameSlug := (default "pod" $pod.slug) }}
           {{ $id := printf "%v" $pod.id }}
           {{ if not $isCI }}
-            {{ $.Scratch.Set "hasPodData" false }}
-            {{ range $k, $v := $.Site.Data.episodes }}
-              {{ if eq (printf "%v" $v.podcast.id) $id }}
-                {{ $.Scratch.Set "hasPodData" true }}
-              {{ end }}
-            {{ end }}
+            {{ $.Scratch.Set "hasPodData" (isset (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $id) }}
           {{ else }}
             {{ $.Scratch.Set "hasPodData" true }}
           {{ end }}
@@ -78,7 +66,7 @@
     {{/* Senast uppdaterade sektion (baserad på senaste avsnitt) */}}
     {{ if not $isCI }}
       {{ $items := slice }}
-      {{ range $key, $val := .Site.Data.episodes }}
+      {{ range $key, $val := (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) }}
         {{ $eps := $val.episodes }}
         {{ if gt (len $eps) 0 }}
           {{ $sorted := sort $eps "pub_date" "desc" }}
@@ -126,7 +114,7 @@
           {{ $chead := $cat }}
           {{ $csub := "" }}
           {{ with (index $.Site.Data "seo") }}
-            {{ with (index . "se") }}
+            {{ with (index . $country) }}
               {{ $gfile := (index . "genres") }}
               {{ with (index $gfile "genres") }}
                 {{ with (index . $cat) }}

@@ -1,0 +1,10 @@
+{{- /* Hugo shares site.Data across languages. Index once per market for all its pages. */ -}}
+{{- $country := .Language.Params.country | default .Language.Lang -}}
+{{- $index := newScratch -}}
+{{- $index.Set "byID" dict -}}
+{{- range .Data.episodes -}}
+  {{- if and .podcast.id (eq (.country | default "se") $country) -}}
+    {{- $index.SetInMap "byID" (printf "%v" .podcast.id) . -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($index.Get "byID") -}}

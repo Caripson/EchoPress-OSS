@@ -33,7 +33,7 @@ Ja, för de flesta poddar erbjuder vi en inbyggd spelare så att du kan lyssna d
 
 ### 7. Hur hanterar ni personuppgifter och cookies?
 
-Vi tar din integritet på stort allvar. Vi lagrar ingen personlig information om dig. För att förstå hur vi använder cookies för statistik och annonsering (med ditt samtycke), vänligen läs vår [Integritetspolicy](/privacy-policy/) och [Cookiepolicy](/cookies/).
+Vi tar din integritet på stort allvar. Vi lagrar ingen personlig information om dig. För att förstå hur vi använder cookies för statistik och annonsering (med ditt samtycke), vänligen läs vår [Integritetspolicy](/pages/privacy-policy/) och [Cookiepolicy](/pages/cookies/).
 
 ### 8. Vem kan jag kontakta om jag har fler frågor?
 

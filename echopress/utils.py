@@ -16,6 +16,27 @@ def slugify(value: str) -> str:
     return value.strip("-")
 
 
+def episode_data_path(directory: Path, slug: str, country: str) -> Path:
+    """Keep the original Swedish keys and isolate other markets in Hugo's flat data map."""
+    if not re.fullmatch(r"[a-z0-9-]+", country):
+        raise ValueError(f"Invalid country key {country!r}")
+    # slugify never produces '_', so these keys cannot shadow unprefixed slugs.
+    scoped = directory / f"{country}_{slug}.json"
+    legacy = directory / f"{slug}.json"
+    if scoped.exists():
+        return scoped
+    if legacy.exists():
+        # Keep updating a pre-multisite file in place only for its original market.
+        try:
+            payload = json.loads(legacy.read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and (payload.get("country") or "se") == country:
+                return legacy
+        except (OSError, ValueError):
+            pass
+        return scoped
+    return legacy if country == "se" else scoped
+
+
 def safe_write(path: Path, content: str) -> bool:
     """Write text only if it differs from existing content.
 

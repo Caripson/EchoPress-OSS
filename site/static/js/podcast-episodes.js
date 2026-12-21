@@ -75,7 +75,7 @@
     const button = document.createElement('button');
     button.className = 'player-btn row-play';
     button.type = 'button';
-    button.setAttribute('aria-label', 'Play');
+    button.setAttribute('aria-label', (context.play + ' ' + toText(episode.title)).trim());
     button.dataset.audio = toText(episode.audio_url);
     button.dataset.title = toText(episode.title);
     button.dataset.duration = toText(episode.duration);
@@ -182,6 +182,7 @@
     if (!episodes.length) return;
 
     const context = {
+      play: list.dataset.play || 'Play',
       podId: toText(list.dataset.podId),
       podSlug: toText(list.dataset.podSlug),
       podName: toText(list.dataset.podName),

@@ -22,15 +22,11 @@
   {{ $parts := split $path "/" }}
   {{ $podId := (index $parts 0) }}
   {{ $nameSlug := (index $parts 1) }}
-  {{ $currentSlug := .File.BaseFileName }}
+  {{ $currentSlug := .File.TranslationBaseName }}
   {{ $isCI := or (eq (getenv "HUGO_CI") "1") (eq (getenv "HUGO_FAST") "1") }}
   {{ $podData := dict }}
   {{ if not $isCI }}
-    {{ range .Site.Data.episodes }}
-      {{ if eq (printf "%v" .podcast.id) $podId }}
-        {{ $podData = . }}
-      {{ end }}
-    {{ end }}
+    {{ $podData = index (partialCached "market-episodes.html" $.Site $.Site.Language.Lang) $podId }}
   {{ else }}
     {{/* Minimal fallback to avoid global scans in CI */}}
     {{ $podData = dict "podcast" (dict "id" $podId "name" .Params.podcast "artistName" .Params.author "slug" $nameSlug "artworkUrl" .Params.image "artworkUrl100" .Params.image) "episodes" (slice) }}
