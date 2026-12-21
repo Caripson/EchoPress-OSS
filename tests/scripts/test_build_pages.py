@@ -114,6 +114,8 @@ def test_invalid_base_url(base, shows):
     [
         ("index.html", "href=/Example-Project/style.css", "href=/missing.css", "outside Pages"),
         ("index.html", "style.css", "missing.css", "Missing resource"),
+        ("index.html", "echopress_hu_", "absent_hu_", "Missing resource"),
+        ("sv/index.html", "x-default", "x-removed", "language links"),
         ("sv/index.html", "https://example.org/", "http://example.org/", "metadata"),
         ("demo/index.html", "data-show", "data-gone", "chart count"),
         ("index.html", "https://github.com/", "http://github.com/", "Insecure external"),
@@ -133,7 +135,7 @@ def test_invalid_html_never_deploys(rendered, shows, file, needle, replacement, 
         check_pages(rendered, BASE, shows)
 
 
-@pytest.mark.parametrize("extension", ["html", "mp3", "json"])
+@pytest.mark.parametrize("extension", ["html", "mp3", "json", "env", "sqlite", "zip"])
 def test_stale_content_is_not_publishable(rendered, shows, extension):
     (rendered / f"stale.{extension}").touch()
     with pytest.raises(ValueError, match="Unexpected"):
@@ -150,3 +152,24 @@ def test_command_uses_isolated_inputs(monkeypatch, source, shows, capsys):
     assert "Verified 1 podcasts and 2 episodes" in capsys.readouterr().out
     with pytest.raises(ValueError, match="show count"):
         check_pages(Path("unused"), BASE, {})
+
+
+def test_image_variants_keep_original_and_have_local_fallback(source, shows):
+    original = "https://is1-ssl.mzstatic.com/image/thumb/show/600x600bb.png"
+    shows["sample-1"]["params"]["art"] = original
+    output = pages.build_pages(BASE, shows, root=source)
+    doc = _Document(output / "index.html")
+    cover = next(img for img in doc.tags["img"] if img.get("class") == "cover")
+    assert cover["src"].endswith("/400x400bb.webp")
+    assert cover["data-original"] == original
+    assert cover["data-fallback"] == "/Example-Project/images/mark.svg"
+    hero = next(img for img in doc.tags["img"] if img.get("class") == "illustration")
+    assert "768w" in hero["srcset"] and "1536w" in hero["srcset"]
+    csp = next(t for t in doc.tags["meta"] if t.get("http-equiv") == "Content-Security-Policy")
+    assert "connect-src 'self'" in csp["content"]
+
+
+def test_output_rejects_linked_assets(rendered, shows):
+    (rendered / "images" / "link.jpg").symlink_to(rendered / "images" / "social.jpg")
+    with pytest.raises(ValueError, match="symlink"):
+        check_pages(rendered, BASE, shows)

@@ -2,7 +2,12 @@
 
 for (const cover of document.querySelectorAll("img[data-fallback]")) {
   const fallback = () => {
-    cover.src = cover.dataset.fallback;
+    if (cover.dataset.original) {
+      cover.addEventListener("error", () => { cover.src = cover.dataset.fallback; }, { once: true });
+      cover.src = cover.dataset.original;
+    } else {
+      cover.src = cover.dataset.fallback;
+    }
   };
   if (cover.complete && !cover.naturalWidth) fallback();
   else cover.addEventListener("error", fallback, { once: true });

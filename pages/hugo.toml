@@ -13,3 +13,8 @@ enableEmoji = false
   home = ["HTML"]
   section = ["HTML"]
   page = ["HTML"]
+
+# Hugo generates a smaller hero while the original stays available to social crawlers.
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

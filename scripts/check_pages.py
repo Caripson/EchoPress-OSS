@@ -42,6 +42,13 @@ class _Document(HTMLParser):
             for values in self.tags.get(tag, []):
                 if attr in values:
                     yield values[attr]
+        for image in self.tags.get("img", []):
+            for source in image.get("srcset", "").split(","):
+                if source.strip():
+                    yield source.strip().split()[0]
+        for tag in self.tags.get("meta", []):
+            if tag.get("property") == "og:image" and tag.get("content"):
+                yield tag["content"]
 
 
 def _check_links(doc: _Document, url: str, root: Path, base_url: str) -> None:
@@ -70,8 +77,20 @@ def check_pages(root: Path, base_url: str, shows: dict[str, dict]) -> None:
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*.html")}
     if actual != {"404.html"} | {path + "index.html" for path in expected}:
         raise ValueError("Unexpected or missing HTML in Pages artifact")
-    if any(p.is_symlink() or p.suffix in {".json", ".mp3", ".m4a", ".db"} for p in root.rglob("*")):
-        raise ValueError("Unexpected data, media or symlink in Pages artifact")
+    # Only website assets can accompany the validated HTML. Exclude archives,
+    # credentials and exports even if a local copy ends up under pages/static/.
+    assets = {"site.js", "style.css", "sitemap.xml", "robots.txt"}
+    for resource in root.rglob("*"):
+        path = resource.relative_to(root)
+        if resource.is_symlink():
+            raise ValueError("Unexpected symlink in Pages artifact")
+        if resource.is_dir() or path.as_posix() in actual | assets:
+            continue
+        if path.parent == Path("images") and path.suffix in {".webp", ".svg", ".jpg"}:
+            continue
+        if path.parent == Path("fonts") and (path.suffix == ".woff2" or path.match("*-OFL.txt")):
+            continue
+        raise ValueError("Unexpected data or media in Pages artifact")
     sitemap = ElementTree.parse(root / "sitemap.xml")
     urls = [loc.text for loc in sitemap.findall(".//{*}loc")]
     if sorted(urls) != sorted(base_url + path for path in expected):
@@ -101,6 +120,14 @@ def check_pages(root: Path, base_url: str, shows: dict[str, dict]) -> None:
             raise ValueError(f"Invalid metadata or headings on {url}")
         titles.add(doc.title)
         _check_links(doc, url, root, base_url)
+        if path in {"", "sv/"}:
+            languages = {
+                link.get("hreflang"): link.get("href")
+                for link in tags["link"]
+                if link.get("rel") == "alternate"
+            }
+            if languages != {"en": base_url, "sv": base_url + "sv/", "x-default": base_url}:
+                raise ValueError("Missing or incorrect language links")
         if path == "demo/":
             listed = [li for li in tags["li"] if "data-show" in li]
             if len(listed) != len(shows):

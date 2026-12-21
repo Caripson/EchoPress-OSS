@@ -1,3 +1,6 @@
 {{- $show := .show -}}
 {{- $fallback := "images/mark.svg" | relURL -}}
-<img class="cover" src="{{ $show.Params.art | default $fallback }}" data-fallback="{{ $fallback }}" width="600" height="600" decoding="async" {{ if .lazy }}loading="lazy"{{ end }} alt="">
+{{- $original := $show.Params.art | default $fallback -}}
+{{- $cover := replaceRE `/[0-9]+x[0-9]+bb(-[0-9]+)?[.](png|jpg|jpeg)$` "/400x400bb.webp" $original -}}
+<img class="cover" src="{{ $cover }}" data-fallback="{{ $fallback }}" {{ if ne $cover $original }}data-original="{{ $original }}"{{ end }}
+  width="400" height="400" decoding="async" {{ if .lazy }}loading="lazy"{{ end }} alt="">

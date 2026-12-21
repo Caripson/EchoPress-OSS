@@ -11,7 +11,12 @@
         <a class="button secondary" href="#start">{{ partial "icon.html" "code" }}{{ .Params.start }}</a>
       </div>
     </div>
-    <img class="illustration" src="{{ "images/echopress.webp" | relURL }}" width="1536" height="1024" fetchpriority="high" alt="">
+    {{ $hero := resources.Get "images/echopress.webp" }}
+    {{ $small := $hero.Resize "768x webp q82" }}
+    <img class="illustration" src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}"
+      srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $hero.RelPermalink }} {{ $hero.Width }}w"
+      sizes="(max-width: 590px) 87vw, (max-width: 810px) 464px, (max-width: 1354px) 44vw, 592px"
+      fetchpriority="high" alt="">
   </section>
   <section class="segment highlights" aria-labelledby="trending">
     <div class="heading-row">
