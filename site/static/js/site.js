@@ -40,13 +40,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Transparent header on pages with a hero up top
   const header = document.querySelector('header');
-  const root = document.documentElement;
-  // Keep CSS var for header height updated
-  const setHeaderH = () => {
-    const h = header ? header.offsetHeight : 56;
-    root.style.setProperty('--header-h', h + 'px');
-  };
-  setHeaderH();
+  // Measure the whole header only for the search overlay and scroll offset.
+  // Never feed its border back into the toolbar's own minimum height.
+  if (header && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }).observe(header);
+  }
   const hasHero = document.querySelector('.home-hero, .pod-hero-band, .cover-hero, .page-hero');
   const updateHeader = () => {
     if (!header) return;
@@ -64,8 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
   window.addEventListener('resize', updateHeader);
-  window.addEventListener('resize', setHeaderH);
-  window.addEventListener('load', setHeaderH);
   const bar = document.querySelector('.player-bar');
   // Media Session helpers (iOS/Android lock screen artwork & metadata)
   const hasMS = typeof navigator !== 'undefined' && 'mediaSession' in navigator;
@@ -561,7 +559,6 @@ document.addEventListener('DOMContentLoaded', () => {
     searchOverlay.classList.add('open');
     document.body.classList.add('search-open'); // prevent background scroll
     setTogglesUI(true);
-    setHeaderH();
     // Lazy load index
     if (!searchData) {
       try {

@@ -75,7 +75,8 @@
 
   /* Layout */
   --container: 1200px;
-  --header-h: 72px;
+  --toolbar-min: 72px;
+  --header-h: calc(var(--toolbar-min) + 1px);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -248,7 +249,7 @@ button, input { font: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-height: var(--header-h);
+  min-height: var(--toolbar-min);
   padding: var(--space-2) 0;
 }
 .brand {
@@ -1550,7 +1551,7 @@ path.mosaic-outline { stroke-width: 3.5px; }
 
 /* ─── Mobile Responsive ─── */
 @media (max-width: 885px) {
-  .toolbar { min-height: 64px; }
+  :root { --toolbar-min: 64px; }
   .desktop-nav { display: none; }
   .burger { display: inline-flex; }
   body.search-open .burger { display: none; }

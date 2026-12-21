@@ -76,6 +76,11 @@ def test_podrin_player(browser, mobile, source, shows, silence):
     page.set_default_timeout(5000)
     try:
         page.goto(BASE + "demo/")
+        header = page.locator(".site-header")
+        height = header.evaluate("el => el.offsetHeight")
+        # A resize must not add another border to the measured toolbar height.
+        page.evaluate("for (let i = 0; i < 6; i++) window.dispatchEvent(new Event('resize'))")
+        expect(header).to_have_js_property("offsetHeight", height)
         if mobile:
             activate("#nav-toggle")
         activate("#search-toggle-mobile" if mobile else "#search-toggle")
