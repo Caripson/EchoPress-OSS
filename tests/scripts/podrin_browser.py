@@ -38,7 +38,12 @@ def test_podrin_player(browser, mobile, source, shows, silence):
         shows["sample-1"]["params"]["art"] = "https://is1-ssl.mzstatic.com/show/600x600bb.png"
     output = build_pages.build_pages(BASE, shows, root=source)
     viewport = {"width": 390, "height": 844} if mobile else {"width": 1280, "height": 900}
-    page = browser.new_page(viewport=viewport, is_mobile=mobile, has_touch=mobile)
+    page = browser.new_page(
+        viewport=viewport,
+        is_mobile=mobile,
+        has_touch=mobile,
+        reduced_motion="reduce" if mobile else "no-preference",
+    )
     media = []
     errors = []
 
@@ -82,6 +87,11 @@ def test_podrin_player(browser, mobile, source, shows, silence):
         page.evaluate("for (let i = 0; i < 6; i++) window.dispatchEvent(new Event('resize'))")
         expect(header).to_have_js_property("offsetHeight", height)
         if mobile:
+            # Very short transitions can still trigger animation work in WebKit.
+            expect(page.locator("#nav-toggle")).to_have_css("transition-duration", "0s")
+            page.evaluate("window.podrinToast('Test')")
+            expect(page.locator(".toast")).to_have_css("animation-name", "none")
+            expect(page.locator(".toast")).to_have_css("opacity", "1")
             activate("#nav-toggle")
         activate("#search-toggle-mobile" if mobile else "#search-toggle")
         page.locator("#search-input").fill("roster")

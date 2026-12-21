@@ -2153,9 +2153,11 @@ body:has(.player-bar) .toast-container { bottom: max(8rem, calc(env(safe-area-in
 /* ─── Reduced Motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.001ms !important;
+    transition: none !important;
   }
+  /* The normal entrance keyframe is responsible for making the toast visible. */
+  .toast { opacity: 1; transform: none; }
+  .toast.toast-out { opacity: 0; }
 }
