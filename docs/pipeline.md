@@ -2,6 +2,8 @@
 
 EchoPress includes a larger, file-based podcast directory in the Podrin theme. For the bounded GitHub Pages example, see [the demo guide](pages.md).
 
+For a first look, `make multisite-preview` runs five local sites with synthetic feeds. Switch designs with `make multisite-preview THEME=paper`. See the [five-site walkthrough](multisite.md), [theme guide](themes.md), [local database and SQLite examples](local-archive.md) or [svensk guide](guide-sv.md).
+
 ## Build a directory locally
 
 Run from the root of a clean checkout after [setting up the development environment](../CONTRIBUTING.md). Use a separate working directory for experiments with existing archives. Live charts and feeds can be large.
@@ -9,7 +11,7 @@ Run from the root of a clean checkout after [setting up the development environm
 ```sh
 make content SITE=se CHART_LIMIT=10 GENRE_LIMIT=2 PER_PODCAST=3
 make build SITE=se
-make hugo-server SITE=se
+make hugo-server SITE=se HUGO_FAST=0
 ```
 
 `SITE` can be `se`, `us`, `dk`, `no` or `fi`. `COUNTRY` remains an alias. `CHART_LIMIT` applies to the overall chart, `GENRE_LIMIT` applies separately to each genre and feed overrides can add sources. These settings are independent of the hard cap in the Pages demo.

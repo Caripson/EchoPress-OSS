@@ -64,7 +64,7 @@ button, a { touch-action: manipulation; }
 }
 .bar, .heading-row, .footer, .terminal-top, .step-header { justify-content: space-between; }
 .bar { min-height: 84px; gap: 1.25rem; }
-.brand { font: 800 1.85rem/1 var(--display); letter-spacing: -.06em; gap: .55rem; }
+.brand { flex-shrink: 0; font: 800 1.85rem/1 var(--display); letter-spacing: -.06em; gap: .55rem; }
 .bar nav { gap: clamp(1.25rem, 3vw, 2.8rem); font-size: .985rem; font-weight: 600; }
 .menu-link, .language, .repo, .text-link { gap: .46rem; min-height: 42px; }
 .menu-link[aria-current], .menu-link:hover, .language:hover, .text-link:hover, .footer nav a:hover {
@@ -226,10 +226,27 @@ pre, code { font: .94rem/1.8 var(--mono); }
   .show-card h3 { font-size: 1.18rem; }
 }
 
+@media (min-width: 811px) and (max-width: 920px) {
+  .bar nav > .menu-link { display: none; }
+  .bar nav { gap: .9rem; font-size: .94rem; }
+}
+
 @media (max-width: 810px) {
   .bar { min-height: 72px; }
   .bar nav { gap: 1rem; }
-  .bar .menu-link { display: none; }
+  .bar nav > .menu-link { display: none; }
+  .bar:has(.section-nav) { flex-wrap: wrap; gap: 0; }
+  .bar:has(.section-nav) nav { display: contents; }
+  .bar:has(.section-nav) .brand { margin-right: auto; min-height: 65px; }
+  .bar:has(.section-nav) .repo { margin-left: .95rem; }
+  .bar .section-nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    font-size: .93rem;
+    border-top: 1px solid var(--rule);
+    gap: .45rem;
+  }
   .hero { display: flex; flex-direction: column; padding: 3.3rem 0; text-align: center; gap: 2.6rem; }
   .hero h1 { font-size: clamp(2rem, 9.35vw, 4.55rem); margin: 1.35rem 0; }
   .hero .lead { max-width: 29rem; margin-inline: auto; }
@@ -285,6 +302,8 @@ pre, code { font: .94rem/1.8 var(--mono); }
   .actions { flex-direction: column; }
   .actions .button { width: min(100%, 17rem); }
   .bar nav { gap: .55rem; }
+  .bar:has(.section-nav) .repo { margin-left: .55rem; }
+  .bar .section-nav { font-size: .83rem; }
   .repo { padding-inline: .65rem; }
   .brand { font-size: 1.38rem; }
 }
@@ -295,4 +314,241 @@ pre, code { font: .94rem/1.8 var(--mono); }
   .button:hover { transform: translateY(-2px); }
   .open { transform: translateY(3px); }
   .show-card a:is(:hover, :focus-visible) .open { transform: translateY(0); }
+}
+
+/* Project guide */
+.section-nav { display: flex; gap: inherit; }
+.command-link { display: block; width: fit-content; max-width: 100%; }
+.command-link:hover code { background: #f7dcc5; }
+.languages .command-link { margin-top: 1.15rem; }
+.customize .text-link { display: flex; width: fit-content; }
+.customize .text-link + .text-link { margin-top: 0; }
+.paper-link { color: var(--red); }
+
+.byline { margin-top: 1.15rem; color: var(--muted); font-size: .99rem; }
+.byline a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: .22em; }
+.byline a:hover { color: var(--red); }
+.themes .eyebrow, .languages .eyebrow { margin-bottom: .85rem; }
+.theme-intro, .customize, .archive-note, .languages, .tips {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+.theme-intro p:not(.eyebrow), .section-copy p:not(.eyebrow), .recipes p, .customize p {
+  color: var(--muted);
+  font-size: 1.075rem;
+  line-height: 1.6;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.theme-intro p:not(.eyebrow) { font-size: 1.185rem; }
+.section-copy p:not(.eyebrow) { margin-top: 1rem; }
+.customize, .archive-note { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; }
+.customize p { margin-top: .65rem; }
+.command-link code, .recipes code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: .5rem .85rem;
+  border-radius: .4rem;
+  background: #ede9de;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.customize .text-link, .section-copy .text-link { margin-top: 1rem; }
+.archive-note { margin-top: 2rem; background: #f1ecdf; border-radius: 1rem; padding: 1.7rem 2rem; }
+.archive-note h3 { font-size: 1.28rem; }
+.archive-note p { margin-top: .4rem; max-width: 75ch; }
+.terminal-top select { border: 0; background-color: var(--ink); color: var(--paper); min-height: 2.7rem; font: 650 .94rem "DM Sans", sans-serif; max-width: 70%; }
+.terminal-top select:focus-visible { outline-offset: -2px; outline-color: #ffad87; }
+
+/* Real captures in responsive device frames. The whole composition scales as a unit. */
+.showcase {
+  overflow: hidden;
+  border-radius: 1.4rem;
+  margin-block: 2rem 2.4rem;
+  background: radial-gradient(ellipse at 50% 92%, #ffebcf, transparent 70%),
+              linear-gradient(118deg, #f8c19f, #fbe0bf 54%, #f5b38a);
+  padding: 4.5% 0 1.3rem;
+}
+.devices { width: 89%; max-width: 1010px; margin-inline: auto; position: relative; aspect-ratio: 1.86; container-type: inline-size; }
+.devices::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2% 0;
+  height: 12%;
+  background: radial-gradient(closest-side, #82442845, transparent);
+}
+.device {
+  position: absolute;
+  display: block;
+  cursor: zoom-in;
+  background: #141414;
+  border: .22cqw solid #858789;
+  box-shadow: inset 0 0 0 .11cqw #f6f7fa80, 0 1.2cqw 2.7cqw -.8cqw #4c261945, 0 .25cqw .6cqw #5f31172e;
+}
+.device img { width: 100%; height: auto; background-color: #080b14; }
+.device:focus-visible { z-index: 3; }
+.device:hover { transform: translateY(-.45cqw); }
+.camera {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #121214;
+  border-radius: 50%;
+}
+.imac {
+  width: 67.5%;
+  top: 0;
+  left: 16.25%;
+  border-radius: 1.6cqw;
+  background: linear-gradient(#fbfbfa 89%, #d2d3d4 89%, #e0e1e2);
+  border: .1cqw solid #d5d3d0;
+  padding: 1.3cqw 1.3cqw 6.05cqw;
+  box-shadow: inset 0 0 .1cqw .1cqw #ffffffe6, 0 2cqw 3cqw -1cqw #62280633;
+}
+.imac img { outline: .08cqw solid #151515; }
+.imac .camera { width: .43cqw; top: .38cqw; aspect-ratio: 1; }
+.stand {
+  position: absolute;
+  top: 100%;
+  left: 40%;
+  width: 20%;
+  height: 8.15cqw;
+  background: linear-gradient(#898988, #bebebd 27%, #efefee 82%, #fff 97%, #969796);
+  clip-path: polygon(8% 0,92% 0,92% 70%,100% 97%,100% 100%,0 100%,0 97%,8% 70%);
+}
+.stand::before {
+  content: "";
+  position: absolute;
+  inset: 78% 0 6%;
+  background: linear-gradient(#bdbdbd, #f4f4f4);
+}
+.ipad { bottom: 1%; left: 0; width: 27.3%; padding: 1.08cqw; border-radius: 1.8cqw; }
+.ipad img { border-radius: .65cqw; }
+.ipad .camera { top: .32cqw; width: .34cqw; aspect-ratio: 1; background: #414247; }
+.iphone {
+  bottom: 0;
+  right: 4.3%;
+  width: 14.8%;
+  padding: .49cqw;
+  border-radius: 2.48cqw;
+  background: #040404;
+  border-color: #686564;
+}
+.iphone img { border-radius: 1.82cqw; }
+.iphone .camera { top: .95cqw; width: 4cqw; height: 1cqw; background: black; border-radius: 2cqw; }
+.iphone::after {
+  content: "";
+  position: absolute;
+  inset: auto 33% .93cqw;
+  height: .14cqw;
+  border-radius: 5px;
+  background: #fff;
+}
+.view-label { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.55rem; font-size: .9rem; font-weight: 600; }
+.view-label .icon { width: 17px; }
+.viewer { background: #080b14; color: white; border: 0; border-radius: .875rem; padding: 0; max-width: 96vw; max-height: 94dvh; }
+.viewer::backdrop { background: #100e0cd9; }
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer-bar { display: flex; align-items: center; gap: 1rem; padding: .35rem .65rem .35rem 1rem; flex-wrap: wrap; }
+.viewer-bar .original, .viewer-bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.viewer-bar .original { margin-left: auto; gap: .35rem; font-size: .875rem; }
+.viewer-bar button { width: 44px; border-radius: 50%; background: #242936; }
+.viewer-bar button:focus-visible { outline-color: #f8bc97; }
+.viewer-image img { max-height: calc(94dvh - 60px); margin-inline: auto; object-fit: contain; }
+
+/* All five versions and the recipe list work without scripts. */
+.market-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+.market-picker label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48rem;
+  flex: 1;
+  padding: .55rem;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  font-size: .945rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.country-flag { width: 1.35rem; height: .92rem; border-radius: .16rem; overflow: hidden; }
+.country-flag svg { width: 100%; height: 100%; }
+.market-picker label:hover { border-color: var(--ink); }
+.market-picker input:focus-visible + label { outline: 3px solid #1262ad; outline-offset: 3px; }
+.market-picker input:checked + label { background: var(--ink); color: white; border-color: var(--ink); }
+.market-sample { display: none; flex: 0 0 100%; order: 1; padding-top: .58rem; min-width: 0; }
+.market-picker input:checked + label + .market-sample { display: block; }
+.sample-window { background: radial-gradient(ellipse at 15% 0%, #23213e, #080b14 75%); color: white; border-radius: .95rem; }
+.sample-bar { display: flex; align-items: center; gap: 1.4rem; padding: .85rem 1.5rem; border-bottom: 1px solid #ffffff26; font-size: .95rem; }
+.sample-bar img { margin-right: auto; height: auto; }
+.sample-window p { font: 750 clamp(1.7rem, 3vw, 2.65rem)/1.07 var(--display); letter-spacing: -.042em; text-align: center; padding: 2.35rem .8rem 2.7rem; text-wrap: balance; }
+.market-sample dl { margin: 1rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1.35rem; }
+.market-sample dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding: .5rem 0; }
+.market-sample dt { color: var(--muted); font-size: .94rem; }
+.market-sample dd { margin: 0; font-weight: 650; }
+.market-sample code { font-size: .91rem; }
+.tips { align-items: start; }
+.recipes details { border-bottom: 1px solid var(--rule); }
+.recipes summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: 1.15rem 0;
+  font: 700 1.32rem/1.26 var(--display);
+  letter-spacing: -.03em;
+  cursor: pointer;
+  list-style: none;
+}
+.recipes details:first-child summary { padding-top: 0; }
+.recipes summary::-webkit-details-marker { display: none; }
+.recipes summary::after { content: "+"; color: var(--red); font: 500 1.65rem/1 var(--mono); }
+.recipes [open] summary::after { content: "−"; }
+.recipes code, .recipes .text-link { margin-block: .9rem 1.3rem; }
+
+@media (max-width: 1040px) {
+  .languages, .tips { grid-template-columns: minmax(0, .75fr) minmax(0, 1fr); gap: 2rem; }
+  .market-sample dl div { flex-direction: column; }
+  .market-picker label { flex-direction: column; gap: .35rem; font-size: .82rem; padding: .65rem .35rem; border-radius: .65rem; }
+  .bar nav { gap: 1.05rem; }
+}
+@media (max-width: 810px) {
+  .theme-intro, .customize, .archive-note, .languages, .tips { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .tips, .languages { gap: 1.65rem; }
+  .theme-intro p:not(.eyebrow) { font-size: 1.075rem; }
+  .customize .text-link { margin-top: .5rem; }
+  .market-sample dl div { flex-direction: row; }
+  .archive-note { padding: 1.25rem; gap: .55rem; }
+  .devices { width: 96%; }
+  .showcase { margin: 1.5rem 0 2rem; }
+}
+@media (max-width: 590px) {
+  .section-copy p:not(.eyebrow), .recipes p, .theme-intro p:not(.eyebrow), .customize p { font-size: 1rem; }
+  .byline { font-size: .94rem; }
+  .showcase { padding-top: 7%; padding-bottom: .85rem; border-radius: .9rem; }
+  .view-label { font-size: .79rem; margin-top: .9rem; }
+  .viewer-bar { gap: .55rem; padding-left: .55rem; font-size: .9rem; }
+  .viewer-bar .original { font-size: .8rem; }
+  .market-picker { gap: .3rem; }
+  .market-picker label { font-size: clamp(.72rem, 3vw, .95rem); padding-inline: .1rem; }
+  .market-sample dl div { flex-direction: column; }
+  .market-sample code { font-size: .8rem; }
+  .market-sample dl { gap: .25rem .5rem; }
+  .sample-bar { padding: .8rem; gap: .6rem; font-size: .78rem; flex-wrap: wrap; }
+  .sample-bar img { width: 74px; }
+  .recipes summary { font-size: 1.14rem; }
+  .terminal-top { padding-inline: .6rem; }
+  .terminal-top select { max-width: 61%; font-size: .83rem; }
 }

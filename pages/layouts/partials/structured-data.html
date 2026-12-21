@@ -2,6 +2,7 @@
 {{- if ne .Section "demo" -}}
   {{- $entity = merge $entity (dict
     "@type" "SoftwareSourceCode" "@id" (print site.Home.Permalink "#echopress") "name" "EchoPress"
+    "author" (dict "@type" "Person" "name" site.Params.creator "url" site.Params.profile)
     "codeRepository" site.Params.repository "programmingLanguage" "Python" "runtimePlatform" "Hugo"
     "license" (print site.Params.repository "/blob/main/LICENSE") "image" ("images/echopress.webp" | absURL)) -}}
 {{- else if .IsSection -}}

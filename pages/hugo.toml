@@ -8,6 +8,8 @@ disableAliases = true
 enableEmoji = false
 
 [params]
+  creator = "Johan Caripson"
+  profile = "https://github.com/Caripson"
   repository = "https://github.com/Caripson/EchoPress-OSS"
 
 [outputs]

@@ -1,0 +1,57 @@
+{{- $sv := eq .Params.lang "sv" -}}
+{{- $views := slice
+  (dict "device" "iMac" "width" 1088 "alt" (cond $sv "Podrins startsida med den svenska topplistan" "Podrin home page with the Swedish chart"))
+  (dict "device" "iPad" "width" 568 "alt" (cond $sv "P3 Dokumentär med omslag och minispelare" "P3 Dokumentär with cover art and the mini player"))
+  (dict "device" "iPhone" "width" 390 "alt" (cond $sv "Creepypodden i Podrins helskärmsspelare" "Creepypodden in Podrin’s full-screen player"))
+-}}
+<section class="segment themes" id="themes" aria-labelledby="theme-title">
+  <div class="theme-intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>{{ if $sv }}Exempeltema{{ else }}Example theme{{ end }}</p>
+      <h2 id="theme-title">{{ if $sv }}Möt Podrin{{ else }}Meet Podrin{{ end }}</h2>
+    </div>
+    <p>{{ if $sv }}Podrin är ett tema byggt med EchoPress. I den svenska demon kan du söka bland poddar, välja avsnitt och fälla ut spelaren i helskärm.{{ else }}Podrin is a theme built with EchoPress. In the Swedish demo you can search for shows, pick an episode and expand the player to fill the screen.{{ end }}</p>
+  </div>
+  <div class="showcase">
+    <div class="devices">
+      {{ range $views }}
+        {{ $name := lower .device }}
+        {{ $shot := resources.Get (printf "images/podrin-%s.webp" $name) }}
+        {{ $thumb := $shot.Resize (printf "%dx webp q86" .width) }}
+        {{ $small := $shot.Resize (printf "%dx webp q84" (div .width 2)) }}
+        <a class="device {{ $name }}" href="{{ $shot.RelPermalink }}" data-device="{{ .device }}"
+          aria-label="{{ if $sv }}Förstora skärmdump för{{ else }}Enlarge screenshot for{{ end }} {{ .device }} – {{ .alt }}">
+          <img width="{{ $shot.Width }}" height="{{ $shot.Height }}" loading="lazy"
+            src="{{ $thumb.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $thumb.RelPermalink }} {{ $thumb.Width }}w"
+            sizes="{{ if eq $name "imac" }}(max-width: 810px) 57vw, (max-width: 1250px) 53vw, 656px{{ else if eq $name "ipad" }}(max-width: 1250px) 21vw, 250px{{ else }}(max-width: 1250px) 12vw, 135px{{ end }}"
+            alt="{{ .alt }}" decoding="async">
+          <span class="camera"></span>
+          {{ if eq $name "imac" }}<span class="stand"></span>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+    <p class="view-label">{{ partial "icon.html" "zoom" }}{{ if $sv }}Välj en skärm för att förstora{{ else }}Select a screen to enlarge{{ end }}</p>
+  </div>
+  <dialog class="viewer" aria-labelledby="view-title">
+    <div class="viewer-bar">
+      <strong id="view-title"></strong>
+      <a class="original" href="{{ "images/podrin-imac.webp" | relURL }}">{{ if $sv }}Full storlek{{ else }}Full size{{ end }} {{ partial "icon.html" "external" }}</a>
+      <button type="button" aria-label="{{ if $sv }}Stäng{{ else }}Close{{ end }}" autofocus>{{ partial "icon.html" "close" }}</button>
+    </div>
+    <div class="viewer-image"></div>
+  </dialog>
+  <div class="customize">
+    <div>
+      <h3>{{ if $sv }}Gör ett eget tema{{ else }}Make your own theme{{ end }}</h3>
+      <p>{{ if $sv }}Byt färger och typsnitt i en CSS-fil eller bygg en helt egen startsida i Hugo. Prova temat Paper och behåll sökningen, spelaren och alla fem språken.{{ else }}Change colors and fonts in one CSS file or design a new home page in Hugo. Try the Paper theme and keep the search, player and all five languages.{{ end }}</p>
+    </div>
+    <div>
+      <a class="command-link" href="#start" data-command="make multisite-preview THEME=paper"><code>make multisite-preview THEME=paper</code></a>
+      {{ $paper := cond $sv "images/paper-se.webp" "images/paper-us.webp" }}
+      <a class="text-link paper-link" href="{{ $paper | relURL }}" data-preview="Paper · {{ if $sv }}Svenska{{ else }}English{{ end }}">
+        {{ partial "icon.html" "zoom" }} {{ if $sv }}Förhandsvisa Paper{{ else }}Preview Paper{{ end }}
+      </a>
+      <a class="text-link" href="{{ site.Params.repository }}/blob/main/docs/{{ if $sv }}guide-sv.md#teman{{ else }}themes.md{{ end }}">{{ if $sv }}Skapa ditt första tema{{ else }}Create your first theme{{ end }} {{ partial "icon.html" "external" }}</a>
+    </div>
+  </div>
+</section>

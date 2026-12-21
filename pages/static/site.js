@@ -49,3 +49,53 @@ if (copy && navigator.clipboard) {
     reset = setTimeout(() => { label.textContent = idle; }, 2500);
   });
 }
+
+// Screenshot links still open the original images without dialog support.
+const viewer = document.querySelector(".viewer");
+if (viewer?.showModal) {
+  const full = new Image();
+  viewer.querySelector(".viewer-image").append(full);
+  const links = Array.from(document.querySelectorAll("a[data-device], a[data-preview]"));
+  let current = 0;
+  const show = (index) => {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    full.src = link.href;
+    full.alt = link.querySelector("img")?.alt || link.dataset.preview;
+    viewer.querySelector("#view-title").textContent = link.dataset.preview || "Podrin · " + link.dataset.device;
+    viewer.querySelector(".original").href = link.href;
+  };
+  links.forEach((link, index) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") show(current + 1);
+    if (event.key === "ArrowLeft") show(current - 1);
+  });
+}
+
+const example = document.querySelector("#example");
+if (example) {
+  example.hidden = false;
+  for (const link of document.querySelectorAll("[data-command]")) {
+    link.addEventListener("click", () => {
+      example.value = link.dataset.command;
+      example.dispatchEvent(new Event("change"));
+    });
+  }
+  example.addEventListener("change", () => {
+    const option = example.selectedOptions[0];
+    document.querySelector("#example-command").textContent = option.value;
+    document.querySelector("#preview-location").textContent = option.dataset.location;
+  });
+}

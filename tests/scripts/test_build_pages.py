@@ -174,3 +174,49 @@ def test_theme_rejects_symlink_before_publishing(source, shows):
     with pytest.raises(ValueError, match="symlink in Podrin theme"):
         pages.build_pages(BASE, shows, root=source)
     assert not (source / "build/pages").exists()
+
+
+def test_guide_shows_themes_author_and_real_translation_labels(rendered, source):
+    import tomllib
+
+    for language, selected in (("", "us"), ("sv", "se")):
+        path = rendered / language / "index.html"
+        doc = _Document(path)
+        html = path.read_text("utf-8")
+        assert doc.schema[0]["author"]["name"] == "Johan Caripson"
+        assert any(tag.get("rel") == "author" for tag in doc.tags["a"])
+        assert "make multisite-preview THEME=paper" in html
+        assert "SQLite" in html and "data/archive/" in html
+        assert {tag.get("id") for tag in doc.tags["section"]} >= {
+            "themes",
+            "languages",
+            "how",
+            "tips",
+            "start",
+        }
+        shots = {
+            link["data-device"]: link["href"] for link in doc.tags["a"] if "data-device" in link
+        }
+        assert set(shots) == {"iMac", "iPad", "iPhone"}
+        for device, url in shots.items():
+            assert url.endswith(f"/images/podrin-{device.lower()}.webp")
+        controls = [i for i in doc.tags["input"] if i.get("name") == "market"]
+        assert [i["value"] for i in controls if "checked" in i] == [selected]
+        assert [i["value"] for i in controls] == list(pages.MARKETS)
+        for key in pages.MARKETS:
+            data = tomllib.loads((source / f"site/i18n/{key}.toml").read_text("utf-8"))
+            assert data["mosaic_title"]["other"] in html
+            assert f"site/public/{key}/" in html and f"_index.{key}.md" in html
+
+
+def test_guide_does_not_publish_site_settings(source, shows):
+    config = source / "site/hugo.toml"
+    config.write_text(config.read_text().replace("se.example.org", "private.example.org"))
+    output = pages.build_pages(BASE, shows, root=source)
+    for page in [output / "index.html", output / "sv/index.html"]:
+        assert "private.example.org" not in page.read_text()
+    foreign = source / "site/i18n/fi.toml"
+    foreign.unlink()
+    foreign.symlink_to(config)
+    with pytest.raises(ValueError, match="symlink"):
+        pages.build_pages(BASE, shows, root=source)

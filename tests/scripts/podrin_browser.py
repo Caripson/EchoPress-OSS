@@ -1,4 +1,4 @@
-"""Optional Chromium integration tests. Run with make test-player."""
+"""Optional Chromium tests for the demo and guide. Run with make test-player."""
 
 import io
 import os
@@ -152,3 +152,56 @@ def test_podrin_player(browser, mobile, source, shows, silence):
         assert not errors
     finally:
         page.close()
+
+
+def test_project_guide(browser, source, shows):
+    output = build_pages.build_pages(BASE, shows, root=source)
+
+    def serve(route):
+        if route.request.url.startswith(BASE):
+            path = output / urlsplit(route.request.url).path.removeprefix(urlsplit(BASE).path)
+            route.fulfill(path=path / "index.html" if path.is_dir() else path)
+        else:
+            route.abort()
+
+    for locale, width in [("", 820), ("sv/", 390)]:
+        page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        page.route("**/*", serve)
+        try:
+            page.goto(BASE + locale)
+            page.evaluate("document.fonts.ready")
+            assert page.evaluate("document.documentElement.scrollWidth") == width
+            expect(page.locator("a[rel=author]")).to_have_text("Johan Caripson")
+            if not locale:
+                logo = page.locator(".masthead .brand").bounding_box()
+                menu = page.locator(".section-nav").bounding_box()
+                assert logo["x"] + logo["width"] < menu["x"]
+            for device in ("iMac", "iPad", "iPhone"):
+                link = page.locator(f'[data-device="{device}"]')
+                link.click()
+                expect(page.locator("dialog")).to_be_visible()
+                expect(page.locator("#view-title")).to_contain_text(device)
+                page.locator("dialog img").evaluate("img => img.decode()")
+                page.keyboard.press("Escape")
+                expect(link).to_be_focused()
+
+            page.locator(".paper-link").click()
+            expect(page.locator("#view-title")).to_contain_text("Paper")
+            page.locator("dialog button").click()
+            page.locator(".customize [data-command]").click()
+            expect(page.locator("#example-command")).to_have_text(
+                "make multisite-preview THEME=paper"
+            )
+            expect(page.locator("#preview-location")).to_have_text("http://127.0.0.1:1320/")
+            page.locator("#languages [data-command]").click()
+            expect(page.locator("#example-command")).to_have_text("make multisite-preview")
+            page.locator("#example").select_option(index=0)
+            expect(page.locator("#example-command")).to_have_text("make demo-preview")
+            expect(page.locator("#preview-location")).to_have_text("http://127.0.0.1:1314/")
+            for country in build_pages.MARKETS:
+                page.locator(f'label[for="market-{country}"]').click()
+                expect(page.locator(".market-sample:visible")).to_contain_text(
+                    f"_index.{country}.md"
+                )
+        finally:
+            page.close()

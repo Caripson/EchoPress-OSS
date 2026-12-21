@@ -27,6 +27,12 @@ Open a show from the chart, a category or the search results. The bottom bar sta
 
 Playback starts on demand. The browser requests artwork from Apple and audio from the publisher. Podrin saves playback speed and the last playback position in the browser’s local storage. With JavaScript disabled, each episode has a native audio control.
 
+## Project screenshots and guides
+
+The English and Swedish project pages introduce Johan Caripson, [custom themes](themes.md), [the local archive](local-archive.md) and [multilingual builds](multisite.md). The language selector reads five sets of labels from the multisite theme. Selecting a language there previews the interface. The live demo remains Swedish.
+
+The [device gallery](../pages/layouts/partials/themes.html) shows real browser captures of the public demo. They are static illustrations. The charts below the gallery and in the demo update weekly. To refresh the images, capture the home page at 1792 × 1008, a show with its mini player at 820 × 1110 and an expanded player at 393 × 852 CSS pixels. Use a clean browser context, wait for covers to load and save optimized WebP files as `pages/static/images/podrin-{imac,ipad,iphone}.webp`. Hugo generates smaller previews. Frame styling lives in `pages/static/style.css`. Capture the two Paper previews from `make multisite-preview THEME=paper` at 1180 × 800 CSS pixels on ports 1320 and 1321. The files are `paper-se.webp` and `paper-us.webp`.
+
 ## Deploy a fork
 
 1. Edit `params.repository` in [pages/hugo.toml](../pages/hugo.toml) and the clone command in [the project template](../pages/layouts/partials/project.html) for your fork.
@@ -43,7 +49,7 @@ GitHub can [disable scheduled workflows after 60 days of repository inactivity](
 The generator calls EchoPress chart discovery for the Swedish top 20 and resolves each feed. It consults the Swedish override and exclusion files. It does not expand genre charts or add other shows from the override file. A missing feed, duplicate or unplayable episode can reduce the total.
 
 - [echopress/demo.py](../echopress/demo.py) restricts feed downloads and redirects to approved HTTPS hosts. It extracts up to three entries per show, strips HTML from excerpts and skips duplicate audio entries. Feed downloads are limited to 16 MiB each.
-- [scripts/build_pages.py](../scripts/build_pages.py) renders a fresh temporary Hugo source tree. It copies only the listed Podrin partials, the Swedish translations, two SVGs, CSS and JavaScript from `site/`. No feed caches, transcripts, API exports, secret files or previous project outputs are used.
+- [scripts/build_pages.py](../scripts/build_pages.py) renders a fresh temporary Hugo source tree. It reads only the language names, locales and selected interface strings for the language preview. It copies only the listed Podrin partials, the Swedish translations, two SVGs, CSS and JavaScript from `site/`. No feed caches, transcripts, API exports, secret files or previous project outputs are used.
 - [scripts/check_pages.py](../scripts/check_pages.py) checks the page set, sitemap, metadata, structured data, internal links, search index, player controls, artwork and audio sources before the upload. A build with fewer than ten playable shows fails to protect the last good deployment from a widespread upstream outage.
 - The deployment job receives the validated Pages artifact. It is the only Pages job with permission to deploy. No repository write permission is needed.
 

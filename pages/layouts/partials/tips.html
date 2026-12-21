@@ -1,0 +1,35 @@
+{{- $sv := eq .Params.lang "sv" -}}
+<section class="segment tips" id="tips" aria-labelledby="tips-title">
+  <div class="section-copy">
+    <h2 id="tips-title">{{ if $sv }}Knepen bakom Podrin{{ else }}Behind the scenes at Podrin{{ end }}</h2>
+    <p>{{ if $sv }}När katalogen växer kan du låta EchoPress lägga tiden på de flöden och sidor som faktiskt ändras. Kommandona här utgår från en lokal katalog med innehåll.{{ else }}As the catalog grows, EchoPress can focus on the feeds and pages that change. These commands assume you’ve populated a local catalog.{{ end }}</p>
+    <a class="text-link" href="{{ site.Params.repository }}/blob/main/docs/{{ if $sv }}guide-sv.md#knep-för-större-kataloger{{ else }}local-archive.md#recipes{{ end }}">{{ if $sv }}Alla kommandon{{ else }}See the recipes{{ end }} {{ partial "icon.html" "external" }}</a>
+  </div>
+  <div class="recipes">
+    <details open>
+      <summary>{{ if $sv }}Hur ofta behöver ett flöde läsas?{{ else }}How often should a feed be checked?{{ end }}</summary>
+      <p>{{ if $sv }}Kön prioriterar aktiva poddar. Ett nytt flöde kan kollas efter en timme, ett vilande efter 30 dagar. Med ETag och Last-Modified kan servern svara 304 när inget har ändrats.{{ else }}The queue prioritizes active shows. A new feed may be checked in an hour and a dormant one in 30 days. With ETag and Last-Modified a server can return 304 when nothing has changed.{{ end }}</p>
+      <code>make feeds-due-stats</code>
+    </details>
+    <details>
+      <summary>{{ if $sv }}Kan jag uppdatera en enda kategori?{{ else }}Can I refresh just one category?{{ end }}</summary>
+      <p>{{ if $sv }}Hämta bara den del av topplistan du behöver. Körningen sparar vilka kategorier och poddar som berörs så att du kan bygga om just de sidorna.{{ else }}Refresh one part of the chart. The run records which categories and podcasts it touched so you can regenerate just those pages.{{ end }}</p>
+      <code>make archive-update-partial SITE=se GENRES=nyheter</code>
+    </details>
+    <details>
+      <summary>{{ if $sv }}Hur får jag ut nya avsnitt snabbare?{{ else }}Can I publish episodes between builds?{{ end }}</summary>
+      <p>{{ if $sv }}Exportera ändrade avsnittslistor till JSON. Podrin läser in dem när sidan öppnas. Bekräfta exporten först efter en lyckad uppladdning så går det att försöka igen om den misslyckas.{{ else }}Export changed episode lists to JSON. Podrin loads them when the page opens. Confirm the export after the upload succeeds so you can retry a failed upload.{{ end }}</p>
+      <code>make api-export-dirty-stage SITE=se</code>
+    </details>
+    <details>
+      <summary>{{ if $sv }}Vad händer när en ljudlänk går sönder?{{ else }}What if an audio link breaks?{{ end }}</summary>
+      <p>{{ if $sv }}Granska vilka mediefiler som står på tur utan att anropa utgivarna. En riktig kontroll börjar med HTTP HEAD och kan sedan begära en liten del av filen.{{ else }}Preview the media checks without contacting publishers. A live check starts with HTTP HEAD and can then request a small byte range.{{ end }}</p>
+      <code>make media-health-dry-run SITE=se LIMIT=5</code>
+    </details>
+    <details>
+      <summary>{{ if $sv }}Kan jag rätta ett felaktigt RSS-flöde?{{ else }}Can I correct a bad RSS address?{{ end }}</summary>
+      <p>{{ if $sv }}Ange poddens id och rätt RSS-adress i landets inställningar. Där finns även listor för poddar som ska hoppas över eller kontrolleras oftare.{{ else }}Set the show ID and correct RSS address in the country’s settings. There are also lists for skipping shows and checking selected feeds more often.{{ end }}</p>
+      <a class="text-link" href="{{ site.Params.repository }}/tree/main/site/config">{{ if $sv }}Se inställningarna{{ else }}Browse the settings{{ end }} {{ partial "icon.html" "external" }}</a>
+    </details>
+  </div>
+</section>

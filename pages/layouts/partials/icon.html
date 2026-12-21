@@ -4,6 +4,9 @@
   {{ else if eq . "external" }}<path d="M5 19 19 5M6 5h13v13"/>
   {{ else if eq . "play" }}<path fill="currentColor" stroke-linejoin="round" d="M7 4v16l13-8Z"/>
   {{ else if eq . "down" }}<path d="m6 9 6 6 6-6"/>
+  {{ else if eq . "close" }}<path d="M5 5l14 14M5 19 19 5"/>
+  {{ else if eq . "zoom" }}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+  {{ else if eq . "database" }}<ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5M3.5 12a8.5 3 0 0 0 17 0"/>
   {{ else if eq . "search" }}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
   {{ else if eq . "rss" }}<path d="M4 4c9 0 16 7 16 16M4 10c6 0 10 4 10 10"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/>
   {{ else if eq . "sound" }}<path d="M3 9v6m4-9v12m5-15v18m5-15v12m4-9v6"/>

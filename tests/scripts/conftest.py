@@ -46,7 +46,7 @@ def source(tmp_path):
     if not shutil.which(os.getenv("HUGO", "hugo")):
         pytest.skip("Install Hugo to run the Pages integration tests")
     shutil.copytree(pages.ROOT / "pages", tmp_path / "pages")
-    paths = ["i18n/se.toml"]
+    paths = ["hugo.toml", *(f"i18n/{key}.toml" for key in pages.MARKETS)]
     paths.extend(f"static/{name}" for name in pages.PODRIN_STATIC)
     paths.extend(f"layouts/partials/{name}.html" for name in pages.PODRIN_PARTIALS)
     for path in paths:

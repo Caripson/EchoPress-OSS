@@ -12,4 +12,6 @@ The [MIT license](LICENSE) covers the original EchoPress source and documentatio
 
 The live example uses [Apple Podcasts charts](https://podcasts.apple.com/se/charts) and public publisher RSS feeds. Artwork and audio load from third parties. The code license does not grant rights to podcast names, artwork, episode text, audio, transcripts or third-party marks. Each publisher retains its rights to its content. Check the terms for your sources before publishing your own directory.
 
+The device illustrations show screenshots of the Podrin demo in browser viewports sized for iMac, iPad and iPhone. The podcast covers shown in those screenshots belong to their respective owners.
+
 EchoPress is an independent project. References to Apple Podcasts and GitHub identify the services used by the example.

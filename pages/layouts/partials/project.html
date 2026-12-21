@@ -6,18 +6,21 @@
       <p class="eyebrow">{{ partial "icon.html" "sound" }}{{ .Params.label }}</p>
       <h1>{{ .Params.headline }} <span>{{ .Params.subject }}</span></h1>
       <p class="lead">{{ .Params.lead }}</p>
+      <p class="byline">{{ if $sv }}Byggt av{{ else }}Built by{{ end }} <a rel="author" href="{{ site.Params.profile }}">{{ site.Params.creator }}</a></p>
       <div class="actions">
         <a class="button" href="{{ $demo.RelPermalink }}">{{ partial "icon.html" "play" }}{{ .Params.try }}</a>
         <a class="button secondary" href="#start">{{ partial "icon.html" "code" }}{{ .Params.start }}</a>
       </div>
     </div>
     {{ $hero := resources.Get "images/echopress.webp" }}
+    {{ $mobile := $hero.Resize "608x webp q80" }}
     {{ $small := $hero.Resize "768x webp q82" }}
     <img class="illustration" src="{{ $hero.RelPermalink }}" width="{{ $hero.Width }}" height="{{ $hero.Height }}"
-      srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $hero.RelPermalink }} {{ $hero.Width }}w"
-      sizes="(max-width: 590px) 87vw, (max-width: 810px) 464px, (max-width: 1354px) 44vw, 592px"
+      srcset="{{ $mobile.RelPermalink }} {{ $mobile.Width }}w, {{ $small.RelPermalink }} {{ $small.Width }}w, {{ $hero.RelPermalink }} {{ $hero.Width }}w"
+      sizes="(max-width: 590px) calc(94vw - 34px), (max-width: 810px) 464px, (max-width: 1354px) 44vw, 592px"
       fetchpriority="high" alt="">
   </section>
+  {{ partial "themes.html" . }}
   <section class="segment highlights" aria-labelledby="trending">
     <div class="heading-row">
       <div>
@@ -27,8 +30,8 @@
       <a class="text-link" href="{{ $demo.RelPermalink }}">{{ .Params.view }} {{ partial "icon.html" "arrow" }}</a>
     </div>
     <ol class="cards">
-      {{ range $index, $show := first 5 $demo.RegularPages.ByWeight }}
-        {{ partial "card.html" (dict "show" $show "lazy" (ge $index 3)) }}
+      {{ range $show := first 5 $demo.RegularPages.ByWeight }}
+        {{ partial "card.html" (dict "show" $show "lazy" true) }}
       {{ end }}
     </ol>
     <p class="chart-note">
@@ -40,22 +43,35 @@
     <ol>
       {{ range $n, $step := .Params.steps }}
         <li>
-          <div class="step-header">{{ partial "icon.html" (index (slice "rss" "sound" "window") $n) }}<span>{{ printf "%02d" (add $n 1) }}</span></div>
+          <div class="step-header">{{ partial "icon.html" (index (slice "rss" "database" "window") $n) }}<span>{{ printf "%02d" (add $n 1) }}</span></div>
           <h3>{{ $step.title }}</h3>
           <p>{{ $step.text }}</p>
         </li>
       {{ end }}
     </ol>
+    <aside class="archive-note">
+      <div>
+        <h3>{{ if $sv }}Var finns SQLite?{{ else }}Where does SQLite fit in?{{ end }}</h3>
+        <p>{{ if $sv }}EchoPress använder filarkivet i vanliga byggen. Den äldre SQLite-modulen finns kvar för egna Python-skript. I guiden kan du prova båda med testdata.{{ else }}Regular builds use the file archive. The older SQLite module is still available for custom Python scripts. The guide lets you try both with sample data.{{ end }}</p>
+      </div>
+      <a class="text-link" href="{{ site.Params.repository }}/blob/main/docs/{{ if $sv }}guide-sv.md#den-lokala-databasen{{ else }}local-archive.md{{ end }}">{{ if $sv }}Utforska databasen{{ else }}Explore the database{{ end }} {{ partial "icon.html" "external" }}</a>
+    </aside>
   </section>
+  {{ partial "languages.html" . }}
+  {{ partial "tips.html" . }}
   <section class="segment setup" id="start">
     <div>
       <h2>{{ .Params.install }}</h2>
       <p>{{ .Params.prerequisites }}</p>
-      <a class="text-link" href="{{ site.Params.repository }}#quick-start">{{ .Params.docs }} {{ partial "icon.html" "external" }}</a>
+      <a class="text-link" href="{{ site.Params.repository }}{{ if $sv }}/blob/main/docs/guide-sv.md#prova-lokalt{{ else }}#quick-start{{ end }}">{{ .Params.docs }} {{ partial "icon.html" "external" }}</a>
     </div>
     <div class="terminal">
       <div class="terminal-top">
-        <span>{{ partial "icon.html" "code" }} Terminal</span>
+        <select id="example" hidden aria-label="{{ if $sv }}Välj exempel{{ else }}Choose an example{{ end }}">
+          <option value="make demo-preview" data-location="http://127.0.0.1:1314/">Podrin · {{ if $sv }}Live-demo{{ else }}Live demo{{ end }}</option>
+          <option value="make multisite-preview" data-location="http://127.0.0.1:1320/">Podrin · {{ if $sv }}Fem språk{{ else }}Five languages{{ end }}</option>
+          <option value="make multisite-preview THEME=paper" data-location="http://127.0.0.1:1320/">Paper · {{ if $sv }}Fem språk{{ else }}Five languages{{ end }}</option>
+        </select>
         <button type="button" data-copy hidden>{{ partial "icon.html" "copy" }} <span aria-live="polite">{{ if $sv }}Kopiera{{ else }}Copy{{ end }}</span></button>
       </div>
       <pre tabindex="0"><code id="commands">git clone {{ site.Params.repository }}.git
@@ -63,8 +79,8 @@ cd EchoPress-OSS
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-demo.txt
-make demo-preview</code></pre>
-      <p>{{ .Params.note }} · <code>http://127.0.0.1:1314/</code></p>
+<span id="example-command">make demo-preview</span></code></pre>
+      <p>{{ .Params.note }} · <code id="preview-location">http://127.0.0.1:1314/</code></p>
     </div>
   </section>
 </div>

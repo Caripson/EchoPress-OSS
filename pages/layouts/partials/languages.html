@@ -1,0 +1,34 @@
+{{- $sv := eq .Params.lang "sv" -}}
+{{- $default := cond $sv "se" "us" -}}
+<section class="segment languages" id="languages" aria-labelledby="language-title">
+  <div class="section-copy">
+    <p class="eyebrow">{{ partial "icon.html" "globe" }} Hugo Multihost</p>
+    <h2 id="language-title">{{ if $sv }}Fem språk i ett bygge{{ else }}Five languages in one build{{ end }}</h2>
+    <p>{{ if $sv }}Ge varje land en egen domän, topplista och sökning. Hugo översätter gränssnittet med språkfiler. Poddens titel, beskrivning och ljud behåller originalspråket.{{ else }}Give each country its own domain, chart and search index. Hugo uses translation files for the interface. Show titles, descriptions and audio stay in the publisher’s language.{{ end }}</p>
+    <p>{{ if $sv }}Välj ett språk och se hur menyn och filnamnen ändras.{{ else }}Pick a language to see how the menu and file names change.{{ end }}</p>
+    <a class="command-link" href="#start" data-command="make multisite-preview"><code>make multisite-preview</code></a>
+    <a class="text-link" href="{{ site.Params.repository }}/blob/main/docs/{{ if $sv }}guide-sv.md#fem-språk{{ else }}multisite.md{{ end }}">{{ if $sv }}Bygg flera sajter{{ else }}Build multiple sites{{ end }} {{ partial "icon.html" "external" }}</a>
+  </div>
+  <fieldset class="market-picker">
+    <legend class="sr-only">{{ if $sv }}Förhandsvisa ett språk{{ else }}Preview a language{{ end }}</legend>
+    {{ range site.Data.markets }}
+      <input class="sr-only" type="radio" name="market" id="market-{{ .key }}" value="{{ .key }}" aria-controls="sample-{{ .key }}" {{ if eq .key $default }}checked{{ end }}>
+      <label for="market-{{ .key }}" lang="{{ .locale }}">{{ partial "country-flag.html" (dict "country" .key) }}{{ .name }}</label>
+      <div class="market-sample" id="sample-{{ .key }}">
+        <div class="sample-window" lang="{{ .locale }}">
+          <div class="sample-bar">
+            <img src="{{ "demo/assets/logo.svg" | relURL }}" alt="Podrin" width="104" height="40" loading="lazy">
+            <span>{{ .charts }}</span><span>{{ .categories }}</span>
+          </div>
+          <p>{{ .headline }}</p>
+        </div>
+        <dl>
+          <div><dt>{{ if $sv }}Språkkod{{ else }}Locale{{ end }}</dt><dd><code>{{ .locale }}</code></dd></div>
+          <div><dt>{{ if $sv }}Kategori{{ else }}Category{{ end }}</dt><dd lang="{{ .locale }}">{{ .news }}</dd></div>
+          <div><dt>Markdown</dt><dd><code>_index.{{ .key }}.md</code></dd></div>
+          <div><dt>{{ if $sv }}Färdig sajt{{ else }}Output{{ end }}</dt><dd><code>site/public/{{ .key }}/</code></dd></div>
+        </dl>
+      </div>
+    {{ end }}
+  </fieldset>
+</section>

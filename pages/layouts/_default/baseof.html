@@ -16,8 +16,14 @@
           <a class="menu-link" href="{{ $home }}">{{ partial "icon.html" "back" }} Om EchoPress</a>
           <a class="menu-link" href="{{ "demo/" | relURL }}" {{ if .IsSection }}aria-current="page"{{ end }}>Poddtoppen</a>
         {{ else }}
-          <a class="menu-link" href="#how">{{ .Params.process }}</a>
-          <a class="menu-link" href="#start">{{ .Params.start }}</a>
+          {{ if ne .Kind "404" }}
+          <div class="section-nav">
+            <a class="menu-link" href="#themes">{{ if $sv }}Teman{{ else }}Themes{{ end }}</a>
+            <a class="menu-link" href="#how">{{ if $sv }}Databas{{ else }}Database{{ end }}</a>
+            <a class="menu-link" href="#languages">{{ if $sv }}Fem språk{{ else }}Languages{{ end }}</a>
+            <a class="menu-link" href="#tips">Tips</a>
+          </div>
+          {{ end }}
           <a class="menu-link" href="{{ "demo/" | relURL }}">Demo</a>
         {{ end }}
         {{ if not $demo }}

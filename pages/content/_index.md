@@ -1,27 +1,27 @@
 ---
-title: EchoPress – Open-source podcast directory generator
-description: Build a searchable podcast directory with Python and Hugo. Explore a live Swedish chart, play episodes and get the source code.
+title: EchoPress – Open-source multilingual podcast directory generator
+description: Build a podcast directory with Python and Hugo. Try Podrin, create your own theme and publish in five languages from one local database. By Johan Caripson.
 params:
   lang: en
-  label: Open-source site generator
+  label: Open source · Python + Hugo
   headline: Build your own
   subject: podcast directory.
-  lead: EchoPress uses Python and Hugo to turn Apple Podcasts charts and RSS feeds into fast, searchable websites.
-  try: Explore the demo
+  lead: EchoPress brings podcast charts and RSS feeds into one local database. Choose a theme and publish searchable sites in five languages from the same catalog.
+  try: Try Podrin
   start: Get started
   demoTitle: Trending in Sweden
-  featured: Live demo
+  featured: In the live demo
   view: View all podcasts
-  process: How it works
+  process: One local database for all your sites
   steps:
-    - title: Discover shows
-      text: Pick a country and pull its Apple Podcasts chart. Filter by genre or supply an RSS feed when a listing needs one.
-    - title: Read the feeds
-      text: EchoPress matches shows to their feeds, checks for new episodes and saves titles, artwork links and audio URLs.
-    - title: Publish static pages
-      text: Hugo renders the directory, show pages and sitemap. Serve the result on GitHub Pages or another static host.
+    - title: One feed, one show
+      text: A podcast can appear on both the Swedish and US charts. EchoPress recognizes its RSS address and stores the show once. Each country keeps its own ranking and chart history.
+    - title: Read it in a text editor
+      text: Open data/archive/ to inspect shows and episodes in JSON and JSONL files. See the latest snapshot, follow new episodes and check what changed in each run.
+    - title: Publish on a static host
+      text: Hugo builds the pages, search indexes and sitemaps. Small JSON files can bring in new episodes. If a file is unavailable, visitors can still read the static page.
   install: Run it locally
-  prerequisites: You’ll need Python 3.11 or newer, Hugo 0.148.2, Git and Make. The demo reads public feeds without API keys.
+  prerequisites: Install Python 3.11 or later, Hugo Extended 0.148.2, Git and Make. Try the Swedish demo with live feeds or the offline example in five languages. Both work without API keys.
   docs: Read the setup guide
   note: Open the local demo
   contribute: Contribute

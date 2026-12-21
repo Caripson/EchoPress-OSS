@@ -44,7 +44,8 @@ def test_podrin_assets_trigger_pages_build():
     paths = _workflow()["on"]["push"]["paths"]
     assert {
         "site/layouts/partials/**",
-        "site/i18n/se.toml",
+        "site/i18n/*.toml",
+        "site/hugo.toml",
         "site/static/css/site.css",
         "site/static/js/site.js",
         "site/static/*.svg",

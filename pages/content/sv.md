@@ -1,28 +1,28 @@
 ---
-title: EchoPress – Bygg en poddkatalog med öppen källkod
-description: Skapa en sökbar poddkatalog med Python och Hugo. Utforska den svenska topplistan, lyssna på avsnitt och hämta källkoden.
+title: EchoPress – Bygg en flerspråkig poddkatalog med öppen källkod
+description: Bygg en poddkatalog med Python och Hugo. Prova Podrin, skapa ett eget tema och publicera på fem språk från en lokal databas. Av Johan Caripson.
 layout: project
 params:
   lang: sv
-  label: Öppen källkod för poddar
+  label: Öppen källkod · Python + Hugo
   headline: Bygg din egen
   subject: poddkatalog.
-  lead: EchoPress bygger snabba, sökbara webbplatser av topplistor från Apple Podcasts och RSS-flöden med hjälp av Python och Hugo.
-  try: Utforska demon
+  lead: EchoPress samlar topplistor och RSS-flöden i en lokal databas. Välj ett tema och bygg sökbara poddsajter på fem språk från samma katalog.
+  try: Prova Podrin
   start: Kom igång
   demoTitle: Populärt i Sverige
-  featured: Live-demo
+  featured: I demon just nu
   view: Visa alla poddar
-  process: Så fungerar det
+  process: En lokal databas för alla sajter
   steps:
-    - title: Hitta poddar
-      text: Välj land och hämta topplistan från Apple Podcasts. Filtrera efter genre eller lägg till ett RSS-flöde om det saknas.
-    - title: Läs in avsnitt
-      text: EchoPress kopplar varje podd till sitt flöde, letar efter nya avsnitt och sparar titlar och länkar till omslag och ljud.
-    - title: Publicera statiska sidor
-      text: Hugo bygger katalogen, poddsidorna och sidkartan. Lägg dem på GitHub Pages eller en annan webbserver.
+    - title: Ett flöde, en podd
+      text: En podd kan ligga på både den svenska och den amerikanska topplistan. EchoPress känner igen RSS-adressen och sparar podden en gång. Varje land har sin egen placering och historik.
+    - title: Öppna arkivet i en texteditor
+      text: I data/archive/ ligger poddar och avsnitt som JSON och JSONL. Du kan läsa det senaste innehållet, följa nya avsnitt och se vad som ändrades vid varje körning.
+    - title: Publicera utan databasserver
+      text: Hugo bygger sidor, sökindex och sidkartor. Nya avsnitt kan hämtas från små JSON-filer. Om en fil saknas kan besökaren fortfarande läsa den statiska sidan.
   install: Kör lokalt
-  prerequisites: Du behöver Python 3.11 eller senare, Hugo 0.148.2, Git och Make. Demon använder öppna flöden och kräver inga API-nycklar.
+  prerequisites: Installera Python 3.11 eller senare, Hugo Extended 0.148.2, Git och Make. Välj mellan den svenska demon med riktiga flöden och ett lokalt exempel med fem språk. Båda fungerar utan API-nycklar.
   docs: Läs installationsguiden
   note: Öppna den lokala demon
   contribute: Bidra

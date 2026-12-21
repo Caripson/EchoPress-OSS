@@ -5,10 +5,14 @@
 {{- $cover := partial "podrin-art.html" (dict "show" $show "size" $size) -}}
 {{- if not $show.Params.art }}{{ $cover = $fallback }}{{ end -}}
 <img {{ if not .podrin }}class="cover"{{ end }} src="{{ $cover }}" data-fallback="{{ $fallback }}" {{ if ne $cover $original }}data-original="{{ $original }}"{{ end }}
-  {{ if and .podrin (eq $size 400) (ne $cover $original) }}
+  {{ if and (eq $size 400) (ne $cover $original) }}
     {{- $small := partial "podrin-art.html" (dict "show" $show "size" 200) -}}
     {{- $medium := partial "podrin-art.html" (dict "show" $show "size" 320) -}}
     srcset="{{ $small }} 200w, {{ $medium }} 320w, {{ $cover }} 400w"
+    {{ if .podrin }}
     sizes="(min-width: 1400px) 203px, (min-width: 1232px) 264px, (min-width: 960px) calc(25vw - 44px), (min-width: 640px) calc(33vw - 40px), calc(50vw - 33px)"
+    {{ else }}
+    sizes="(max-width: 590px) calc(50vw - 25px), (max-width: 810px) calc(30vw - 11px), (max-width: 1040px) calc(23vw - 14px), (max-width: 1354px) 17vw, 226px"
+    {{ end }}
   {{ else if eq $size 600 }}fetchpriority="high"{{ end }}
   width="{{ $size }}" height="{{ $size }}" decoding="async" {{ if .lazy }}loading="lazy"{{ end }} alt="">

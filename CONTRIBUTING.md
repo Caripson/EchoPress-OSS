@@ -15,6 +15,10 @@ make ci
 
 The test suite uses synthetic data. Hugo integration tests render to a temporary directory on a project subpath. For a live preview, run `make demo-preview` and open [the local site](http://127.0.0.1:1314/). Use `make format` to apply the Python style.
 
+## Try a theme or translation
+
+Run `make multisite-preview` for the local Podrin catalog or `make multisite-preview THEME=paper` for a second design. No feed downloads are needed. See [themes](docs/themes.md) and [language settings](docs/multisite.md). Keep translations in the market files under `site/i18n/`. The tests build both designs with one shared and five local feeds. Include desktop and mobile screenshots with visual changes.
+
 ## Test the player
 
 The browser tests use the shared Podrin templates and a short WAV file generated in memory. Playwright serves every request locally. CI runs the tests with Python 3.13 on desktop and phone layouts.
